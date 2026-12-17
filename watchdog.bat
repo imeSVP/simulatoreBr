@@ -7,10 +7,13 @@ cd C:\e\simulatoreBr
 for /f "tokens=2 delims==" %%I in ('wmic os get localdatetime /value') do set datetime=%%I
 
 :: 提取并格式化为yyyy-MM-dd
+@echo off
+for /f %%i in ('powershell -NoProfile -Command "((Get-Date).Date.AddDays(-1 * (([int](Get-Date).DayOfWeek - 4 + 7) %% 7))).ToString('yyyy-MM-dd')"') do set FRIDAY_DATE=%%i
+
 set today=%datetime:~0,4%-%datetime:~4,2%-%datetime:~6,2%
 
 set workGroup=1
-set date_z=2026-12-14
+set date_z=%FRIDAY_DATE%
 set heartbeat_file=heartbeat_%workGroup%.txt
 set max_idle=240
 set check_interval=5
