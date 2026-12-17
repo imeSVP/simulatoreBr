@@ -1,0 +1,835 @@
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+20261130181314
+Log Begin
+--2026-11-30 18:13:14.973040-- --inputTb query-- --
+        select zinput.* from  input_simulatori_all as zinput
+            where zinput.ON_OFF = 1
+            and zinput.ENTITY = 'AGOS'
+            and zinput.id not in (
+                select id_input 
+                from output_simulatori as zoutput 
+                where zoutput.fetching_date>='2026-11-30'
+                and zoutput.TS00 = 'AGOS'
+        )
+    --
+--2026-11-30 18:13:15.368543-- --input_dataFrame-- --      id ENTITY  total_amount  rate PURPOSE  duration  ON_OFF
+0    305   AGOS          1000    -1      -1        96       1
+1    306   AGOS          1000    -1      -1       120       1
+2    313   AGOS          2000    -1      -1        78       1
+3    314   AGOS          2000    -1      -1        84       1
+4    315   AGOS          2000    -1      -1        96       1
+..   ...    ...           ...   ...     ...       ...     ...
+141  452   AGOS         30000    -1      -1        72       1
+142  453   AGOS         30000    -1      -1        78       1
+143  454   AGOS         30000    -1      -1        84       1
+144  455   AGOS         30000    -1      -1        96       1
+145  456   AGOS         30000    -1      -1       120       1
+
+[146 rows x 7 columns]--
+--2026-11-30 18:13:15.396767-- --inputDicOri-- --{'id': 305, 'ENTITY': 'AGOS', 'total_amount': 1000, 'rate': -1, 'PURPOSE': '-1', 'duration': 96, 'ON_OFF': 1}--
+--2026-11-30 18:13:15.398291-- --info-- --execute count 1--
+--2026-11-30 18:13:20.218325-- --inputDicOri_fillForm-- --{'id': 305, 'ENTITY': 'AGOS', 'total_amount': 1000, 'rate': -1, 'PURPOSE': '-1', 'duration': 96, 'ON_OFF': 1}--
+--2026-11-30 18:13:23.276568-- --info-- -- begin set_slider_value total_amount--
+--2026-11-30 18:13:23.278182-- --info-- --set_slider_value begin.... 目标: 1000--
+--2026-11-30 18:13:24.455183-- --info-- --范围: 500 - 30000--
+--2026-11-30 18:13:24.455183-- --info-- --1000 > 30000,--
+--2026-11-30 18:13:24.456795-- --info-- --🔄 先归零...--
+--2026-11-30 18:13:24.970425-- --info-- --🔄 从 1% 逐步增加...--
+--2026-11-30 18:13:25.121783-- --info-- --  1%: 当前值=750--
+--2026-11-30 18:13:25.327535-- --info-- --✅ 达到目标: 1000 >= 1000 (在 2% 位置)--
+--2026-11-30 18:13:25.365614-- --info-- --✅ 设置完成: 1000--
+--2026-11-30 18:13:30.363095-- --info-- --set_slider_value begin.... 目标: 96--
+--2026-11-30 18:13:31.459246-- --info-- --范围: 6 - 84--
+--2026-11-30 18:13:31.459246-- --info-- --96 > 84,--
+--2026-11-30 18:13:31.460763-- --err_info-- --target_value > max_val: 96 > 84--
+--2026-11-30 18:13:31.465351-- --err-- --Traceback (most recent call last):
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 61, in __init__
+    uc.loop().run_until_complete(self.run(port))
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 641, in run_until_complete
+    return future.result()
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 533, in run
+    await asyncio.wait_for(self.fillForm(), timeout=150)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\tasks.py", line 447, in wait_for
+    return fut.result()
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 214, in fillForm
+    raise Exception('statea2 is false')
+Exception: statea2 is false
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\e\simulatoreBr\TimeOutZhang.py", line 75, in wrapper
+    task_result = task_func(*args, **kwargs)
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 77, in __init__
+    raise Exception(errString)
+Exception: fillFormError: Traceback (most recent call last):
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 61, in __init__
+    uc.loop().run_until_complete(self.run(port))
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 641, in run_until_complete
+    return future.result()
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 533, in run
+    await asyncio.wait_for(self.fillForm(), timeout=150)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\tasks.py", line 447, in wait_for
+    return fut.result()
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 214, in fillForm
+    raise Exception('statea2 is false')
+Exception: statea2 is false
+
+--
+--2026-11-30 18:13:33.471696-- --info-- --execute count 2--
+--2026-11-30 18:13:37.967165-- --inputDicOri_fillForm-- --{'id': 305, 'ENTITY': 'AGOS', 'total_amount': 1000, 'rate': -1, 'PURPOSE': '-1', 'duration': 96, 'ON_OFF': 1}--
+--2026-11-30 18:13:41.046311-- --info-- -- begin set_slider_value total_amount--
+--2026-11-30 18:13:41.047955-- --info-- --set_slider_value begin.... 目标: 1000--
+--2026-11-30 18:13:42.125319-- --info-- --范围: 500 - 30000--
+--2026-11-30 18:13:42.126909-- --info-- --1000 > 30000,--
+--2026-11-30 18:13:42.128428-- --info-- --🔄 先归零...--
+--2026-11-30 18:13:42.633015-- --info-- --🔄 从 1% 逐步增加...--
+--2026-11-30 18:13:42.784639-- --info-- --  1%: 当前值=10000--
+--2026-11-30 18:13:42.786222-- --info-- --✅ 达到目标: 10000 >= 1000 (在 1% 位置)--
+--2026-11-30 18:13:42.828717-- --info-- --✅ 设置完成: 10000--
+--2026-11-30 18:13:47.842158-- --info-- --set_slider_value begin.... 目标: 96--
+--2026-11-30 18:13:49.038959-- --info-- --范围: 6 - 84--
+--2026-11-30 18:13:49.038959-- --info-- --96 > 84,--
+--2026-11-30 18:13:49.040476-- --err_info-- --target_value > max_val: 96 > 84--
+--2026-11-30 18:13:49.044031-- --err-- --Traceback (most recent call last):
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 61, in __init__
+    uc.loop().run_until_complete(self.run(port))
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 641, in run_until_complete
+    return future.result()
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 533, in run
+    await asyncio.wait_for(self.fillForm(), timeout=150)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\tasks.py", line 447, in wait_for
+    return fut.result()
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 214, in fillForm
+    raise Exception('statea2 is false')
+Exception: statea2 is false
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\e\simulatoreBr\TimeOutZhang.py", line 75, in wrapper
+    task_result = task_func(*args, **kwargs)
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 77, in __init__
+    raise Exception(errString)
+Exception: fillFormError: Traceback (most recent call last):
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 61, in __init__
+    uc.loop().run_until_complete(self.run(port))
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 641, in run_until_complete
+    return future.result()
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 533, in run
+    await asyncio.wait_for(self.fillForm(), timeout=150)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\tasks.py", line 447, in wait_for
+    return fut.result()
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 214, in fillForm
+    raise Exception('statea2 is false')
+Exception: statea2 is false
+
+--
+--2026-11-30 18:13:51.054734-- --DetailsDic-- --{}--
+--2026-11-30 18:13:51.056312-- --inputDicOri-- --{'id': 306, 'ENTITY': 'AGOS', 'total_amount': 1000, 'rate': -1, 'PURPOSE': '-1', 'duration': 120, 'ON_OFF': 1}--
+--2026-11-30 18:13:51.057382-- --info-- --execute count 1--
+--2026-11-30 18:13:55.421814-- --inputDicOri_fillForm-- --{'id': 306, 'ENTITY': 'AGOS', 'total_amount': 1000, 'rate': -1, 'PURPOSE': '-1', 'duration': 120, 'ON_OFF': 1}--
+--2026-11-30 18:13:58.491903-- --info-- -- begin set_slider_value total_amount--
+--2026-11-30 18:13:58.494039-- --info-- --set_slider_value begin.... 目标: 1000--
+--2026-11-30 18:13:59.598397-- --info-- --范围: 500 - 30000--
+--2026-11-30 18:13:59.598397-- --info-- --1000 > 30000,--
+--2026-11-30 18:13:59.599920-- --info-- --🔄 先归零...--
+--2026-11-30 18:14:00.085306-- --info-- --🔄 从 1% 逐步增加...--
+--2026-11-30 18:14:00.298197-- --info-- --  1%: 当前值=750--
+--2026-11-30 18:14:00.457620-- --info-- --✅ 达到目标: 1000 >= 1000 (在 2% 位置)--
+--2026-11-30 18:14:00.571792-- --info-- --✅ 设置完成: 1000--
+--2026-11-30 18:14:05.572127-- --info-- --set_slider_value begin.... 目标: 120--
+--2026-11-30 18:14:06.636875-- --info-- --范围: 6 - 84--
+--2026-11-30 18:14:06.638388-- --info-- --120 > 84,--
+--2026-11-30 18:14:06.638388-- --err_info-- --target_value > max_val: 120 > 84--
+--2026-11-30 18:14:06.642963-- --err-- --Traceback (most recent call last):
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 61, in __init__
+    uc.loop().run_until_complete(self.run(port))
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 641, in run_until_complete
+    return future.result()
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 533, in run
+    await asyncio.wait_for(self.fillForm(), timeout=150)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\tasks.py", line 447, in wait_for
+    return fut.result()
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 214, in fillForm
+    raise Exception('statea2 is false')
+Exception: statea2 is false
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\e\simulatoreBr\TimeOutZhang.py", line 75, in wrapper
+    task_result = task_func(*args, **kwargs)
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 77, in __init__
+    raise Exception(errString)
+Exception: fillFormError: Traceback (most recent call last):
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 61, in __init__
+    uc.loop().run_until_complete(self.run(port))
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 641, in run_until_complete
+    return future.result()
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 533, in run
+    await asyncio.wait_for(self.fillForm(), timeout=150)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\tasks.py", line 447, in wait_for
+    return fut.result()
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 214, in fillForm
+    raise Exception('statea2 is false')
+Exception: statea2 is false
+
+--
+--2026-11-30 18:14:08.645682-- --info-- --execute count 2--
+--2026-11-30 18:14:12.741867-- --inputDicOri_fillForm-- --{'id': 306, 'ENTITY': 'AGOS', 'total_amount': 1000, 'rate': -1, 'PURPOSE': '-1', 'duration': 120, 'ON_OFF': 1}--
+--2026-11-30 18:14:15.815189-- --info-- -- begin set_slider_value total_amount--
+--2026-11-30 18:14:15.815189-- --info-- --set_slider_value begin.... 目标: 1000--
+--2026-11-30 18:14:17.004822-- --info-- --范围: 500 - 30000--
+--2026-11-30 18:14:17.006533-- --info-- --1000 > 30000,--
+--2026-11-30 18:14:17.008074-- --info-- --🔄 先归零...--
+--2026-11-30 18:14:17.523755-- --info-- --🔄 从 1% 逐步增加...--
+--2026-11-30 18:14:17.701295-- --info-- --  1%: 当前值=750--
+--2026-11-30 18:14:17.865449-- --info-- --✅ 达到目标: 1000 >= 1000 (在 2% 位置)--
+--2026-11-30 18:14:18.023468-- --info-- --✅ 设置完成: 1000--
+--2026-11-30 18:14:23.018584-- --info-- --set_slider_value begin.... 目标: 120--
+--2026-11-30 18:14:24.114978-- --info-- --范围: 6 - 84--
+--2026-11-30 18:14:24.114978-- --info-- --120 > 84,--
+--2026-11-30 18:14:24.116564-- --err_info-- --target_value > max_val: 120 > 84--
+--2026-11-30 18:14:24.119636-- --err-- --Traceback (most recent call last):
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 61, in __init__
+    uc.loop().run_until_complete(self.run(port))
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 641, in run_until_complete
+    return future.result()
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 533, in run
+    await asyncio.wait_for(self.fillForm(), timeout=150)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\tasks.py", line 447, in wait_for
+    return fut.result()
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 214, in fillForm
+    raise Exception('statea2 is false')
+Exception: statea2 is false
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\e\simulatoreBr\TimeOutZhang.py", line 75, in wrapper
+    task_result = task_func(*args, **kwargs)
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 77, in __init__
+    raise Exception(errString)
+Exception: fillFormError: Traceback (most recent call last):
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 61, in __init__
+    uc.loop().run_until_complete(self.run(port))
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 641, in run_until_complete
+    return future.result()
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 533, in run
+    await asyncio.wait_for(self.fillForm(), timeout=150)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\tasks.py", line 447, in wait_for
+    return fut.result()
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 214, in fillForm
+    raise Exception('statea2 is false')
+Exception: statea2 is false
+
+--
+--2026-11-30 18:14:26.130809-- --DetailsDic-- --{}--
+--2026-11-30 18:14:26.132977-- --inputDicOri-- --{'id': 313, 'ENTITY': 'AGOS', 'total_amount': 2000, 'rate': -1, 'PURPOSE': '-1', 'duration': 78, 'ON_OFF': 1}--
+--2026-11-30 18:14:26.133517-- --info-- --execute count 1--
+--2026-11-30 18:14:30.375868-- --inputDicOri_fillForm-- --{'id': 313, 'ENTITY': 'AGOS', 'total_amount': 2000, 'rate': -1, 'PURPOSE': '-1', 'duration': 78, 'ON_OFF': 1}--
+--2026-11-30 18:14:33.456350-- --info-- -- begin set_slider_value total_amount--
+--2026-11-30 18:14:33.457924-- --info-- --set_slider_value begin.... 目标: 2000--
+--2026-11-30 18:14:34.640693-- --info-- --范围: 500 - 30000--
+--2026-11-30 18:14:34.641200-- --info-- --2000 > 30000,--
+--2026-11-30 18:14:34.642720-- --info-- --🔄 先归零...--
+--2026-11-30 18:14:35.169174-- --info-- --🔄 从 1% 逐步增加...--
+--2026-11-30 18:14:35.318125-- --info-- --  1%: 当前值=750--
+--2026-11-30 18:14:36.012112-- --info-- --✅ 达到目标: 2000 >= 2000 (在 5% 位置)--
+--2026-11-30 18:14:36.050548-- --info-- --✅ 设置完成: 2000--
+--2026-11-30 18:14:41.057324-- --info-- --set_slider_value begin.... 目标: 78--
+--2026-11-30 18:14:42.176749-- --info-- --范围: 6 - 84--
+--2026-11-30 18:14:42.178281-- --info-- --78 > 84,--
+--2026-11-30 18:14:42.178281-- --info-- --🔄 先归零...--
+--2026-11-30 18:14:42.679037-- --info-- --🔄 从 1% 逐步增加...--
+--2026-11-30 18:14:42.814134-- --info-- --  1%: 当前值=6--
+--2026-11-30 18:14:44.270280-- --info-- --  10%: 当前值=12--
+--2026-11-30 18:14:45.833776-- --info-- --  20%: 当前值=18--
+--2026-11-30 18:14:47.395084-- --info-- --  30%: 当前值=24--
+--2026-11-30 18:14:49.198372-- --info-- --  40%: 当前值=36--
+--2026-11-30 18:14:50.794030-- --info-- --  50%: 当前值=36--
+--2026-11-30 18:14:52.430240-- --info-- --  60%: 当前值=48--
+--2026-11-30 18:14:54.023753-- --info-- --  70%: 当前值=60--
+--2026-11-30 18:14:55.565898-- --info-- --  80%: 当前值=72--
+--2026-11-30 18:14:56.206137-- --info-- --✅ 达到目标: 78 >= 78 (在 84% 位置)--
+--2026-11-30 18:14:56.246997-- --info-- --✅ 设置完成: 78--
+--2026-11-30 18:15:10.438571-- --img_elements-- --12--
+--2026-11-30 18:15:15.682899-- --image_0.png-- --AgCs
+INFORMAZIONI EUROPEE DI BASE SUL CREDITO AI CONSUMATORI
+Informazioni fondamentali - Parte I
+Finanziatore (Creditore)
+Agos Ducato S.p.A.
+Intermediario del credito
+Importo totale del credito
+Euro
+2.000,00
+ Si tratta del limite massimo o del totale delle somme messe a disposizione nell'ambito
+del contratto di credito.
+Durata del contratto di credito
+78 rate a partire dalla data di prima scadenza
+Tasso di interesse (debitore) o (se applicabile) tassi di interesse (debitori)
+TAN
+9,51%
+diversi che si applicano al contratto di credito
+Tasso annuo effettivo globale (TAEG)
+TAEG
+9,93%
+Si tratta del costo totale espresso in percentuale annua dell'importo totale del credito.
+II TAEG consente al consumatore di confrontare offerte diverse.
+Vedi nella sezione 2. Costi del credito I'esempio rappresentativo con tutte le ipotesi utilizzate
+per il calcolo del tasso.
+Importo totale dovuto (da pagare) dal consumatore
+Euro
+2.688,66
+Si tratta dell'importo del capitale preso in prestito con gli interessi e gli eventuali costi
+connessi al credito.
+- 9202/LL/02 lsp 1 *u -66v
+Costi in caso di ritardi di pagamento
+Per i ritardi di pagamento potranno essere addebitati al consumatore interessi di mora al tasso
+pari all'1,5% mensile (18% annuale) sulla quota capitale dell'importo dovuto alla scadenza
+di ciascuna rata, oltre alle seguenti spese: Spesa per eventuali solleciti postali o telefonici:
+€ 15,49 per ogni intervento: Spesa per eventuali interventi domiciliari: € 50,00 per £ 500,00 o
+frazione di € 500,00 di importo dovuto; Commissione insoluto ripresentazione SDD: € 5,16;
+Spesa di costituzione in mora: € 12,91; Spesa di decadenza dal beneficio del termine: € 20,66;
+Spese legali eventualmente sostenute da Agos Ducato. Il tasso degli interessi di mora pu
+essere modificato in presenza delle seguenti condizioni: se al momento della conclusione
+del contratto tale tasso fosse superiore a quello determinato ex art. 2 L. 108/96 e successive
+modifiche, il tasso effettivamente convenuto sara quello corrispondente al tasso soglia cosi
+come determinato ai sensi di detta legge
+N.PREVENTIVO 000000000
+Rilasciato in data:
+30/11/2026
+6 alle ore 18:15
+1/7--
+--2026-11-30 18:15:15.684455-- --TS01-- --2000--
+--2026-11-30 18:15:15.686163-- --TS35-- --2688,66--
+--2026-11-30 18:15:15.686163-- --TS07-- --9,51--
+--2026-11-30 18:15:15.687688-- --TS09-- --9,93--
+--2026-11-30 18:15:21.512272-- --image_1.png-- --Agg. n. 1 del 20/11/2026 - codice modulo S_P00002
+AgCs
+INFORMAZIONIEUROPEE DIBASE SUL CREDITO AI CONSUMATORI
+Parte II
+Pagamenti rateali e, se del caso, loro ordine di imputazione
+Rate da pagare:
+Importo Rata Euro
+34,47
+Numero Rate 78
+Periodicita' Mensile
+L'importo rata sara' maggiorato di spese mensili e bolli
+se previsti
+Il consumatore pagherä gli interessi e/o le spese nel seguente ordine: spese, interessi, capitale.
+Avvertimento relativo alle conseguenze dei mancati pagamenti o dei ritardi di
+Il mancato o ritardato pagamento potrá, inoltre, comportare la segnalazione della posizione
+pagamento
+debitoria del Cliente nelle Banche Dati pubbliche e nelle Banche Dati private (Sistemi di
+I mancati pagamenti o ritardi di pagamento potrebbero avere gravi conseguenze per
+Informazioni Creditizie, c.d. "SIC") ai sensi dell'informativa Codice di Condotta. Questo potra
+il consumatore (ad esempio, la vendita forzata) e rendergli pi difficile I'ottenimento
+rendere pi difficile I'accesso al credito.
+del credito in futuro.
+Diritto di recesso
+SI.
+II consumatore ha il ditto di recedere dal contratto di credito entro 14 giorni di 
+calendario.
+Rimborso anticipato
+SI.
+Il consumatore ha il diritto di rimborsare anticipatamente il credito in qualsiasi momento, integralmente o parzialmente
+Il consumatore ha il dirtto di rimborsare il credito anche prima della scadenza del contratto, in qualsiasi momento, in tutto o in parte. Il Cliente per rimborsare anticipatamente deve inoltrare
+richiesta scritta ad AD. In tal caso, ha dirtto alla riduzione, in misura proporzionale alla vita residua del Contratto, degli interessi e di tutti i costi compresi nel costo totale del credito. In
+caso di rimborso totale tali costi saranno rimborsati in base al criterio del costo ammortizzato. In caso di rimborso anticipato parziale la detrazione dei suddetti importi avverrä nella stessa
+proporzione con cui il versamento effettuato ridurrá il capitale residuo (calcolata la percentuale corrispondente allimporto versato rispetto al capitale residuo, la stessa percentuale sará
+applicata allimporto dei costi residui). Il tutto ipotizzando un pagamento con data valuta coincidente con la scadenza della prima rata successiva alla richiesta. Il pagamento dell'importo
+dovuto deve avvenire in un'unica soluzione. L'estinzione si considera effttuata nella data di valuta del pagamento. Se tale data  antecedente rispetto a quella indicata nel conteggio di
+estinzione saranno rimborsati gli nteressi giornalieri non maturati. Come condizione di miglior favore, AD procederá con I'estinzione anche nel caso in cui i pagamento sia effttuato con
+data valuta entro i 10 giorni successivi lla data indicata nel conteggio. In difetto, I'estinzione non avrá luogo e potrá essere effettuata previo rilascio di un conteggio aggiornato.
+Il creditore ha diritto ad un indennizzo in caso di rimborso anticipato.
+Creditore
+Agos Ducato S.p.A.
+Indirizzo geografico
+Viale Fulvio Testi 280 - 20126 Milano
+Numero di telefono
+02-6994.3001
+Indirizzo di posta elettronica
+clienti@agos.it; info@pec.agosducato.it 
+Intermediario del credito
+Indirizzo geografico
+Numero di telefono
+Indirizzo di posta elettronica
+N.PREVENTIVO 000000000
+Rilasciato in data:
+30/11/2026 a11e ore 18:15
+2/7--
+--2026-11-30 18:15:21.513799-- --TS13-- --34,47--
+--2026-11-30 18:15:21.515322-- --TS17-- --78--
+--2026-11-30 18:15:26.362761-- --image_2.png-- --Agg. n. 1 del 20/11/2026 - codice modulo S_P00002
+AgCs
+INFORMAZIONI EUROPEE DI BASE SUL CREDITO AI CONSUMATORI
+Informazioni aggiuntive sul contratto di credito
+1. Descrizione delle caratteristiche principali del prodotto di credito
+Tipo di credito
+Prestito personale
+Condizioni di prelievo
+L'importo sará erogato entro 20 gg. dalla data di conclusione del contratto
+Si tratta delle modalita e dei tempi con i quali il consumatore otterra il denaro.
+Garanzie richieste
+Si tratta di una descrizione delle garanzie che il consumatore é tenuto a fornire in
+Il prezzo (costi del credito)  stato personalizzato sulla base di processi 
+SI
+decisionali automatizzati
+2. Costi del credito
+Tassi di interesse (debitori) diversi che si applicano al contratto di credito
+TAN
+9,51%
+Esempio rappresentativo che illustra il tasso annuo effettivo globale (TAEG)
+Il TAEG e determinato includendo: interessi calcolati al TAN di Contratto e Costi Connessi.
+e I'importo totale che il consumatore é tenuto a pagare
+Nello specifico, il TAEG é calcolato prevedendo:
+* utilizzo iniziale pari all'lmporto totale del credito (importo erogato + eventuale premio delle
+assicurazioni facoltative):
+ rimborso dell'lmporto totale dovuto dal consumatore in rate mensili di importo indicato alla voce
+Rate, aumentatö delle spese mensili di gestione pratica, dellimposta di bollo/imposta sostitutiva
+su Contratto e su Rendiconto annuale, per gli importi e nei mesi in cui tali spese sono dovute in
+base al Contratto
+Il TAEG pu variare in aumento a paritá di TAN in caso di prestito flessibile se prevista l'applicazione 
+di imposta di bollo/imposta sostitutiva e costi attivita istruttoria e il Cliente sceglie di aumentare
+I'importo della rata di rimborso e ridurre la durata del finanziamento.
+- 9202/LL/0Z lp 1 u 66v
+E obbligatorio, per ottenere il credito oppure per ottenerlo alle condizioni
+contrattuali offerte, sottoscrivere:
+- una polizza assicurativa che garantisca il credito o
+NO.
+- un altro contratto avente ad oggetto un servizio accessorio?
+NO.
+Se i costi di tali servizi sono sconosciuti al creditore non vengono inclusi nel TAEG.
+2.1 Costi connessi
+Eventuali altri costi derivanti dal contratto di credito
+Spesa mensile gestione pratica
+Euro
+0,00
+Imposta sostitutiva non addebitata
+Euro
+5,00
+Costi attivita' istruttoria
+Euro
+0,00
+N.PREVENTIVO 000000000
+Rilasciato in data:
+30/11/2026 alle ore 18:15
+3/7--
+--2026-11-30 18:15:26.362761-- --TS23-- --0,00--
+--2026-11-30 18:15:26.364294-- --TS20-- --0,00--
+--2026-11-30 18:15:26.443868-- --DetailsDic-- --{'fetching_date': '2026-11-30', 'id_input': 313, 'rata_mensile': '34,47', 'TS00': 'AGOS', 'TS01': '2000', 'TS02': None, 'TS03': None, 'TS04': None, 'TS05': None, 'TS06': None, 'TS07': '9,51', 'TS08': None, 'TS09': '9,93', 'TS10': None, 'TS11': None, 'TS12': None, 'TS13': '34,47', 'TS14': None, 'TS15': None, 'TS16': None, 'TS17': '78', 'TS18': None, 'TS19': None, 'TS20': '0,00', 'TS21': None, 'TS22': None, 'TS23': '0,00', 'TS24': None, 'TS25': None, 'TS26': None, 'TS27': None, 'TS28': None, 'TS29': None, 'TS30': None, 'TS31': None, 'TS32': None, 'TS33': None, 'TS34': None, 'TS35': '2688,66', 'TS36': None, 'TS37': None}--
+--2026-11-30 18:15:26.459126-- --inputDicOri-- --{'id': 314, 'ENTITY': 'AGOS', 'total_amount': 2000, 'rate': -1, 'PURPOSE': '-1', 'duration': 84, 'ON_OFF': 1}--
+--2026-11-30 18:15:26.463311-- --info-- --execute count 1--
+--2026-11-30 18:15:30.916822-- --inputDicOri_fillForm-- --{'id': 314, 'ENTITY': 'AGOS', 'total_amount': 2000, 'rate': -1, 'PURPOSE': '-1', 'duration': 84, 'ON_OFF': 1}--
+--2026-11-30 18:15:34.051029-- --info-- -- begin set_slider_value total_amount--
+--2026-11-30 18:15:34.052105-- --info-- --set_slider_value begin.... 目标: 2000--
+--2026-11-30 18:15:35.274922-- --info-- --范围: 500 - 30000--
+--2026-11-30 18:15:35.274922-- --info-- --2000 > 30000,--
+--2026-11-30 18:15:35.276543-- --info-- --🔄 先归零...--
+--2026-11-30 18:15:35.787758-- --info-- --🔄 从 1% 逐步增加...--
+--2026-11-30 18:15:36.019487-- --info-- --  1%: 当前值=750--
+--2026-11-30 18:15:36.548328-- --info-- --✅ 达到目标: 2000 >= 2000 (在 5% 位置)--
+--2026-11-30 18:15:36.588790-- --info-- --✅ 设置完成: 2000--
+--2026-11-30 18:15:41.609368-- --info-- --set_slider_value begin.... 目标: 84--
+--2026-11-30 18:15:42.765259-- --info-- --范围: 6 - 84--
+--2026-11-30 18:15:42.765259-- --info-- --84 > 84,--
+--2026-11-30 18:15:42.766893-- --info-- --🔄 先归零...--
+--2026-11-30 18:15:43.286889-- --info-- --🔄 从 1% 逐步增加...--
+--2026-11-30 18:15:43.426641-- --info-- --  1%: 当前值=6--
+--2026-11-30 18:15:44.753523-- --info-- --  10%: 当前值=12--
+--2026-11-30 18:15:46.303183-- --info-- --  20%: 当前值=18--
+--2026-11-30 18:15:47.958426-- --info-- --  30%: 当前值=24--
+--2026-11-30 18:15:49.466918-- --info-- --  40%: 当前值=36--
+--2026-11-30 18:15:50.943817-- --info-- --  50%: 当前值=36--
+--2026-11-30 18:15:52.501363-- --info-- --  60%: 当前值=48--
+--2026-11-30 18:15:54.029042-- --info-- --  70%: 当前值=60--
+--2026-11-30 18:15:55.406847-- --info-- --  80%: 当前值=72--
+--2026-11-30 18:15:57.052296-- --info-- --  90%: 当前值=78--
+--2026-11-30 18:15:57.748946-- --info-- --✅ 达到目标: 84 >= 84 (在 95% 位置)--
+--2026-11-30 18:15:57.870322-- --info-- --✅ 设置完成: 84--
+--2026-11-30 18:16:14.172969-- --img_elements-- --12--
+--2026-11-30 18:16:17.747916-- --image_0.png-- --AgCs
+INFORMAZIONI EUROPEE DI BASE SUL CREDITO AI CONSUMATORI
+Informazioni fondamentali - Parte I
+Finanziatore (Creditore)
+Agos Ducato S.p.A.
+Intermediario del credito
+Importo totale del credito
+Euro
+2.000,00
+ Si tratta del limite massimo o del totale delle somme messe a disposizione nell'ambito
+del contratto di credito.
+Durata del contratto di credito
+84 rate a partire dalla data di prima scadenza
+Tasso di interesse (debitore) o (se applicabile) tassi di interesse (debitori)
+TAN
+9,51%
+diversi che si applicano al contratto di credito
+Tasso annuo effettivo globale (TAEG)
+TAEG
+9,93%
+Si tratta del costo totale espresso in percentuale annua dell'importo totale del credito.
+II TAEG consente al consumatore di confrontare offerte diverse.
+Vedi nella sezione 2. Costi del credito I'esempio rappresentativo con tutte le ipotesi utilizzate
+per il calcolo del tasso.
+Importo totale dovuto (da pagare) dal consumatore
+Euro
+2.745,96
+Si tratta dell'importo del capitale preso in prestito con gli interessi e gli eventuali costi
+connessi al credito.
+- 9202/LL/02 lsp 1 *u -66v
+Costi in caso di ritardi di pagamento
+Per i ritardi di pagamento potranno essere addebitati al consumatore interessi di mora al tasso
+pari all'1,5% mensile (18% annuale) sulla quota capitale dell'importo dovuto alla scadenza
+di ciascuna rata, oltre alle seguenti spese: Spesa per eventuali solleciti postali o telefonici:
+€ 15,49 per ogni intervento: Spesa per eventuali interventi domiciliari: € 50,00 per £ 500,00 o
+frazione di € 500,00 di importo dovuto; Commissione insoluto ripresentazione SDD: € 5,16;
+Spesa di costituzione in mora: € 12,91; Spesa di decadenza dal beneficio del termine: € 20,66;
+Spese legali eventualmente sostenute da Agos Ducato. Il tasso degli interessi di mora pu
+essere modificato in presenza delle seguenti condizioni: se al momento della conclusione
+del contratto tale tasso fosse superiore a quello determinato ex art. 2 L. 108/96 e successive
+modifiche, il tasso effettivamente convenuto sara quello corrispondente al tasso soglia cosi
+come determinato ai sensi di detta legge
+N.PREVENTIVO 000000000
+Rilasciato in data:
+30/11/2026
+6 alle ore 18:16
+1/7--
+--2026-11-30 18:16:17.748927-- --TS01-- --2000--
+--2026-11-30 18:16:17.750461-- --TS35-- --2745,96--
+--2026-11-30 18:16:17.751999-- --TS07-- --9,51--
+--2026-11-30 18:16:17.751999-- --TS09-- --9,93--
+--2026-11-30 18:16:25.529248-- --image_1.png-- --Agg. n. 1 del 20/11/2026 - codice modulo S_P00002
+AgCs
+INFORMAZIONIEUROPEE DIBASE SUL CREDITO AI CONSUMATORI
+Parte II
+Pagamenti rateali e, se del caso, loro ordine di imputazione
+Rate da pagare:
+Importo Rata Euro
+32,69
+Numero Rate 84
+Periodicita' Mensile
+L'importo rata sara' maggiorato di spese mensili e bolli
+se previsti
+Il consumatore pagherä gli interessi e/o le spese nel seguente ordine: spese, interessi, capitale.
+Avvertimento relativo alle conseguenze dei mancati pagamenti o dei ritardi di
+Il mancato o ritardato pagamento potrá, inoltre, comportare la segnalazione della posizione
+pagamento
+debitoria del Cliente nelle Banche Dati pubbliche e nelle Banche Dati private (Sistemi di
+I mancati pagamenti o ritardi di pagamento potrebbero avere gravi conseguenze per
+Informazioni Creditizie, c.d. "SIC") ai sensi dell'informativa Codice di Condotta. Questo potra
+il consumatore (ad esempio, la vendita forzata) e rendergli pi difficile I'ottenimento
+rendere pi difficile I'accesso al credito.
+del credito in futuro.
+Diritto di recesso
+SI.
+II consumatore ha il ditto di recedere dal contratto di credito entro 14 giorni di 
+calendario.
+Rimborso anticipato
+SI.
+Il consumatore ha il diritto di rimborsare anticipatamente il credito in qualsiasi momento, integralmente o parzialmente
+Il consumatore ha il dirtto di rimborsare il credito anche prima della scadenza del contratto, in qualsiasi momento, in tutto o in parte. Il Cliente per rimborsare anticipatamente deve inoltrare
+richiesta scritta ad AD. In tal caso, ha dirtto alla riduzione, in misura proporzionale alla vita residua del Contratto, degli interessi e di tutti i costi compresi nel costo totale del credito. In
+caso di rimborso totale tali costi saranno rimborsati in base al criterio del costo ammortizzato. In caso di rimborso anticipato parziale la detrazione dei suddetti importi avverrä nella stessa
+proporzione con cui il versamento effettuato ridurrá il capitale residuo (calcolata la percentuale corrispondente allimporto versato rispetto al capitale residuo, la stessa percentuale sará
+applicata allimporto dei costi residui). Il tutto ipotizzando un pagamento con data valuta coincidente con la scadenza della prima rata successiva alla richiesta. Il pagamento dell'importo
+dovuto deve avvenire in un'unica soluzione. L'estinzione si considera effttuata nella data di valuta del pagamento. Se tale data  antecedente rispetto a quella indicata nel conteggio di
+estinzione saranno rimborsati gli nteressi giornalieri non maturati. Come condizione di miglior favore, AD procederá con I'estinzione anche nel caso in cui i pagamento sia effttuato con
+data valuta entro i 10 giorni successivi lla data indicata nel conteggio. In difetto, I'estinzione non avrá luogo e potrá essere effettuata previo rilascio di un conteggio aggiornato.
+Il creditore ha diritto ad un indennizzo in caso di rimborso anticipato.
+Creditore
+Agos Ducato S.p.A.
+Indirizzo geografico
+Viale Fulvio Testi 280 - 20126 Milano
+Numero di telefono
+02-6994.3001
+Indirizzo di posta elettronica
+clienti@agos.it; info@pec.agosducato.it 
+Intermediario del credito
+Indirizzo geografico
+Numero di telefono
+Indirizzo di posta elettronica
+N.PREVENTIVO 000000000
+Rilasciato in data:
+30/11/2026 a11e ore 18:16
+2/7--
+--2026-11-30 18:16:25.529768-- --TS13-- --32,69--
+--2026-11-30 18:16:25.531299-- --TS17-- --84--
+--2026-11-30 18:16:30.502324-- --image_2.png-- --Agg. n. 1 del 20/11/2026 - codice modulo S_P00002
+AgCs
+INFORMAZIONI EUROPEE DI BASE SUL CREDITO AI CONSUMATORI
+Informazioni aggiuntive sul contratto di credito
+1. Descrizione delle caratteristiche principali del prodotto di credito
+Tipo di credito
+Prestito personale
+Condizioni di prelievo
+L'importo sará erogato entro 20 gg. dalla data di conclusione del contratto.
+Si tratta delle modalita e dei tempi con i quali il consumatore otterra il denaro.
+Garanzie richieste
+Si tratta di una descrizione delle garanzie che il consumatore é tenuto a fornire in
+Il prezzo (costi del credito)  stato personalizzato sulla base di processi 
+SI
+decisionali automatizzati
+2. Costi del credito
+Tassi di interesse (debitori) diversi che si applicano al contratto di credito
+TAN
+9,51%
+Esempio rappresentativo che illustra il tasso annuo effettivo globale (TAEG)
+Il TAEG e determinato includendo: interessi calcolati al TAN di Contratto e Costi Connessi.
+e I'importo totale che il consumatore é tenuto a pagare
+Nello specifico, il TAEG é calcolato prevedendo:
+* utilizzo iniziale pari all'lmporto totale del credito (importo erogato + eventuale premio delle
+assicurazioni facoltative):
+ rimborso dell'lmporto totale dovuto dal consumatore in rate mensili di importo indicato alla voce
+Rate, aumentatö delle spese mensili di gestione pratica, dellimposta di bollo/imposta sostitutiva
+su Contratto e su Rendiconto annuale, per gli importi e nei mesi in cui tali spese sono dovute in
+base al Contratto
+Il TAEG pu variare in aumento a paritá di TAN in caso di prestito flessibile se prevista l'applicazione 
+di imposta di bollo/imposta sostitutiva e costi attivita istruttoria e il Cliente sceglie di aumentare
+I'importo della rata di rimborso e ridurre la durata del finanziamento.
+- 9202/LL/0Z lp 1 u 66v
+E obbligatorio, per ottenere il credito oppure per ottenerlo alle condizioni
+contrattuali offerte, sottoscrivere:
+- una polizza assicurativa che garantisca il credito o
+NO.
+- un altro contratto avente ad oggetto un servizio accessorio?
+NO.
+Se i costi di tali servizi sono sconosciuti al creditore non vengono inclusi nel TAEG.
+2.1 Costi connessi
+Eventuali altri costi derivanti dal contratto di credito
+Spesa mensile gestione pratica
+Euro
+0,00
+Imposta sostitutiva non addebitata
+Euro
+5,00
+Costi attivita' istruttoria
+Euro
+0,00
+N.PREVENTIVO 000000000
+Rilasciato in data:
+30/11/2026 alle ore 18:16
+3/7--
+--2026-11-30 18:16:30.503861-- --TS23-- --0,00--
+--2026-11-30 18:16:30.505397-- --TS20-- --0,00--
+--2026-11-30 18:16:30.541444-- --DetailsDic-- --{'fetching_date': '2026-11-30', 'id_input': 314, 'rata_mensile': '32,69', 'TS00': 'AGOS', 'TS01': '2000', 'TS02': None, 'TS03': None, 'TS04': None, 'TS05': None, 'TS06': None, 'TS07': '9,51', 'TS08': None, 'TS09': '9,93', 'TS10': None, 'TS11': None, 'TS12': None, 'TS13': '32,69', 'TS14': None, 'TS15': None, 'TS16': None, 'TS17': '84', 'TS18': None, 'TS19': None, 'TS20': '0,00', 'TS21': None, 'TS22': None, 'TS23': '0,00', 'TS24': None, 'TS25': None, 'TS26': None, 'TS27': None, 'TS28': None, 'TS29': None, 'TS30': None, 'TS31': None, 'TS32': None, 'TS33': None, 'TS34': None, 'TS35': '2745,96', 'TS36': None, 'TS37': None}--
+--2026-11-30 18:16:30.543506-- --inputDicOri-- --{'id': 315, 'ENTITY': 'AGOS', 'total_amount': 2000, 'rate': -1, 'PURPOSE': '-1', 'duration': 96, 'ON_OFF': 1}--
+--2026-11-30 18:16:30.545025-- --info-- --execute count 1--
+--2026-11-30 18:16:34.981455-- --inputDicOri_fillForm-- --{'id': 315, 'ENTITY': 'AGOS', 'total_amount': 2000, 'rate': -1, 'PURPOSE': '-1', 'duration': 96, 'ON_OFF': 1}--
+--2026-11-30 18:16:38.119468-- --info-- -- begin set_slider_value total_amount--
+--2026-11-30 18:16:38.119468-- --info-- --set_slider_value begin.... 目标: 2000--
+--2026-11-30 18:16:39.264760-- --info-- --范围: 500 - 30000--
+--2026-11-30 18:16:39.266382-- --info-- --2000 > 30000,--
+--2026-11-30 18:16:39.266382-- --info-- --🔄 先归零...--
+--2026-11-30 18:16:39.771814-- --info-- --🔄 从 1% 逐步增加...--
+--2026-11-30 18:16:39.907305-- --info-- --  1%: 当前值=750--
+--2026-11-30 18:16:40.591261-- --info-- --✅ 达到目标: 2000 >= 2000 (在 5% 位置)--
+--2026-11-30 18:16:40.629785-- --info-- --✅ 设置完成: 2000--
+--2026-11-30 18:16:45.631555-- --info-- --set_slider_value begin.... 目标: 96--
+--2026-11-30 18:16:46.718873-- --info-- --范围: 6 - 84--
+--2026-11-30 18:16:46.718873-- --info-- --96 > 84,--
+--2026-11-30 18:16:46.720546-- --err_info-- --target_value > max_val: 96 > 84--
+--2026-11-30 18:16:46.722611-- --err-- --Traceback (most recent call last):
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 61, in __init__
+    uc.loop().run_until_complete(self.run(port))
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 641, in run_until_complete
+    return future.result()
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 533, in run
+    await asyncio.wait_for(self.fillForm(), timeout=150)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\tasks.py", line 447, in wait_for
+    return fut.result()
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 214, in fillForm
+    raise Exception('statea2 is false')
+Exception: statea2 is false
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\e\simulatoreBr\TimeOutZhang.py", line 75, in wrapper
+    task_result = task_func(*args, **kwargs)
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 77, in __init__
+    raise Exception(errString)
+Exception: fillFormError: Traceback (most recent call last):
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 61, in __init__
+    uc.loop().run_until_complete(self.run(port))
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 641, in run_until_complete
+    return future.result()
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 533, in run
+    await asyncio.wait_for(self.fillForm(), timeout=150)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\tasks.py", line 447, in wait_for
+    return fut.result()
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 214, in fillForm
+    raise Exception('statea2 is false')
+Exception: statea2 is false
+
+--
+--2026-11-30 18:16:48.734784-- --info-- --execute count 2--
+--2026-11-30 18:16:53.543302-- --inputDicOri_fillForm-- --{'id': 315, 'ENTITY': 'AGOS', 'total_amount': 2000, 'rate': -1, 'PURPOSE': '-1', 'duration': 96, 'ON_OFF': 1}--
+--2026-11-30 18:16:56.596589-- --info-- -- begin set_slider_value total_amount--
+--2026-11-30 18:16:56.597607-- --info-- --set_slider_value begin.... 目标: 2000--
+--2026-11-30 18:16:57.785601-- --info-- --范围: 500 - 30000--
+--2026-11-30 18:16:57.787232-- --info-- --2000 > 30000,--
+--2026-11-30 18:16:57.787232-- --info-- --🔄 先归零...--
+--2026-11-30 18:16:58.293617-- --info-- --🔄 从 1% 逐步增加...--
+--2026-11-30 18:16:58.429800-- --info-- --  1%: 当前值=750--
+--2026-11-30 18:16:59.010756-- --info-- --✅ 达到目标: 2000 >= 2000 (在 5% 位置)--
+--2026-11-30 18:16:59.051587-- --info-- --✅ 设置完成: 2000--
+--2026-11-30 18:17:04.063554-- --info-- --set_slider_value begin.... 目标: 96--
+--2026-11-30 18:17:05.202606-- --info-- --范围: 6 - 84--
+--2026-11-30 18:17:05.204121-- --info-- --96 > 84,--
+--2026-11-30 18:17:05.204121-- --err_info-- --target_value > max_val: 96 > 84--
+--2026-11-30 18:17:05.208256-- --err-- --Traceback (most recent call last):
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 61, in __init__
+    uc.loop().run_until_complete(self.run(port))
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 641, in run_until_complete
+    return future.result()
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 533, in run
+    await asyncio.wait_for(self.fillForm(), timeout=150)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\tasks.py", line 447, in wait_for
+    return fut.result()
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 214, in fillForm
+    raise Exception('statea2 is false')
+Exception: statea2 is false
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\e\simulatoreBr\TimeOutZhang.py", line 75, in wrapper
+    task_result = task_func(*args, **kwargs)
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 77, in __init__
+    raise Exception(errString)
+Exception: fillFormError: Traceback (most recent call last):
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 61, in __init__
+    uc.loop().run_until_complete(self.run(port))
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 641, in run_until_complete
+    return future.result()
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 533, in run
+    await asyncio.wait_for(self.fillForm(), timeout=150)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\tasks.py", line 447, in wait_for
+    return fut.result()
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 214, in fillForm
+    raise Exception('statea2 is false')
+Exception: statea2 is false
+
+--
+--2026-11-30 18:17:07.218017-- --DetailsDic-- --{}--
+--2026-11-30 18:17:07.218522-- --inputDicOri-- --{'id': 316, 'ENTITY': 'AGOS', 'total_amount': 2000, 'rate': -1, 'PURPOSE': '-1', 'duration': 120, 'ON_OFF': 1}--
+--2026-11-30 18:17:07.220046-- --info-- --execute count 1--
+--2026-11-30 18:17:11.366876-- --inputDicOri_fillForm-- --{'id': 316, 'ENTITY': 'AGOS', 'total_amount': 2000, 'rate': -1, 'PURPOSE': '-1', 'duration': 120, 'ON_OFF': 1}--
+--2026-11-30 18:17:14.438469-- --info-- -- begin set_slider_value total_amount--
+--2026-11-30 18:17:14.440032-- --info-- --set_slider_value begin.... 目标: 2000--
+--2026-11-30 18:17:15.554659-- --info-- --范围: 500 - 30000--
+--2026-11-30 18:17:15.556275-- --info-- --2000 > 30000,--
+--2026-11-30 18:17:15.556275-- --info-- --🔄 先归零...--
+--2026-11-30 18:17:16.079474-- --info-- --🔄 从 1% 逐步增加...--
+--2026-11-30 18:17:16.229353-- --info-- --  1%: 当前值=750--
+--2026-11-30 18:17:16.814536-- --info-- --✅ 达到目标: 2000 >= 2000 (在 5% 位置)--
+--2026-11-30 18:17:16.854934-- --info-- --✅ 设置完成: 2000--
+--2026-11-30 18:17:21.855651-- --info-- --set_slider_value begin.... 目标: 120--
+--2026-11-30 18:17:22.923450-- --info-- --范围: 6 - 84--
+--2026-11-30 18:17:22.925118-- --info-- --120 > 84,--
+--2026-11-30 18:17:22.926125-- --err_info-- --target_value > max_val: 120 > 84--
+--2026-11-30 18:17:22.929744-- --err-- --Traceback (most recent call last):
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 61, in __init__
+    uc.loop().run_until_complete(self.run(port))
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 641, in run_until_complete
+    return future.result()
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 533, in run
+    await asyncio.wait_for(self.fillForm(), timeout=150)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\tasks.py", line 447, in wait_for
+    return fut.result()
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 214, in fillForm
+    raise Exception('statea2 is false')
+Exception: statea2 is false
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\e\simulatoreBr\TimeOutZhang.py", line 75, in wrapper
+    task_result = task_func(*args, **kwargs)
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 77, in __init__
+    raise Exception(errString)
+Exception: fillFormError: Traceback (most recent call last):
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 61, in __init__
+    uc.loop().run_until_complete(self.run(port))
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 641, in run_until_complete
+    return future.result()
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 533, in run
+    await asyncio.wait_for(self.fillForm(), timeout=150)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\tasks.py", line 447, in wait_for
+    return fut.result()
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 214, in fillForm
+    raise Exception('statea2 is false')
+Exception: statea2 is false
+
+--
+--2026-11-30 18:17:24.939948-- --info-- --execute count 2--
+--2026-11-30 18:17:29.471077-- --inputDicOri_fillForm-- --{'id': 316, 'ENTITY': 'AGOS', 'total_amount': 2000, 'rate': -1, 'PURPOSE': '-1', 'duration': 120, 'ON_OFF': 1}--
+--2026-11-30 18:17:51.694188-- --info-- -- begin set_slider_value total_amount--
+--2026-11-30 18:17:51.695863-- --info-- --set_slider_value begin.... 目标: 2000--
+--2026-11-30 18:18:01.707728-- --err_info-- --Traceback (most recent call last):
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 87, in set_slider_value
+    await page.wait_for(f'input#{slider_id}', timeout=10)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\nodriver\core\tab.py", line 1296, in wait_for
+    raise asyncio.TimeoutError(
+asyncio.exceptions.TimeoutError: time ran out while waiting for input#range-slider-amount
+--
+--2026-11-30 18:18:01.711290-- --err-- --Traceback (most recent call last):
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 61, in __init__
+    uc.loop().run_until_complete(self.run(port))
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 641, in run_until_complete
+    return future.result()
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 533, in run
+    await asyncio.wait_for(self.fillForm(), timeout=150)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\tasks.py", line 447, in wait_for
+    return fut.result()
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 209, in fillForm
+    raise Exception('statea1 is false')
+Exception: statea1 is false
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\e\simulatoreBr\TimeOutZhang.py", line 75, in wrapper
+    task_result = task_func(*args, **kwargs)
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 77, in __init__
+    raise Exception(errString)
+Exception: fillFormError: Traceback (most recent call last):
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 61, in __init__
+    uc.loop().run_until_complete(self.run(port))
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 641, in run_until_complete
+    return future.result()
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 533, in run
+    await asyncio.wait_for(self.fillForm(), timeout=150)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\tasks.py", line 447, in wait_for
+    return fut.result()
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 209, in fillForm
+    raise Exception('statea1 is false')
+Exception: statea1 is false
+
+--
+--2026-11-30 18:18:03.722135-- --DetailsDic-- --{}--
+--2026-11-30 18:18:03.724035-- --inputDicOri-- --{'id': 317, 'ENTITY': 'AGOS', 'total_amount': 3000, 'rate': -1, 'PURPOSE': '-1', 'duration': 12, 'ON_OFF': 1}--
+--2026-11-30 18:18:03.724035-- --info-- --execute count 1--
+--2026-11-30 18:18:07.958738-- --inputDicOri_fillForm-- --{'id': 317, 'ENTITY': 'AGOS', 'total_amount': 3000, 'rate': -1, 'PURPOSE': '-1', 'duration': 12, 'ON_OFF': 1}--
+--2026-11-30 18:18:12.967516-- --info-- -- begin set_slider_value total_amount--
+--2026-11-30 18:18:12.969110-- --info-- --set_slider_value begin.... 目标: 3000--
+--2026-11-30 18:18:14.282867-- --info-- --范围: 500 - 30000--
+--2026-11-30 18:18:14.284561-- --info-- --3000 > 30000,--
+--2026-11-30 18:18:14.285094-- --info-- --🔄 先归零...--
+--2026-11-30 18:18:14.785421-- --info-- --🔄 从 1% 逐步增加...--
+--2026-11-30 18:18:15.048988-- --info-- --  1%: 当前值=750--
+--2026-11-30 18:18:16.433442-- --info-- --✅ 达到目标: 3250 >= 3000 (在 9% 位置)--
+--2026-11-30 18:18:16.472826-- --info-- --✅ 设置完成: 3250--
+--2026-11-30 18:18:21.478059-- --info-- --set_slider_value begin.... 目标: 12--
+--2026-11-30 18:18:22.628113-- --info-- --范围: 12 - 120--
+--2026-11-30 18:18:22.629638-- --info-- --12 > 120,--
+--2026-11-30 18:18:22.629638-- --info-- --🔄 先归零...--
+--2026-11-30 18:18:23.122324-- --info-- --🔄 从 1% 逐步增加...--
+--2026-11-30 18:18:23.265051-- --info-- --  1%: 当前值=12--
+--2026-11-30 18:18:23.266748-- --info-- --✅ 达到目标: 12 >= 12 (在 1% 位置)--
+--2026-11-30 18:18:23.311920-- --info-- --✅ 设置完成: 12--

@@ -1,0 +1,975 @@
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+20261202102732
+Log Begin
+--2026-12-02 10:27:32.883684-- --inputTb query-- --
+        select zinput.* from  input_simulatori_all as zinput
+            where zinput.ON_OFF = 1
+            and zinput.ENTITY = 'AGOS'
+            and zinput.id not in (
+                select id_input 
+                from output_simulatori as zoutput 
+                where zoutput.fetching_date>='2026-11-30'
+                and zoutput.TS00 = 'AGOS'
+        )
+    --
+--2026-12-02 10:27:33.204309-- --input_dataFrame-- --    id ENTITY  total_amount  rate PURPOSE  duration  ON_OFF
+0  305   AGOS          1000    -1      -1        96       1
+1  306   AGOS          1000    -1      -1       120       1
+2  315   AGOS          2000    -1      -1        96       1
+3  316   AGOS          2000    -1      -1       120       1--
+--2026-12-02 10:27:33.225284-- --inputDicOri-- --{'id': 305, 'ENTITY': 'AGOS', 'total_amount': 1000, 'rate': -1, 'PURPOSE': '-1', 'duration': 96, 'ON_OFF': 1}--
+--2026-12-02 10:27:33.225284-- --info-- --execute count 1--
+--2026-12-02 10:27:37.658447-- --inputDicOri_fillForm-- --{'id': 305, 'ENTITY': 'AGOS', 'total_amount': 1000, 'rate': -1, 'PURPOSE': '-1', 'duration': 96, 'ON_OFF': 1}--
+--2026-12-02 10:27:59.989074-- --info-- -- begin set_slider_value total_amount--
+--2026-12-02 10:27:59.990660-- --info-- --set_slider_value begin.... 目标: 1000--
+--2026-12-02 10:28:01.054375-- --info-- --范围: 500 - 30000--
+--2026-12-02 10:28:01.054903-- --info-- --1000 > 30000,--
+--2026-12-02 10:28:01.055423-- --info-- --🔄 先归零...--
+--2026-12-02 10:28:01.564255-- --info-- --🔄 从 1% 逐步增加...--
+--2026-12-02 10:28:01.698442-- --info-- --  1%: 当前值=750--
+--2026-12-02 10:28:01.824596-- --info-- --✅ 达到目标: 1000 >= 1000 (在 2% 位置)--
+--2026-12-02 10:28:01.859821-- --info-- --✅ 设置完成: 1000--
+--2026-12-02 10:28:06.890935-- --info-- --set_slider_value begin.... 目标: 96--
+--2026-12-02 10:28:08.087353-- --info-- --范围: 6 - 84--
+--2026-12-02 10:28:08.088869-- --info-- --96 > 84,--
+--2026-12-02 10:28:08.088869-- --err_info-- --target_value > max_val: 96 > 84--
+--2026-12-02 10:28:08.179731-- --err-- --Traceback (most recent call last):
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 61, in __init__
+    uc.loop().run_until_complete(self.run(port))
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 641, in run_until_complete
+    return future.result()
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 533, in run
+    await asyncio.wait_for(self.fillForm(), timeout=150)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\tasks.py", line 447, in wait_for
+    return fut.result()
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 214, in fillForm
+    raise Exception('statea2 is false')
+Exception: statea2 is false
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\e\simulatoreBr\TimeOutZhang.py", line 75, in wrapper
+    task_result = task_func(*args, **kwargs)
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 77, in __init__
+    raise Exception(errString)
+Exception: fillFormError: Traceback (most recent call last):
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 61, in __init__
+    uc.loop().run_until_complete(self.run(port))
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 641, in run_until_complete
+    return future.result()
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 533, in run
+    await asyncio.wait_for(self.fillForm(), timeout=150)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\tasks.py", line 447, in wait_for
+    return fut.result()
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 214, in fillForm
+    raise Exception('statea2 is false')
+Exception: statea2 is false
+
+--
+--2026-12-02 10:28:10.194862-- --info-- --execute count 2--
+--2026-12-02 10:28:14.401745-- --inputDicOri_fillForm-- --{'id': 305, 'ENTITY': 'AGOS', 'total_amount': 1000, 'rate': -1, 'PURPOSE': '-1', 'duration': 96, 'ON_OFF': 1}--
+--2026-12-02 10:28:17.475772-- --info-- -- begin set_slider_value total_amount--
+--2026-12-02 10:28:17.477352-- --info-- --set_slider_value begin.... 目标: 1000--
+--2026-12-02 10:28:18.609090-- --info-- --范围: 500 - 30000--
+--2026-12-02 10:28:18.610606-- --info-- --1000 > 30000,--
+--2026-12-02 10:28:18.612161-- --info-- --🔄 先归零...--
+--2026-12-02 10:28:19.122037-- --info-- --🔄 从 1% 逐步增加...--
+--2026-12-02 10:28:19.275290-- --info-- --  1%: 当前值=750--
+--2026-12-02 10:28:19.361370-- --info-- --✅ 达到目标: 1000 >= 1000 (在 2% 位置)--
+--2026-12-02 10:28:19.400040-- --info-- --✅ 设置完成: 1000--
+--2026-12-02 10:28:24.405605-- --info-- --set_slider_value begin.... 目标: 96--
+--2026-12-02 10:28:25.599860-- --info-- --范围: 6 - 84--
+--2026-12-02 10:28:25.599860-- --info-- --96 > 84,--
+--2026-12-02 10:28:25.601401-- --err_info-- --target_value > max_val: 96 > 84--
+--2026-12-02 10:28:25.602919-- --err-- --Traceback (most recent call last):
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 61, in __init__
+    uc.loop().run_until_complete(self.run(port))
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 641, in run_until_complete
+    return future.result()
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 533, in run
+    await asyncio.wait_for(self.fillForm(), timeout=150)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\tasks.py", line 447, in wait_for
+    return fut.result()
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 214, in fillForm
+    raise Exception('statea2 is false')
+Exception: statea2 is false
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\e\simulatoreBr\TimeOutZhang.py", line 75, in wrapper
+    task_result = task_func(*args, **kwargs)
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 77, in __init__
+    raise Exception(errString)
+Exception: fillFormError: Traceback (most recent call last):
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 61, in __init__
+    uc.loop().run_until_complete(self.run(port))
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 641, in run_until_complete
+    return future.result()
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 533, in run
+    await asyncio.wait_for(self.fillForm(), timeout=150)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\tasks.py", line 447, in wait_for
+    return fut.result()
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 214, in fillForm
+    raise Exception('statea2 is false')
+Exception: statea2 is false
+
+--
+--2026-12-02 10:28:27.617091-- --DetailsDic-- --{}--
+--2026-12-02 10:28:27.986852-- --Error-- --Traceback (most recent call last):
+  File "C:\e\simulatoreBr\dbTools.py", line 33, in _exctuteSQLList
+    cursor.execute(query)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\MySQLdb\cursors.py", line 179, in execute
+    res = self._query(mogrified_query)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\MySQLdb\cursors.py", line 330, in _query
+    db.query(q)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\MySQLdb\connections.py", line 286, in query
+    _mysql.connection.query(self, query)
+MySQLdb.InternalError: (2, "File 'csvdata/outputAgos20261202102733.csv' not found (Errcode: 2)")
+--
+--2026-12-02 10:28:27.988364-- --inputTb querylist-- --['CREATE TEMPORARY TABLE IF NOT EXISTS output_simulatori_ram2 AS (SELECT * FROM output_simulatori_ram LIMIT 0)', 'LOAD DATA LOCAL INFILE \'csvdata/outputAgos20261202102733.csv\'\n    INTO TABLE output_simulatori_ram2\n    FIELDS TERMINATED BY \',\'\n    ENCLOSED BY \'"\'\n    LINES TERMINATED BY \'\\r\\n\'\n    IGNORE 1 LINES;', '\n    INSERT INTO output_simulatori (\n        fetching_date,\n        id_input,\n        rata_mensile,\n        TS00,\n        TS01,\n        TS02,\n        TS03,\n        TS04,\n        TS05,\n        TS06,\n        TS07,\n        TS08,\n        TS09,\n        TS10,\n        TS11,\n        TS12,\n        TS13,\n        TS14,\n        TS15,\n        TS16,\n        TS17,\n        TS18,\n        TS19,\n        TS20,\n        TS21,\n        TS22,\n        TS23,\n        TS24,\n        TS25,\n        TS26,\n        TS27,\n        TS28,\n        TS29,\n        TS30,\n        TS31,\n        TS32,\n        TS33,\n        TS34,\n        TS35,\n        TS36,\n        TS37\n    )\n    select * from output_simulatori_ram2\n    ', 'DROP TABLE output_simulatori_ram2']--
+--2026-12-02 10:28:27.988364-- --load csv to table fail csvdata/outputAgos20261202102733.csv-- --NoneType: None
+--
+--2026-12-02 10:28:27.989902-- --load csv to table fail-- --NoneType: None
+--
+--2026-12-02 10:28:28.175561-- --Error-- --Traceback (most recent call last):
+  File "C:\e\simulatoreBr\dbTools.py", line 33, in _exctuteSQLList
+    cursor.execute(query)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\MySQLdb\cursors.py", line 179, in execute
+    res = self._query(mogrified_query)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\MySQLdb\cursors.py", line 330, in _query
+    db.query(q)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\MySQLdb\connections.py", line 286, in query
+    _mysql.connection.query(self, query)
+MySQLdb.InternalError: (2, "File 'csvdata/outputAgos20261202102733.csv' not found (Errcode: 2)")
+--
+--2026-12-02 10:28:28.177086-- --inputTb querylist-- --['CREATE TEMPORARY TABLE IF NOT EXISTS output_simulatori_ram5 AS (SELECT * FROM output_simulatori_ram LIMIT 0)', 'LOAD DATA LOCAL INFILE \'csvdata/outputAgos20261202102733.csv\'\n    INTO TABLE output_simulatori_ram5\n    FIELDS TERMINATED BY \',\'\n    ENCLOSED BY \'"\'\n    LINES TERMINATED BY \'\\r\\n\'\n    IGNORE 1 LINES;', '\n    INSERT INTO output_simulatori (\n        fetching_date,\n        id_input,\n        rata_mensile,\n        TS00,\n        TS01,\n        TS02,\n        TS03,\n        TS04,\n        TS05,\n        TS06,\n        TS07,\n        TS08,\n        TS09,\n        TS10,\n        TS11,\n        TS12,\n        TS13,\n        TS14,\n        TS15,\n        TS16,\n        TS17,\n        TS18,\n        TS19,\n        TS20,\n        TS21,\n        TS22,\n        TS23,\n        TS24,\n        TS25,\n        TS26,\n        TS27,\n        TS28,\n        TS29,\n        TS30,\n        TS31,\n        TS32,\n        TS33,\n        TS34,\n        TS35,\n        TS36,\n        TS37\n    )\n    select * from output_simulatori_ram5\n    ', 'DROP TABLE output_simulatori_ram5']--
+--2026-12-02 10:28:28.177086-- --load csv to table fail csvdata/outputAgos20261202102733.csv-- --NoneType: None
+--
+--2026-12-02 10:28:28.178603-- --load csv to table fail-- --NoneType: None
+--
+--2026-12-02 10:28:28.532040-- --Error-- --Traceback (most recent call last):
+  File "C:\e\simulatoreBr\dbTools.py", line 33, in _exctuteSQLList
+    cursor.execute(query)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\MySQLdb\cursors.py", line 179, in execute
+    res = self._query(mogrified_query)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\MySQLdb\cursors.py", line 330, in _query
+    db.query(q)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\MySQLdb\connections.py", line 286, in query
+    _mysql.connection.query(self, query)
+MySQLdb.InternalError: (2, "File 'csvdata/outputAgos20261202102733.csv' not found (Errcode: 2)")
+--
+--2026-12-02 10:28:28.532040-- --inputTb querylist-- --['CREATE TEMPORARY TABLE IF NOT EXISTS output_simulatori_ram5 AS (SELECT * FROM output_simulatori_ram LIMIT 0)', 'LOAD DATA LOCAL INFILE \'csvdata/outputAgos20261202102733.csv\'\n    INTO TABLE output_simulatori_ram5\n    FIELDS TERMINATED BY \',\'\n    ENCLOSED BY \'"\'\n    LINES TERMINATED BY \'\\r\\n\'\n    IGNORE 1 LINES;', '\n    INSERT INTO output_simulatori (\n        fetching_date,\n        id_input,\n        rata_mensile,\n        TS00,\n        TS01,\n        TS02,\n        TS03,\n        TS04,\n        TS05,\n        TS06,\n        TS07,\n        TS08,\n        TS09,\n        TS10,\n        TS11,\n        TS12,\n        TS13,\n        TS14,\n        TS15,\n        TS16,\n        TS17,\n        TS18,\n        TS19,\n        TS20,\n        TS21,\n        TS22,\n        TS23,\n        TS24,\n        TS25,\n        TS26,\n        TS27,\n        TS28,\n        TS29,\n        TS30,\n        TS31,\n        TS32,\n        TS33,\n        TS34,\n        TS35,\n        TS36,\n        TS37\n    )\n    select * from output_simulatori_ram5\n    ', 'DROP TABLE output_simulatori_ram5']--
+--2026-12-02 10:28:28.534098-- --load csv to table fail csvdata/outputAgos20261202102733.csv-- --NoneType: None
+--
+--2026-12-02 10:28:28.534631-- --load csv to table fail-- --NoneType: None
+--
+--2026-12-02 10:28:28.820021-- --Error-- --Traceback (most recent call last):
+  File "C:\e\simulatoreBr\dbTools.py", line 33, in _exctuteSQLList
+    cursor.execute(query)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\MySQLdb\cursors.py", line 179, in execute
+    res = self._query(mogrified_query)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\MySQLdb\cursors.py", line 330, in _query
+    db.query(q)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\MySQLdb\connections.py", line 286, in query
+    _mysql.connection.query(self, query)
+MySQLdb.InternalError: (2, "File 'csvdata/outputAgos20261202102733.csv' not found (Errcode: 2)")
+--
+--2026-12-02 10:28:28.821573-- --inputTb querylist-- --['CREATE TEMPORARY TABLE IF NOT EXISTS output_simulatori_ram2 AS (SELECT * FROM output_simulatori_ram LIMIT 0)', 'LOAD DATA LOCAL INFILE \'csvdata/outputAgos20261202102733.csv\'\n    INTO TABLE output_simulatori_ram2\n    FIELDS TERMINATED BY \',\'\n    ENCLOSED BY \'"\'\n    LINES TERMINATED BY \'\\r\\n\'\n    IGNORE 1 LINES;', '\n    INSERT INTO output_simulatori (\n        fetching_date,\n        id_input,\n        rata_mensile,\n        TS00,\n        TS01,\n        TS02,\n        TS03,\n        TS04,\n        TS05,\n        TS06,\n        TS07,\n        TS08,\n        TS09,\n        TS10,\n        TS11,\n        TS12,\n        TS13,\n        TS14,\n        TS15,\n        TS16,\n        TS17,\n        TS18,\n        TS19,\n        TS20,\n        TS21,\n        TS22,\n        TS23,\n        TS24,\n        TS25,\n        TS26,\n        TS27,\n        TS28,\n        TS29,\n        TS30,\n        TS31,\n        TS32,\n        TS33,\n        TS34,\n        TS35,\n        TS36,\n        TS37\n    )\n    select * from output_simulatori_ram2\n    ', 'DROP TABLE output_simulatori_ram2']--
+--2026-12-02 10:28:28.823100-- --load csv to table fail csvdata/outputAgos20261202102733.csv-- --NoneType: None
+--
+--2026-12-02 10:28:28.823624-- --load csv to table fail-- --NoneType: None
+--
+--2026-12-02 10:28:29.017699-- --Error-- --Traceback (most recent call last):
+  File "C:\e\simulatoreBr\dbTools.py", line 33, in _exctuteSQLList
+    cursor.execute(query)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\MySQLdb\cursors.py", line 179, in execute
+    res = self._query(mogrified_query)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\MySQLdb\cursors.py", line 330, in _query
+    db.query(q)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\MySQLdb\connections.py", line 286, in query
+    _mysql.connection.query(self, query)
+MySQLdb.InternalError: (2, "File 'csvdata/outputAgos20261202102733.csv' not found (Errcode: 2)")
+--
+--2026-12-02 10:28:29.019224-- --inputTb querylist-- --['CREATE TEMPORARY TABLE IF NOT EXISTS output_simulatori_ram4 AS (SELECT * FROM output_simulatori_ram LIMIT 0)', 'LOAD DATA LOCAL INFILE \'csvdata/outputAgos20261202102733.csv\'\n    INTO TABLE output_simulatori_ram4\n    FIELDS TERMINATED BY \',\'\n    ENCLOSED BY \'"\'\n    LINES TERMINATED BY \'\\r\\n\'\n    IGNORE 1 LINES;', '\n    INSERT INTO output_simulatori (\n        fetching_date,\n        id_input,\n        rata_mensile,\n        TS00,\n        TS01,\n        TS02,\n        TS03,\n        TS04,\n        TS05,\n        TS06,\n        TS07,\n        TS08,\n        TS09,\n        TS10,\n        TS11,\n        TS12,\n        TS13,\n        TS14,\n        TS15,\n        TS16,\n        TS17,\n        TS18,\n        TS19,\n        TS20,\n        TS21,\n        TS22,\n        TS23,\n        TS24,\n        TS25,\n        TS26,\n        TS27,\n        TS28,\n        TS29,\n        TS30,\n        TS31,\n        TS32,\n        TS33,\n        TS34,\n        TS35,\n        TS36,\n        TS37\n    )\n    select * from output_simulatori_ram4\n    ', 'DROP TABLE output_simulatori_ram4']--
+--2026-12-02 10:28:29.019224-- --load csv to table fail csvdata/outputAgos20261202102733.csv-- --NoneType: None
+--
+--2026-12-02 10:28:29.020750-- --load csv to table fail-- --NoneType: None
+--
+--2026-12-02 10:28:29.022331-- --inputDicOri-- --{'id': 306, 'ENTITY': 'AGOS', 'total_amount': 1000, 'rate': -1, 'PURPOSE': '-1', 'duration': 120, 'ON_OFF': 1}--
+--2026-12-02 10:28:29.023853-- --info-- --execute count 1--
+--2026-12-02 10:28:33.254105-- --inputDicOri_fillForm-- --{'id': 306, 'ENTITY': 'AGOS', 'total_amount': 1000, 'rate': -1, 'PURPOSE': '-1', 'duration': 120, 'ON_OFF': 1}--
+--2026-12-02 10:28:36.365908-- --info-- -- begin set_slider_value total_amount--
+--2026-12-02 10:28:36.367524-- --info-- --set_slider_value begin.... 目标: 1000--
+--2026-12-02 10:28:37.457445-- --info-- --范围: 500 - 30000--
+--2026-12-02 10:28:37.457445-- --info-- --1000 > 30000,--
+--2026-12-02 10:28:37.458965-- --info-- --🔄 先归零...--
+--2026-12-02 10:28:37.963550-- --info-- --🔄 从 1% 逐步增加...--
+--2026-12-02 10:28:38.098866-- --info-- --  1%: 当前值=750--
+--2026-12-02 10:28:38.243017-- --info-- --✅ 达到目标: 1000 >= 1000 (在 2% 位置)--
+--2026-12-02 10:28:38.277505-- --info-- --✅ 设置完成: 1000--
+--2026-12-02 10:28:43.274119-- --info-- --set_slider_value begin.... 目标: 120--
+--2026-12-02 10:28:44.454773-- --info-- --范围: 6 - 84--
+--2026-12-02 10:28:44.454773-- --info-- --120 > 84,--
+--2026-12-02 10:28:44.456288-- --err_info-- --target_value > max_val: 120 > 84--
+--2026-12-02 10:28:44.459431-- --err-- --Traceback (most recent call last):
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 61, in __init__
+    uc.loop().run_until_complete(self.run(port))
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 641, in run_until_complete
+    return future.result()
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 533, in run
+    await asyncio.wait_for(self.fillForm(), timeout=150)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\tasks.py", line 447, in wait_for
+    return fut.result()
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 214, in fillForm
+    raise Exception('statea2 is false')
+Exception: statea2 is false
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\e\simulatoreBr\TimeOutZhang.py", line 75, in wrapper
+    task_result = task_func(*args, **kwargs)
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 77, in __init__
+    raise Exception(errString)
+Exception: fillFormError: Traceback (most recent call last):
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 61, in __init__
+    uc.loop().run_until_complete(self.run(port))
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 641, in run_until_complete
+    return future.result()
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 533, in run
+    await asyncio.wait_for(self.fillForm(), timeout=150)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\tasks.py", line 447, in wait_for
+    return fut.result()
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 214, in fillForm
+    raise Exception('statea2 is false')
+Exception: statea2 is false
+
+--
+--2026-12-02 10:28:46.474972-- --info-- --execute count 2--
+--2026-12-02 10:28:50.711811-- --inputDicOri_fillForm-- --{'id': 306, 'ENTITY': 'AGOS', 'total_amount': 1000, 'rate': -1, 'PURPOSE': '-1', 'duration': 120, 'ON_OFF': 1}--
+--2026-12-02 10:28:53.777162-- --info-- -- begin set_slider_value total_amount--
+--2026-12-02 10:28:53.778739-- --info-- --set_slider_value begin.... 目标: 1000--
+--2026-12-02 10:28:54.840048-- --info-- --范围: 500 - 30000--
+--2026-12-02 10:28:54.840048-- --info-- --1000 > 30000,--
+--2026-12-02 10:28:54.841583-- --info-- --🔄 先归零...--
+--2026-12-02 10:28:55.353743-- --info-- --🔄 从 1% 逐步增加...--
+--2026-12-02 10:28:55.488312-- --info-- --  1%: 当前值=750--
+--2026-12-02 10:28:55.651263-- --info-- --✅ 达到目标: 1000 >= 1000 (在 2% 位置)--
+--2026-12-02 10:28:55.685588-- --info-- --✅ 设置完成: 1000--
+--2026-12-02 10:29:00.701197-- --info-- --set_slider_value begin.... 目标: 120--
+--2026-12-02 10:29:01.837374-- --info-- --范围: 6 - 84--
+--2026-12-02 10:29:01.837374-- --info-- --120 > 84,--
+--2026-12-02 10:29:01.838892-- --err_info-- --target_value > max_val: 120 > 84--
+--2026-12-02 10:29:01.842004-- --err-- --Traceback (most recent call last):
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 61, in __init__
+    uc.loop().run_until_complete(self.run(port))
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 641, in run_until_complete
+    return future.result()
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 533, in run
+    await asyncio.wait_for(self.fillForm(), timeout=150)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\tasks.py", line 447, in wait_for
+    return fut.result()
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 214, in fillForm
+    raise Exception('statea2 is false')
+Exception: statea2 is false
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\e\simulatoreBr\TimeOutZhang.py", line 75, in wrapper
+    task_result = task_func(*args, **kwargs)
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 77, in __init__
+    raise Exception(errString)
+Exception: fillFormError: Traceback (most recent call last):
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 61, in __init__
+    uc.loop().run_until_complete(self.run(port))
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 641, in run_until_complete
+    return future.result()
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 533, in run
+    await asyncio.wait_for(self.fillForm(), timeout=150)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\tasks.py", line 447, in wait_for
+    return fut.result()
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 214, in fillForm
+    raise Exception('statea2 is false')
+Exception: statea2 is false
+
+--
+--2026-12-02 10:29:03.856449-- --DetailsDic-- --{}--
+--2026-12-02 10:29:04.092086-- --Error-- --Traceback (most recent call last):
+  File "C:\e\simulatoreBr\dbTools.py", line 33, in _exctuteSQLList
+    cursor.execute(query)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\MySQLdb\cursors.py", line 179, in execute
+    res = self._query(mogrified_query)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\MySQLdb\cursors.py", line 330, in _query
+    db.query(q)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\MySQLdb\connections.py", line 286, in query
+    _mysql.connection.query(self, query)
+MySQLdb.InternalError: (2, "File 'csvdata/outputAgos20261202102829.csv' not found (Errcode: 2)")
+--
+--2026-12-02 10:29:04.093619-- --inputTb querylist-- --['CREATE TEMPORARY TABLE IF NOT EXISTS output_simulatori_ram1 AS (SELECT * FROM output_simulatori_ram LIMIT 0)', 'LOAD DATA LOCAL INFILE \'csvdata/outputAgos20261202102829.csv\'\n    INTO TABLE output_simulatori_ram1\n    FIELDS TERMINATED BY \',\'\n    ENCLOSED BY \'"\'\n    LINES TERMINATED BY \'\\r\\n\'\n    IGNORE 1 LINES;', '\n    INSERT INTO output_simulatori (\n        fetching_date,\n        id_input,\n        rata_mensile,\n        TS00,\n        TS01,\n        TS02,\n        TS03,\n        TS04,\n        TS05,\n        TS06,\n        TS07,\n        TS08,\n        TS09,\n        TS10,\n        TS11,\n        TS12,\n        TS13,\n        TS14,\n        TS15,\n        TS16,\n        TS17,\n        TS18,\n        TS19,\n        TS20,\n        TS21,\n        TS22,\n        TS23,\n        TS24,\n        TS25,\n        TS26,\n        TS27,\n        TS28,\n        TS29,\n        TS30,\n        TS31,\n        TS32,\n        TS33,\n        TS34,\n        TS35,\n        TS36,\n        TS37\n    )\n    select * from output_simulatori_ram1\n    ', 'DROP TABLE output_simulatori_ram1']--
+--2026-12-02 10:29:04.093619-- --load csv to table fail csvdata/outputAgos20261202102829.csv-- --NoneType: None
+--
+--2026-12-02 10:29:04.095147-- --load csv to table fail-- --NoneType: None
+--
+--2026-12-02 10:29:04.295470-- --Error-- --Traceback (most recent call last):
+  File "C:\e\simulatoreBr\dbTools.py", line 33, in _exctuteSQLList
+    cursor.execute(query)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\MySQLdb\cursors.py", line 179, in execute
+    res = self._query(mogrified_query)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\MySQLdb\cursors.py", line 330, in _query
+    db.query(q)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\MySQLdb\connections.py", line 286, in query
+    _mysql.connection.query(self, query)
+MySQLdb.InternalError: (2, "File 'csvdata/outputAgos20261202102829.csv' not found (Errcode: 2)")
+--
+--2026-12-02 10:29:04.297001-- --inputTb querylist-- --['CREATE TEMPORARY TABLE IF NOT EXISTS output_simulatori_ram1 AS (SELECT * FROM output_simulatori_ram LIMIT 0)', 'LOAD DATA LOCAL INFILE \'csvdata/outputAgos20261202102829.csv\'\n    INTO TABLE output_simulatori_ram1\n    FIELDS TERMINATED BY \',\'\n    ENCLOSED BY \'"\'\n    LINES TERMINATED BY \'\\r\\n\'\n    IGNORE 1 LINES;', '\n    INSERT INTO output_simulatori (\n        fetching_date,\n        id_input,\n        rata_mensile,\n        TS00,\n        TS01,\n        TS02,\n        TS03,\n        TS04,\n        TS05,\n        TS06,\n        TS07,\n        TS08,\n        TS09,\n        TS10,\n        TS11,\n        TS12,\n        TS13,\n        TS14,\n        TS15,\n        TS16,\n        TS17,\n        TS18,\n        TS19,\n        TS20,\n        TS21,\n        TS22,\n        TS23,\n        TS24,\n        TS25,\n        TS26,\n        TS27,\n        TS28,\n        TS29,\n        TS30,\n        TS31,\n        TS32,\n        TS33,\n        TS34,\n        TS35,\n        TS36,\n        TS37\n    )\n    select * from output_simulatori_ram1\n    ', 'DROP TABLE output_simulatori_ram1']--
+--2026-12-02 10:29:04.298525-- --load csv to table fail csvdata/outputAgos20261202102829.csv-- --NoneType: None
+--
+--2026-12-02 10:29:04.298525-- --load csv to table fail-- --NoneType: None
+--
+--2026-12-02 10:29:04.557446-- --Error-- --Traceback (most recent call last):
+  File "C:\e\simulatoreBr\dbTools.py", line 33, in _exctuteSQLList
+    cursor.execute(query)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\MySQLdb\cursors.py", line 179, in execute
+    res = self._query(mogrified_query)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\MySQLdb\cursors.py", line 330, in _query
+    db.query(q)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\MySQLdb\connections.py", line 286, in query
+    _mysql.connection.query(self, query)
+MySQLdb.InternalError: (2, "File 'csvdata/outputAgos20261202102829.csv' not found (Errcode: 2)")
+--
+--2026-12-02 10:29:04.557446-- --inputTb querylist-- --['CREATE TEMPORARY TABLE IF NOT EXISTS output_simulatori_ram1 AS (SELECT * FROM output_simulatori_ram LIMIT 0)', 'LOAD DATA LOCAL INFILE \'csvdata/outputAgos20261202102829.csv\'\n    INTO TABLE output_simulatori_ram1\n    FIELDS TERMINATED BY \',\'\n    ENCLOSED BY \'"\'\n    LINES TERMINATED BY \'\\r\\n\'\n    IGNORE 1 LINES;', '\n    INSERT INTO output_simulatori (\n        fetching_date,\n        id_input,\n        rata_mensile,\n        TS00,\n        TS01,\n        TS02,\n        TS03,\n        TS04,\n        TS05,\n        TS06,\n        TS07,\n        TS08,\n        TS09,\n        TS10,\n        TS11,\n        TS12,\n        TS13,\n        TS14,\n        TS15,\n        TS16,\n        TS17,\n        TS18,\n        TS19,\n        TS20,\n        TS21,\n        TS22,\n        TS23,\n        TS24,\n        TS25,\n        TS26,\n        TS27,\n        TS28,\n        TS29,\n        TS30,\n        TS31,\n        TS32,\n        TS33,\n        TS34,\n        TS35,\n        TS36,\n        TS37\n    )\n    select * from output_simulatori_ram1\n    ', 'DROP TABLE output_simulatori_ram1']--
+--2026-12-02 10:29:04.558965-- --load csv to table fail csvdata/outputAgos20261202102829.csv-- --NoneType: None
+--
+--2026-12-02 10:29:04.560482-- --load csv to table fail-- --NoneType: None
+--
+--2026-12-02 10:29:04.813703-- --Error-- --Traceback (most recent call last):
+  File "C:\e\simulatoreBr\dbTools.py", line 33, in _exctuteSQLList
+    cursor.execute(query)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\MySQLdb\cursors.py", line 179, in execute
+    res = self._query(mogrified_query)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\MySQLdb\cursors.py", line 330, in _query
+    db.query(q)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\MySQLdb\connections.py", line 286, in query
+    _mysql.connection.query(self, query)
+MySQLdb.InternalError: (2, "File 'csvdata/outputAgos20261202102829.csv' not found (Errcode: 2)")
+--
+--2026-12-02 10:29:04.815237-- --inputTb querylist-- --['CREATE TEMPORARY TABLE IF NOT EXISTS output_simulatori_ram3 AS (SELECT * FROM output_simulatori_ram LIMIT 0)', 'LOAD DATA LOCAL INFILE \'csvdata/outputAgos20261202102829.csv\'\n    INTO TABLE output_simulatori_ram3\n    FIELDS TERMINATED BY \',\'\n    ENCLOSED BY \'"\'\n    LINES TERMINATED BY \'\\r\\n\'\n    IGNORE 1 LINES;', '\n    INSERT INTO output_simulatori (\n        fetching_date,\n        id_input,\n        rata_mensile,\n        TS00,\n        TS01,\n        TS02,\n        TS03,\n        TS04,\n        TS05,\n        TS06,\n        TS07,\n        TS08,\n        TS09,\n        TS10,\n        TS11,\n        TS12,\n        TS13,\n        TS14,\n        TS15,\n        TS16,\n        TS17,\n        TS18,\n        TS19,\n        TS20,\n        TS21,\n        TS22,\n        TS23,\n        TS24,\n        TS25,\n        TS26,\n        TS27,\n        TS28,\n        TS29,\n        TS30,\n        TS31,\n        TS32,\n        TS33,\n        TS34,\n        TS35,\n        TS36,\n        TS37\n    )\n    select * from output_simulatori_ram3\n    ', 'DROP TABLE output_simulatori_ram3']--
+--2026-12-02 10:29:04.816757-- --load csv to table fail csvdata/outputAgos20261202102829.csv-- --NoneType: None
+--
+--2026-12-02 10:29:04.816757-- --load csv to table fail-- --NoneType: None
+--
+--2026-12-02 10:29:05.067877-- --Error-- --Traceback (most recent call last):
+  File "C:\e\simulatoreBr\dbTools.py", line 33, in _exctuteSQLList
+    cursor.execute(query)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\MySQLdb\cursors.py", line 179, in execute
+    res = self._query(mogrified_query)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\MySQLdb\cursors.py", line 330, in _query
+    db.query(q)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\MySQLdb\connections.py", line 286, in query
+    _mysql.connection.query(self, query)
+MySQLdb.InternalError: (2, "File 'csvdata/outputAgos20261202102829.csv' not found (Errcode: 2)")
+--
+--2026-12-02 10:29:05.069404-- --inputTb querylist-- --['CREATE TEMPORARY TABLE IF NOT EXISTS output_simulatori_ram2 AS (SELECT * FROM output_simulatori_ram LIMIT 0)', 'LOAD DATA LOCAL INFILE \'csvdata/outputAgos20261202102829.csv\'\n    INTO TABLE output_simulatori_ram2\n    FIELDS TERMINATED BY \',\'\n    ENCLOSED BY \'"\'\n    LINES TERMINATED BY \'\\r\\n\'\n    IGNORE 1 LINES;', '\n    INSERT INTO output_simulatori (\n        fetching_date,\n        id_input,\n        rata_mensile,\n        TS00,\n        TS01,\n        TS02,\n        TS03,\n        TS04,\n        TS05,\n        TS06,\n        TS07,\n        TS08,\n        TS09,\n        TS10,\n        TS11,\n        TS12,\n        TS13,\n        TS14,\n        TS15,\n        TS16,\n        TS17,\n        TS18,\n        TS19,\n        TS20,\n        TS21,\n        TS22,\n        TS23,\n        TS24,\n        TS25,\n        TS26,\n        TS27,\n        TS28,\n        TS29,\n        TS30,\n        TS31,\n        TS32,\n        TS33,\n        TS34,\n        TS35,\n        TS36,\n        TS37\n    )\n    select * from output_simulatori_ram2\n    ', 'DROP TABLE output_simulatori_ram2']--
+--2026-12-02 10:29:05.069404-- --load csv to table fail csvdata/outputAgos20261202102829.csv-- --NoneType: None
+--
+--2026-12-02 10:29:05.070929-- --load csv to table fail-- --NoneType: None
+--
+--2026-12-02 10:29:05.072471-- --inputDicOri-- --{'id': 315, 'ENTITY': 'AGOS', 'total_amount': 2000, 'rate': -1, 'PURPOSE': '-1', 'duration': 96, 'ON_OFF': 1}--
+--2026-12-02 10:29:05.073986-- --info-- --execute count 1--
+--2026-12-02 10:29:09.524241-- --inputDicOri_fillForm-- --{'id': 315, 'ENTITY': 'AGOS', 'total_amount': 2000, 'rate': -1, 'PURPOSE': '-1', 'duration': 96, 'ON_OFF': 1}--
+--2026-12-02 10:29:12.601715-- --info-- -- begin set_slider_value total_amount--
+--2026-12-02 10:29:12.603258-- --info-- --set_slider_value begin.... 目标: 2000--
+--2026-12-02 10:29:13.676915-- --info-- --范围: 500 - 30000--
+--2026-12-02 10:29:13.678432-- --info-- --2000 > 30000,--
+--2026-12-02 10:29:13.679951-- --info-- --🔄 先归零...--
+--2026-12-02 10:29:14.174099-- --info-- --🔄 从 1% 逐步增加...--
+--2026-12-02 10:29:14.323183-- --info-- --  1%: 当前值=750--
+--2026-12-02 10:29:14.813798-- --info-- --✅ 达到目标: 2000 >= 2000 (在 5% 位置)--
+--2026-12-02 10:29:14.851490-- --info-- --✅ 设置完成: 2000--
+--2026-12-02 10:29:19.875793-- --info-- --set_slider_value begin.... 目标: 96--
+--2026-12-02 10:29:21.023738-- --info-- --范围: 6 - 84--
+--2026-12-02 10:29:21.023738-- --info-- --96 > 84,--
+--2026-12-02 10:29:21.025551-- --err_info-- --target_value > max_val: 96 > 84--
+--2026-12-02 10:29:21.028626-- --err-- --Traceback (most recent call last):
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 61, in __init__
+    uc.loop().run_until_complete(self.run(port))
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 641, in run_until_complete
+    return future.result()
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 533, in run
+    await asyncio.wait_for(self.fillForm(), timeout=150)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\tasks.py", line 447, in wait_for
+    return fut.result()
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 214, in fillForm
+    raise Exception('statea2 is false')
+Exception: statea2 is false
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\e\simulatoreBr\TimeOutZhang.py", line 75, in wrapper
+    task_result = task_func(*args, **kwargs)
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 77, in __init__
+    raise Exception(errString)
+Exception: fillFormError: Traceback (most recent call last):
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 61, in __init__
+    uc.loop().run_until_complete(self.run(port))
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 641, in run_until_complete
+    return future.result()
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 533, in run
+    await asyncio.wait_for(self.fillForm(), timeout=150)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\tasks.py", line 447, in wait_for
+    return fut.result()
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 214, in fillForm
+    raise Exception('statea2 is false')
+Exception: statea2 is false
+
+--
+--2026-12-02 10:29:23.039009-- --info-- --execute count 2--
+--2026-12-02 10:29:27.244098-- --inputDicOri_fillForm-- --{'id': 315, 'ENTITY': 'AGOS', 'total_amount': 2000, 'rate': -1, 'PURPOSE': '-1', 'duration': 96, 'ON_OFF': 1}--
+--2026-12-02 10:29:30.374043-- --info-- -- begin set_slider_value total_amount--
+--2026-12-02 10:29:30.374609-- --info-- --set_slider_value begin.... 目标: 2000--
+--2026-12-02 10:29:31.553418-- --info-- --范围: 500 - 30000--
+--2026-12-02 10:29:31.554495-- --info-- --2000 > 30000,--
+--2026-12-02 10:29:31.554495-- --info-- --🔄 先归零...--
+--2026-12-02 10:29:32.048170-- --info-- --🔄 从 1% 逐步增加...--
+--2026-12-02 10:29:32.198897-- --info-- --  1%: 当前值=750--
+--2026-12-02 10:29:32.729778-- --info-- --✅ 达到目标: 2000 >= 2000 (在 5% 位置)--
+--2026-12-02 10:29:32.765887-- --info-- --✅ 设置完成: 2000--
+--2026-12-02 10:29:37.770135-- --info-- --set_slider_value begin.... 目标: 96--
+--2026-12-02 10:29:38.932820-- --info-- --范围: 6 - 84--
+--2026-12-02 10:29:38.933827-- --info-- --96 > 84,--
+--2026-12-02 10:29:38.933827-- --err_info-- --target_value > max_val: 96 > 84--
+--2026-12-02 10:29:38.937027-- --err-- --Traceback (most recent call last):
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 61, in __init__
+    uc.loop().run_until_complete(self.run(port))
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 641, in run_until_complete
+    return future.result()
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 533, in run
+    await asyncio.wait_for(self.fillForm(), timeout=150)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\tasks.py", line 447, in wait_for
+    return fut.result()
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 214, in fillForm
+    raise Exception('statea2 is false')
+Exception: statea2 is false
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\e\simulatoreBr\TimeOutZhang.py", line 75, in wrapper
+    task_result = task_func(*args, **kwargs)
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 77, in __init__
+    raise Exception(errString)
+Exception: fillFormError: Traceback (most recent call last):
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 61, in __init__
+    uc.loop().run_until_complete(self.run(port))
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 641, in run_until_complete
+    return future.result()
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 533, in run
+    await asyncio.wait_for(self.fillForm(), timeout=150)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\tasks.py", line 447, in wait_for
+    return fut.result()
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 214, in fillForm
+    raise Exception('statea2 is false')
+Exception: statea2 is false
+
+--
+--2026-12-02 10:29:40.946384-- --DetailsDic-- --{}--
+--2026-12-02 10:29:41.157752-- --Error-- --Traceback (most recent call last):
+  File "C:\e\simulatoreBr\dbTools.py", line 33, in _exctuteSQLList
+    cursor.execute(query)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\MySQLdb\cursors.py", line 179, in execute
+    res = self._query(mogrified_query)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\MySQLdb\cursors.py", line 330, in _query
+    db.query(q)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\MySQLdb\connections.py", line 286, in query
+    _mysql.connection.query(self, query)
+MySQLdb.InternalError: (2, "File 'csvdata/outputAgos20261202102905.csv' not found (Errcode: 2)")
+--
+--2026-12-02 10:29:41.159280-- --inputTb querylist-- --['CREATE TEMPORARY TABLE IF NOT EXISTS output_simulatori_ram5 AS (SELECT * FROM output_simulatori_ram LIMIT 0)', 'LOAD DATA LOCAL INFILE \'csvdata/outputAgos20261202102905.csv\'\n    INTO TABLE output_simulatori_ram5\n    FIELDS TERMINATED BY \',\'\n    ENCLOSED BY \'"\'\n    LINES TERMINATED BY \'\\r\\n\'\n    IGNORE 1 LINES;', '\n    INSERT INTO output_simulatori (\n        fetching_date,\n        id_input,\n        rata_mensile,\n        TS00,\n        TS01,\n        TS02,\n        TS03,\n        TS04,\n        TS05,\n        TS06,\n        TS07,\n        TS08,\n        TS09,\n        TS10,\n        TS11,\n        TS12,\n        TS13,\n        TS14,\n        TS15,\n        TS16,\n        TS17,\n        TS18,\n        TS19,\n        TS20,\n        TS21,\n        TS22,\n        TS23,\n        TS24,\n        TS25,\n        TS26,\n        TS27,\n        TS28,\n        TS29,\n        TS30,\n        TS31,\n        TS32,\n        TS33,\n        TS34,\n        TS35,\n        TS36,\n        TS37\n    )\n    select * from output_simulatori_ram5\n    ', 'DROP TABLE output_simulatori_ram5']--
+--2026-12-02 10:29:41.160834-- --load csv to table fail csvdata/outputAgos20261202102905.csv-- --NoneType: None
+--
+--2026-12-02 10:29:41.160834-- --load csv to table fail-- --NoneType: None
+--
+--2026-12-02 10:29:41.365914-- --Error-- --Traceback (most recent call last):
+  File "C:\e\simulatoreBr\dbTools.py", line 33, in _exctuteSQLList
+    cursor.execute(query)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\MySQLdb\cursors.py", line 179, in execute
+    res = self._query(mogrified_query)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\MySQLdb\cursors.py", line 330, in _query
+    db.query(q)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\MySQLdb\connections.py", line 286, in query
+    _mysql.connection.query(self, query)
+MySQLdb.InternalError: (2, "File 'csvdata/outputAgos20261202102905.csv' not found (Errcode: 2)")
+--
+--2026-12-02 10:29:41.367441-- --inputTb querylist-- --['CREATE TEMPORARY TABLE IF NOT EXISTS output_simulatori_ram2 AS (SELECT * FROM output_simulatori_ram LIMIT 0)', 'LOAD DATA LOCAL INFILE \'csvdata/outputAgos20261202102905.csv\'\n    INTO TABLE output_simulatori_ram2\n    FIELDS TERMINATED BY \',\'\n    ENCLOSED BY \'"\'\n    LINES TERMINATED BY \'\\r\\n\'\n    IGNORE 1 LINES;', '\n    INSERT INTO output_simulatori (\n        fetching_date,\n        id_input,\n        rata_mensile,\n        TS00,\n        TS01,\n        TS02,\n        TS03,\n        TS04,\n        TS05,\n        TS06,\n        TS07,\n        TS08,\n        TS09,\n        TS10,\n        TS11,\n        TS12,\n        TS13,\n        TS14,\n        TS15,\n        TS16,\n        TS17,\n        TS18,\n        TS19,\n        TS20,\n        TS21,\n        TS22,\n        TS23,\n        TS24,\n        TS25,\n        TS26,\n        TS27,\n        TS28,\n        TS29,\n        TS30,\n        TS31,\n        TS32,\n        TS33,\n        TS34,\n        TS35,\n        TS36,\n        TS37\n    )\n    select * from output_simulatori_ram2\n    ', 'DROP TABLE output_simulatori_ram2']--
+--2026-12-02 10:29:41.368963-- --load csv to table fail csvdata/outputAgos20261202102905.csv-- --NoneType: None
+--
+--2026-12-02 10:29:41.368963-- --load csv to table fail-- --NoneType: None
+--
+--2026-12-02 10:29:41.579731-- --Error-- --Traceback (most recent call last):
+  File "C:\e\simulatoreBr\dbTools.py", line 33, in _exctuteSQLList
+    cursor.execute(query)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\MySQLdb\cursors.py", line 179, in execute
+    res = self._query(mogrified_query)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\MySQLdb\cursors.py", line 330, in _query
+    db.query(q)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\MySQLdb\connections.py", line 286, in query
+    _mysql.connection.query(self, query)
+MySQLdb.InternalError: (2, "File 'csvdata/outputAgos20261202102905.csv' not found (Errcode: 2)")
+--
+--2026-12-02 10:29:41.581271-- --inputTb querylist-- --['CREATE TEMPORARY TABLE IF NOT EXISTS output_simulatori_ram2 AS (SELECT * FROM output_simulatori_ram LIMIT 0)', 'LOAD DATA LOCAL INFILE \'csvdata/outputAgos20261202102905.csv\'\n    INTO TABLE output_simulatori_ram2\n    FIELDS TERMINATED BY \',\'\n    ENCLOSED BY \'"\'\n    LINES TERMINATED BY \'\\r\\n\'\n    IGNORE 1 LINES;', '\n    INSERT INTO output_simulatori (\n        fetching_date,\n        id_input,\n        rata_mensile,\n        TS00,\n        TS01,\n        TS02,\n        TS03,\n        TS04,\n        TS05,\n        TS06,\n        TS07,\n        TS08,\n        TS09,\n        TS10,\n        TS11,\n        TS12,\n        TS13,\n        TS14,\n        TS15,\n        TS16,\n        TS17,\n        TS18,\n        TS19,\n        TS20,\n        TS21,\n        TS22,\n        TS23,\n        TS24,\n        TS25,\n        TS26,\n        TS27,\n        TS28,\n        TS29,\n        TS30,\n        TS31,\n        TS32,\n        TS33,\n        TS34,\n        TS35,\n        TS36,\n        TS37\n    )\n    select * from output_simulatori_ram2\n    ', 'DROP TABLE output_simulatori_ram2']--
+--2026-12-02 10:29:41.582826-- --load csv to table fail csvdata/outputAgos20261202102905.csv-- --NoneType: None
+--
+--2026-12-02 10:29:41.583879-- --load csv to table fail-- --NoneType: None
+--
+--2026-12-02 10:29:41.809199-- --Error-- --Traceback (most recent call last):
+  File "C:\e\simulatoreBr\dbTools.py", line 33, in _exctuteSQLList
+    cursor.execute(query)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\MySQLdb\cursors.py", line 179, in execute
+    res = self._query(mogrified_query)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\MySQLdb\cursors.py", line 330, in _query
+    db.query(q)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\MySQLdb\connections.py", line 286, in query
+    _mysql.connection.query(self, query)
+MySQLdb.InternalError: (2, "File 'csvdata/outputAgos20261202102905.csv' not found (Errcode: 2)")
+--
+--2026-12-02 10:29:41.810737-- --inputTb querylist-- --['CREATE TEMPORARY TABLE IF NOT EXISTS output_simulatori_ram5 AS (SELECT * FROM output_simulatori_ram LIMIT 0)', 'LOAD DATA LOCAL INFILE \'csvdata/outputAgos20261202102905.csv\'\n    INTO TABLE output_simulatori_ram5\n    FIELDS TERMINATED BY \',\'\n    ENCLOSED BY \'"\'\n    LINES TERMINATED BY \'\\r\\n\'\n    IGNORE 1 LINES;', '\n    INSERT INTO output_simulatori (\n        fetching_date,\n        id_input,\n        rata_mensile,\n        TS00,\n        TS01,\n        TS02,\n        TS03,\n        TS04,\n        TS05,\n        TS06,\n        TS07,\n        TS08,\n        TS09,\n        TS10,\n        TS11,\n        TS12,\n        TS13,\n        TS14,\n        TS15,\n        TS16,\n        TS17,\n        TS18,\n        TS19,\n        TS20,\n        TS21,\n        TS22,\n        TS23,\n        TS24,\n        TS25,\n        TS26,\n        TS27,\n        TS28,\n        TS29,\n        TS30,\n        TS31,\n        TS32,\n        TS33,\n        TS34,\n        TS35,\n        TS36,\n        TS37\n    )\n    select * from output_simulatori_ram5\n    ', 'DROP TABLE output_simulatori_ram5']--
+--2026-12-02 10:29:41.812322-- --load csv to table fail csvdata/outputAgos20261202102905.csv-- --NoneType: None
+--
+--2026-12-02 10:29:41.812322-- --load csv to table fail-- --NoneType: None
+--
+--2026-12-02 10:29:42.029194-- --Error-- --Traceback (most recent call last):
+  File "C:\e\simulatoreBr\dbTools.py", line 33, in _exctuteSQLList
+    cursor.execute(query)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\MySQLdb\cursors.py", line 179, in execute
+    res = self._query(mogrified_query)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\MySQLdb\cursors.py", line 330, in _query
+    db.query(q)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\MySQLdb\connections.py", line 286, in query
+    _mysql.connection.query(self, query)
+MySQLdb.InternalError: (2, "File 'csvdata/outputAgos20261202102905.csv' not found (Errcode: 2)")
+--
+--2026-12-02 10:29:42.030712-- --inputTb querylist-- --['CREATE TEMPORARY TABLE IF NOT EXISTS output_simulatori_ram5 AS (SELECT * FROM output_simulatori_ram LIMIT 0)', 'LOAD DATA LOCAL INFILE \'csvdata/outputAgos20261202102905.csv\'\n    INTO TABLE output_simulatori_ram5\n    FIELDS TERMINATED BY \',\'\n    ENCLOSED BY \'"\'\n    LINES TERMINATED BY \'\\r\\n\'\n    IGNORE 1 LINES;', '\n    INSERT INTO output_simulatori (\n        fetching_date,\n        id_input,\n        rata_mensile,\n        TS00,\n        TS01,\n        TS02,\n        TS03,\n        TS04,\n        TS05,\n        TS06,\n        TS07,\n        TS08,\n        TS09,\n        TS10,\n        TS11,\n        TS12,\n        TS13,\n        TS14,\n        TS15,\n        TS16,\n        TS17,\n        TS18,\n        TS19,\n        TS20,\n        TS21,\n        TS22,\n        TS23,\n        TS24,\n        TS25,\n        TS26,\n        TS27,\n        TS28,\n        TS29,\n        TS30,\n        TS31,\n        TS32,\n        TS33,\n        TS34,\n        TS35,\n        TS36,\n        TS37\n    )\n    select * from output_simulatori_ram5\n    ', 'DROP TABLE output_simulatori_ram5']--
+--2026-12-02 10:29:42.032249-- --load csv to table fail csvdata/outputAgos20261202102905.csv-- --NoneType: None
+--
+--2026-12-02 10:29:42.032249-- --load csv to table fail-- --NoneType: None
+--
+--2026-12-02 10:29:42.033801-- --inputDicOri-- --{'id': 316, 'ENTITY': 'AGOS', 'total_amount': 2000, 'rate': -1, 'PURPOSE': '-1', 'duration': 120, 'ON_OFF': 1}--
+--2026-12-02 10:29:42.035346-- --info-- --execute count 1--
+--2026-12-02 10:29:46.492070-- --inputDicOri_fillForm-- --{'id': 316, 'ENTITY': 'AGOS', 'total_amount': 2000, 'rate': -1, 'PURPOSE': '-1', 'duration': 120, 'ON_OFF': 1}--
+--2026-12-02 10:29:49.608248-- --info-- -- begin set_slider_value total_amount--
+--2026-12-02 10:29:49.609850-- --info-- --set_slider_value begin.... 目标: 2000--
+--2026-12-02 10:29:50.733493-- --info-- --范围: 500 - 30000--
+--2026-12-02 10:29:50.734532-- --info-- --2000 > 30000,--
+--2026-12-02 10:29:50.734532-- --info-- --🔄 先归零...--
+--2026-12-02 10:29:51.224052-- --info-- --🔄 从 1% 逐步增加...--
+--2026-12-02 10:29:51.362280-- --info-- --  1%: 当前值=10000--
+--2026-12-02 10:29:51.363795-- --info-- --✅ 达到目标: 10000 >= 2000 (在 1% 位置)--
+--2026-12-02 10:29:51.401410-- --info-- --✅ 设置完成: 10000--
+--2026-12-02 10:29:56.401682-- --info-- --set_slider_value begin.... 目标: 120--
+--2026-12-02 10:29:57.586819-- --info-- --范围: 6 - 84--
+--2026-12-02 10:29:57.586819-- --info-- --120 > 84,--
+--2026-12-02 10:29:57.588332-- --err_info-- --target_value > max_val: 120 > 84--
+--2026-12-02 10:29:57.591395-- --err-- --Traceback (most recent call last):
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 61, in __init__
+    uc.loop().run_until_complete(self.run(port))
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 641, in run_until_complete
+    return future.result()
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 533, in run
+    await asyncio.wait_for(self.fillForm(), timeout=150)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\tasks.py", line 447, in wait_for
+    return fut.result()
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 214, in fillForm
+    raise Exception('statea2 is false')
+Exception: statea2 is false
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\e\simulatoreBr\TimeOutZhang.py", line 75, in wrapper
+    task_result = task_func(*args, **kwargs)
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 77, in __init__
+    raise Exception(errString)
+Exception: fillFormError: Traceback (most recent call last):
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 61, in __init__
+    uc.loop().run_until_complete(self.run(port))
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 641, in run_until_complete
+    return future.result()
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 533, in run
+    await asyncio.wait_for(self.fillForm(), timeout=150)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\tasks.py", line 447, in wait_for
+    return fut.result()
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 214, in fillForm
+    raise Exception('statea2 is false')
+Exception: statea2 is false
+
+--
+--2026-12-02 10:29:59.592703-- --info-- --execute count 2--
+--2026-12-02 10:30:04.123978-- --inputDicOri_fillForm-- --{'id': 316, 'ENTITY': 'AGOS', 'total_amount': 2000, 'rate': -1, 'PURPOSE': '-1', 'duration': 120, 'ON_OFF': 1}--
+--2026-12-02 10:30:07.218923-- --info-- -- begin set_slider_value total_amount--
+--2026-12-02 10:30:07.220452-- --info-- --set_slider_value begin.... 目标: 2000--
+--2026-12-02 10:30:08.352183-- --info-- --范围: 500 - 30000--
+--2026-12-02 10:30:08.353699-- --info-- --2000 > 30000,--
+--2026-12-02 10:30:08.353699-- --info-- --🔄 先归零...--
+--2026-12-02 10:30:08.852186-- --info-- --🔄 从 1% 逐步增加...--
+--2026-12-02 10:30:08.987605-- --info-- --  1%: 当前值=10000--
+--2026-12-02 10:30:08.989155-- --info-- --✅ 达到目标: 10000 >= 2000 (在 1% 位置)--
+--2026-12-02 10:30:09.026880-- --info-- --✅ 设置完成: 10000--
+--2026-12-02 10:30:14.029910-- --info-- --set_slider_value begin.... 目标: 120--
+--2026-12-02 10:30:15.234474-- --info-- --范围: 6 - 84--
+--2026-12-02 10:30:15.235992-- --info-- --120 > 84,--
+--2026-12-02 10:30:15.235992-- --err_info-- --target_value > max_val: 120 > 84--
+--2026-12-02 10:30:15.239067-- --err-- --Traceback (most recent call last):
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 61, in __init__
+    uc.loop().run_until_complete(self.run(port))
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 641, in run_until_complete
+    return future.result()
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 533, in run
+    await asyncio.wait_for(self.fillForm(), timeout=150)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\tasks.py", line 447, in wait_for
+    return fut.result()
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 214, in fillForm
+    raise Exception('statea2 is false')
+Exception: statea2 is false
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\e\simulatoreBr\TimeOutZhang.py", line 75, in wrapper
+    task_result = task_func(*args, **kwargs)
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 77, in __init__
+    raise Exception(errString)
+Exception: fillFormError: Traceback (most recent call last):
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 61, in __init__
+    uc.loop().run_until_complete(self.run(port))
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 641, in run_until_complete
+    return future.result()
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 533, in run
+    await asyncio.wait_for(self.fillForm(), timeout=150)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\tasks.py", line 447, in wait_for
+    return fut.result()
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 214, in fillForm
+    raise Exception('statea2 is false')
+Exception: statea2 is false
+
+--
+--2026-12-02 10:30:17.244327-- --DetailsDic-- --{}--
+--2026-12-02 10:30:17.468679-- --Error-- --Traceback (most recent call last):
+  File "C:\e\simulatoreBr\dbTools.py", line 33, in _exctuteSQLList
+    cursor.execute(query)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\MySQLdb\cursors.py", line 179, in execute
+    res = self._query(mogrified_query)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\MySQLdb\cursors.py", line 330, in _query
+    db.query(q)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\MySQLdb\connections.py", line 286, in query
+    _mysql.connection.query(self, query)
+MySQLdb.InternalError: (2, "File 'csvdata/outputAgos20261202102942.csv' not found (Errcode: 2)")
+--
+--2026-12-02 10:30:17.468679-- --inputTb querylist-- --['CREATE TEMPORARY TABLE IF NOT EXISTS output_simulatori_ram3 AS (SELECT * FROM output_simulatori_ram LIMIT 0)', 'LOAD DATA LOCAL INFILE \'csvdata/outputAgos20261202102942.csv\'\n    INTO TABLE output_simulatori_ram3\n    FIELDS TERMINATED BY \',\'\n    ENCLOSED BY \'"\'\n    LINES TERMINATED BY \'\\r\\n\'\n    IGNORE 1 LINES;', '\n    INSERT INTO output_simulatori (\n        fetching_date,\n        id_input,\n        rata_mensile,\n        TS00,\n        TS01,\n        TS02,\n        TS03,\n        TS04,\n        TS05,\n        TS06,\n        TS07,\n        TS08,\n        TS09,\n        TS10,\n        TS11,\n        TS12,\n        TS13,\n        TS14,\n        TS15,\n        TS16,\n        TS17,\n        TS18,\n        TS19,\n        TS20,\n        TS21,\n        TS22,\n        TS23,\n        TS24,\n        TS25,\n        TS26,\n        TS27,\n        TS28,\n        TS29,\n        TS30,\n        TS31,\n        TS32,\n        TS33,\n        TS34,\n        TS35,\n        TS36,\n        TS37\n    )\n    select * from output_simulatori_ram3\n    ', 'DROP TABLE output_simulatori_ram3']--
+--2026-12-02 10:30:17.470200-- --load csv to table fail csvdata/outputAgos20261202102942.csv-- --NoneType: None
+--
+--2026-12-02 10:30:17.471792-- --load csv to table fail-- --NoneType: None
+--
+--2026-12-02 10:30:17.705598-- --Error-- --Traceback (most recent call last):
+  File "C:\e\simulatoreBr\dbTools.py", line 33, in _exctuteSQLList
+    cursor.execute(query)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\MySQLdb\cursors.py", line 179, in execute
+    res = self._query(mogrified_query)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\MySQLdb\cursors.py", line 330, in _query
+    db.query(q)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\MySQLdb\connections.py", line 286, in query
+    _mysql.connection.query(self, query)
+MySQLdb.InternalError: (2, "File 'csvdata/outputAgos20261202102942.csv' not found (Errcode: 2)")
+--
+--2026-12-02 10:30:17.707116-- --inputTb querylist-- --['CREATE TEMPORARY TABLE IF NOT EXISTS output_simulatori_ram2 AS (SELECT * FROM output_simulatori_ram LIMIT 0)', 'LOAD DATA LOCAL INFILE \'csvdata/outputAgos20261202102942.csv\'\n    INTO TABLE output_simulatori_ram2\n    FIELDS TERMINATED BY \',\'\n    ENCLOSED BY \'"\'\n    LINES TERMINATED BY \'\\r\\n\'\n    IGNORE 1 LINES;', '\n    INSERT INTO output_simulatori (\n        fetching_date,\n        id_input,\n        rata_mensile,\n        TS00,\n        TS01,\n        TS02,\n        TS03,\n        TS04,\n        TS05,\n        TS06,\n        TS07,\n        TS08,\n        TS09,\n        TS10,\n        TS11,\n        TS12,\n        TS13,\n        TS14,\n        TS15,\n        TS16,\n        TS17,\n        TS18,\n        TS19,\n        TS20,\n        TS21,\n        TS22,\n        TS23,\n        TS24,\n        TS25,\n        TS26,\n        TS27,\n        TS28,\n        TS29,\n        TS30,\n        TS31,\n        TS32,\n        TS33,\n        TS34,\n        TS35,\n        TS36,\n        TS37\n    )\n    select * from output_simulatori_ram2\n    ', 'DROP TABLE output_simulatori_ram2']--
+--2026-12-02 10:30:17.707116-- --load csv to table fail csvdata/outputAgos20261202102942.csv-- --NoneType: None
+--
+--2026-12-02 10:30:17.708631-- --load csv to table fail-- --NoneType: None
+--
+--2026-12-02 10:30:17.889926-- --Error-- --Traceback (most recent call last):
+  File "C:\e\simulatoreBr\dbTools.py", line 33, in _exctuteSQLList
+    cursor.execute(query)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\MySQLdb\cursors.py", line 179, in execute
+    res = self._query(mogrified_query)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\MySQLdb\cursors.py", line 330, in _query
+    db.query(q)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\MySQLdb\connections.py", line 286, in query
+    _mysql.connection.query(self, query)
+MySQLdb.InternalError: (2, "File 'csvdata/outputAgos20261202102942.csv' not found (Errcode: 2)")
+--
+--2026-12-02 10:30:17.891474-- --inputTb querylist-- --['CREATE TEMPORARY TABLE IF NOT EXISTS output_simulatori_ram1 AS (SELECT * FROM output_simulatori_ram LIMIT 0)', 'LOAD DATA LOCAL INFILE \'csvdata/outputAgos20261202102942.csv\'\n    INTO TABLE output_simulatori_ram1\n    FIELDS TERMINATED BY \',\'\n    ENCLOSED BY \'"\'\n    LINES TERMINATED BY \'\\r\\n\'\n    IGNORE 1 LINES;', '\n    INSERT INTO output_simulatori (\n        fetching_date,\n        id_input,\n        rata_mensile,\n        TS00,\n        TS01,\n        TS02,\n        TS03,\n        TS04,\n        TS05,\n        TS06,\n        TS07,\n        TS08,\n        TS09,\n        TS10,\n        TS11,\n        TS12,\n        TS13,\n        TS14,\n        TS15,\n        TS16,\n        TS17,\n        TS18,\n        TS19,\n        TS20,\n        TS21,\n        TS22,\n        TS23,\n        TS24,\n        TS25,\n        TS26,\n        TS27,\n        TS28,\n        TS29,\n        TS30,\n        TS31,\n        TS32,\n        TS33,\n        TS34,\n        TS35,\n        TS36,\n        TS37\n    )\n    select * from output_simulatori_ram1\n    ', 'DROP TABLE output_simulatori_ram1']--
+--2026-12-02 10:30:17.892992-- --load csv to table fail csvdata/outputAgos20261202102942.csv-- --NoneType: None
+--
+--2026-12-02 10:30:17.894007-- --load csv to table fail-- --NoneType: None
+--
+--2026-12-02 10:30:18.087124-- --Error-- --Traceback (most recent call last):
+  File "C:\e\simulatoreBr\dbTools.py", line 33, in _exctuteSQLList
+    cursor.execute(query)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\MySQLdb\cursors.py", line 179, in execute
+    res = self._query(mogrified_query)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\MySQLdb\cursors.py", line 330, in _query
+    db.query(q)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\MySQLdb\connections.py", line 286, in query
+    _mysql.connection.query(self, query)
+MySQLdb.InternalError: (2, "File 'csvdata/outputAgos20261202102942.csv' not found (Errcode: 2)")
+--
+--2026-12-02 10:30:18.087124-- --inputTb querylist-- --['CREATE TEMPORARY TABLE IF NOT EXISTS output_simulatori_ram4 AS (SELECT * FROM output_simulatori_ram LIMIT 0)', 'LOAD DATA LOCAL INFILE \'csvdata/outputAgos20261202102942.csv\'\n    INTO TABLE output_simulatori_ram4\n    FIELDS TERMINATED BY \',\'\n    ENCLOSED BY \'"\'\n    LINES TERMINATED BY \'\\r\\n\'\n    IGNORE 1 LINES;', '\n    INSERT INTO output_simulatori (\n        fetching_date,\n        id_input,\n        rata_mensile,\n        TS00,\n        TS01,\n        TS02,\n        TS03,\n        TS04,\n        TS05,\n        TS06,\n        TS07,\n        TS08,\n        TS09,\n        TS10,\n        TS11,\n        TS12,\n        TS13,\n        TS14,\n        TS15,\n        TS16,\n        TS17,\n        TS18,\n        TS19,\n        TS20,\n        TS21,\n        TS22,\n        TS23,\n        TS24,\n        TS25,\n        TS26,\n        TS27,\n        TS28,\n        TS29,\n        TS30,\n        TS31,\n        TS32,\n        TS33,\n        TS34,\n        TS35,\n        TS36,\n        TS37\n    )\n    select * from output_simulatori_ram4\n    ', 'DROP TABLE output_simulatori_ram4']--
+--2026-12-02 10:30:18.089154-- --load csv to table fail csvdata/outputAgos20261202102942.csv-- --NoneType: None
+--
+--2026-12-02 10:30:18.089669-- --load csv to table fail-- --NoneType: None
+--
+--2026-12-02 10:30:18.275290-- --Error-- --Traceback (most recent call last):
+  File "C:\e\simulatoreBr\dbTools.py", line 33, in _exctuteSQLList
+    cursor.execute(query)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\MySQLdb\cursors.py", line 179, in execute
+    res = self._query(mogrified_query)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\MySQLdb\cursors.py", line 330, in _query
+    db.query(q)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\MySQLdb\connections.py", line 286, in query
+    _mysql.connection.query(self, query)
+MySQLdb.InternalError: (2, "File 'csvdata/outputAgos20261202102942.csv' not found (Errcode: 2)")
+--
+--2026-12-02 10:30:18.276845-- --inputTb querylist-- --['CREATE TEMPORARY TABLE IF NOT EXISTS output_simulatori_ram5 AS (SELECT * FROM output_simulatori_ram LIMIT 0)', 'LOAD DATA LOCAL INFILE \'csvdata/outputAgos20261202102942.csv\'\n    INTO TABLE output_simulatori_ram5\n    FIELDS TERMINATED BY \',\'\n    ENCLOSED BY \'"\'\n    LINES TERMINATED BY \'\\r\\n\'\n    IGNORE 1 LINES;', '\n    INSERT INTO output_simulatori (\n        fetching_date,\n        id_input,\n        rata_mensile,\n        TS00,\n        TS01,\n        TS02,\n        TS03,\n        TS04,\n        TS05,\n        TS06,\n        TS07,\n        TS08,\n        TS09,\n        TS10,\n        TS11,\n        TS12,\n        TS13,\n        TS14,\n        TS15,\n        TS16,\n        TS17,\n        TS18,\n        TS19,\n        TS20,\n        TS21,\n        TS22,\n        TS23,\n        TS24,\n        TS25,\n        TS26,\n        TS27,\n        TS28,\n        TS29,\n        TS30,\n        TS31,\n        TS32,\n        TS33,\n        TS34,\n        TS35,\n        TS36,\n        TS37\n    )\n    select * from output_simulatori_ram5\n    ', 'DROP TABLE output_simulatori_ram5']--
+--2026-12-02 10:30:18.278369-- --load csv to table fail csvdata/outputAgos20261202102942.csv-- --NoneType: None
+--
+--2026-12-02 10:30:18.278369-- --load csv to table fail-- --NoneType: None
+--
+--2026-12-02 10:30:18.279887-- --inputTb query-- --
+        select zinput.* from  input_simulatori_all as zinput
+            where zinput.ON_OFF = 1
+            and zinput.ENTITY = 'COMPASS'
+            and zinput.id not in (
+                select id_input 
+                from output_simulatori as zoutput 
+                where zoutput.fetching_date>='2026-11-30'
+                and zoutput.TS00 = 'COMPASS'
+        )
+    --
+--2026-12-02 10:30:18.499298-- --input_dataFrame-- --Empty DataFrame
+Columns: [id, ENTITY, total_amount, rate, PURPOSE, duration, ON_OFF]
+Index: []--
+--2026-12-02 10:30:18.502361-- --info-- --compass inputDf is None 2--
+--2026-12-02 10:30:18.503879-- --inputTb query-- --
+        select zinput.* from  input_simulatori_all as zinput
+            where zinput.ON_OFF = 1
+            and zinput.ENTITY = 'SANTANDER'
+            and zinput.id not in (
+                select id_input 
+                from output_simulatori as zoutput 
+                where zoutput.fetching_date>='2026-11-30'
+                and zoutput.TS00 = 'SANTANDER'
+        )
+    --
+--2026-12-02 10:30:18.744254-- --input_dataFrame-- --Empty DataFrame
+Columns: [id, ENTITY, total_amount, rate, PURPOSE, duration, ON_OFF]
+Index: []--
+--2026-12-02 10:30:18.746283-- --info-- --unicredit inputDf is None 2--
+--2026-12-02 10:30:18.747826-- --inputTb query-- --
+        select zinput.* from  input_simulatori_all as zinput
+            where zinput.ON_OFF = 1
+            and zinput.ENTITY = 'FIDITALIA'
+            and zinput.id not in (
+                select id_input 
+                from output_simulatori as zoutput 
+                where zoutput.fetching_date>='2026-11-30'
+                and zoutput.TS00 = 'FIDITALIA'
+        )
+    --
+--2026-12-02 10:30:18.998712-- --input_dataFrame-- --    id     ENTITY  total_amount  rate PURPOSE  duration  ON_OFF
+0  137  FIDITALIA          3000    -1      -1        84       1--
+--2026-12-02 10:30:20.006314-- --workGroup-- --1--
+--2026-12-02 10:30:20.007891-- --inputDicOri-- --{'id': 137, 'ENTITY': 'FIDITALIA', 'total_amount': 3000, 'rate': -1, 'PURPOSE': '-1', 'duration': 84, 'ON_OFF': 1}--
+--2026-12-02 10:30:20.007891-- --info-- --execute count 1--
+--2026-12-02 10:30:24.118373-- --info-- --execute count 1--
+--2026-12-02 10:30:24.119935-- --inputDicOri_fillForm-- --{'id': 137, 'ENTITY': 'FIDITALIA', 'total_amount': 3000, 'rate': -1, 'PURPOSE': '-1', 'duration': 84, 'ON_OFF': 1}--
+--2026-12-02 10:30:27.182044-- --total_amount_value-- --3000--
+--2026-12-02 10:30:33.153816-- --err-- --Traceback (most recent call last):
+  File "C:\e\simulatoreBr\getListDataFiditalia.py", line 70, in __init__
+    uc.loop().run_until_complete(self.run(port))
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 641, in run_until_complete
+    return future.result()
+  File "C:\e\simulatoreBr\getListDataFiditalia.py", line 413, in run
+    await asyncio.wait_for(self.fillForm(), timeout=600)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\tasks.py", line 447, in wait_for
+    return fut.result()
+  File "C:\e\simulatoreBr\getListDataFiditalia.py", line 195, in fillForm
+    await continueBtn.mouse_click()
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\nodriver\core\element.py", line 533, in mouse_click
+    center = (await self.get_position()).center
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\nodriver\core\element.py", line 499, in get_position
+    raise Exception("could not find position for %s " % self)
+Exception: could not find position for <a href="javascript:void(0)" id="penT3st17" data-action="fidiamo-simulation" class="btn" aria-label="Fidiamo continua">Continua</a> 
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\e\simulatoreBr\TimeOutZhang.py", line 75, in wrapper
+    task_result = task_func(*args, **kwargs)
+  File "C:\e\simulatoreBr\getListDataFiditalia.py", line 86, in __init__
+    raise Exception(errString)
+Exception: fillFormError: Traceback (most recent call last):
+  File "C:\e\simulatoreBr\getListDataFiditalia.py", line 70, in __init__
+    uc.loop().run_until_complete(self.run(port))
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 641, in run_until_complete
+    return future.result()
+  File "C:\e\simulatoreBr\getListDataFiditalia.py", line 413, in run
+    await asyncio.wait_for(self.fillForm(), timeout=600)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\tasks.py", line 447, in wait_for
+    return fut.result()
+  File "C:\e\simulatoreBr\getListDataFiditalia.py", line 195, in fillForm
+    await continueBtn.mouse_click()
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\nodriver\core\element.py", line 533, in mouse_click
+    center = (await self.get_position()).center
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\nodriver\core\element.py", line 499, in get_position
+    raise Exception("could not find position for %s " % self)
+Exception: could not find position for <a href="javascript:void(0)" id="penT3st17" data-action="fidiamo-simulation" class="btn" aria-label="Fidiamo continua">Continua</a> 
+
+--
+--2026-12-02 10:30:35.163889-- --info-- --execute count 2--
+--2026-12-02 10:30:39.514011-- --info-- --execute count 1--
+--2026-12-02 10:30:39.514523-- --inputDicOri_fillForm-- --{'id': 137, 'ENTITY': 'FIDITALIA', 'total_amount': 3000, 'rate': -1, 'PURPOSE': '-1', 'duration': 84, 'ON_OFF': 1}--
+--2026-12-02 10:30:42.686031-- --total_amount_value-- --3000--
+--2026-12-02 10:30:48.625417-- --err-- --Traceback (most recent call last):
+  File "C:\e\simulatoreBr\getListDataFiditalia.py", line 70, in __init__
+    uc.loop().run_until_complete(self.run(port))
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 641, in run_until_complete
+    return future.result()
+  File "C:\e\simulatoreBr\getListDataFiditalia.py", line 413, in run
+    await asyncio.wait_for(self.fillForm(), timeout=600)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\tasks.py", line 447, in wait_for
+    return fut.result()
+  File "C:\e\simulatoreBr\getListDataFiditalia.py", line 195, in fillForm
+    await continueBtn.mouse_click()
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\nodriver\core\element.py", line 533, in mouse_click
+    center = (await self.get_position()).center
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\nodriver\core\element.py", line 499, in get_position
+    raise Exception("could not find position for %s " % self)
+Exception: could not find position for <a href="javascript:void(0)" id="penT3st17" data-action="fidiamo-simulation" class="btn" aria-label="Fidiamo continua">Continua</a> 
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\e\simulatoreBr\TimeOutZhang.py", line 75, in wrapper
+    task_result = task_func(*args, **kwargs)
+  File "C:\e\simulatoreBr\getListDataFiditalia.py", line 86, in __init__
+    raise Exception(errString)
+Exception: fillFormError: Traceback (most recent call last):
+  File "C:\e\simulatoreBr\getListDataFiditalia.py", line 70, in __init__
+    uc.loop().run_until_complete(self.run(port))
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 641, in run_until_complete
+    return future.result()
+  File "C:\e\simulatoreBr\getListDataFiditalia.py", line 413, in run
+    await asyncio.wait_for(self.fillForm(), timeout=600)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\tasks.py", line 447, in wait_for
+    return fut.result()
+  File "C:\e\simulatoreBr\getListDataFiditalia.py", line 195, in fillForm
+    await continueBtn.mouse_click()
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\nodriver\core\element.py", line 533, in mouse_click
+    center = (await self.get_position()).center
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\nodriver\core\element.py", line 499, in get_position
+    raise Exception("could not find position for %s " % self)
+Exception: could not find position for <a href="javascript:void(0)" id="penT3st17" data-action="fidiamo-simulation" class="btn" aria-label="Fidiamo continua">Continua</a> 
+
+--
+--2026-12-02 10:30:50.634744-- --nowPayNr >= maxPayNr-- --50 - 50--
+--2026-12-02 10:30:50.634744-- --DetailsDic-- --[{}]--
+--2026-12-02 10:30:50.961722-- --Error-- --Traceback (most recent call last):
+  File "C:\e\simulatoreBr\dbTools.py", line 33, in _exctuteSQLList
+    cursor.execute(query)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\MySQLdb\cursors.py", line 179, in execute
+    res = self._query(mogrified_query)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\MySQLdb\cursors.py", line 330, in _query
+    db.query(q)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\MySQLdb\connections.py", line 286, in query
+    _mysql.connection.query(self, query)
+MySQLdb.InternalError: (2, "File 'csvdata/outputSantader20261202103019.csv' not found (Errcode: 2)")
+--
+--2026-12-02 10:30:50.961722-- --inputTb querylist-- --['CREATE TEMPORARY TABLE IF NOT EXISTS output_simulatori_ram4 AS (SELECT * FROM output_simulatori_ram LIMIT 0)', 'LOAD DATA LOCAL INFILE \'csvdata/outputSantader20261202103019.csv\'\n    INTO TABLE output_simulatori_ram4\n    FIELDS TERMINATED BY \',\'\n    ENCLOSED BY \'"\'\n    LINES TERMINATED BY \'\\r\\n\'\n    IGNORE 1 LINES;', '\n    INSERT INTO output_simulatori (\n        fetching_date,\n        id_input,\n        rata_mensile,\n        TS00,\n        TS01,\n        TS02,\n        TS03,\n        TS04,\n        TS05,\n        TS06,\n        TS07,\n        TS08,\n        TS09,\n        TS10,\n        TS11,\n        TS12,\n        TS13,\n        TS14,\n        TS15,\n        TS16,\n        TS17,\n        TS18,\n        TS19,\n        TS20,\n        TS21,\n        TS22,\n        TS23,\n        TS24,\n        TS25,\n        TS26,\n        TS27,\n        TS28,\n        TS29,\n        TS30,\n        TS31,\n        TS32,\n        TS33,\n        TS34,\n        TS35,\n        TS36,\n        TS37\n    )\n    select * from output_simulatori_ram4\n    ', 'DROP TABLE output_simulatori_ram4']--
+--2026-12-02 10:30:50.963764-- --load csv to table fail csvdata/outputSantader20261202103019.csv-- --NoneType: None
+--
+--2026-12-02 10:30:50.964280-- --load csv to table fail-- --NoneType: None
+--
+--2026-12-02 10:30:51.149818-- --Error-- --Traceback (most recent call last):
+  File "C:\e\simulatoreBr\dbTools.py", line 33, in _exctuteSQLList
+    cursor.execute(query)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\MySQLdb\cursors.py", line 179, in execute
+    res = self._query(mogrified_query)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\MySQLdb\cursors.py", line 330, in _query
+    db.query(q)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\MySQLdb\connections.py", line 286, in query
+    _mysql.connection.query(self, query)
+MySQLdb.InternalError: (2, "File 'csvdata/outputSantader20261202103019.csv' not found (Errcode: 2)")
+--
+--2026-12-02 10:30:51.151364-- --inputTb querylist-- --['CREATE TEMPORARY TABLE IF NOT EXISTS output_simulatori_ram5 AS (SELECT * FROM output_simulatori_ram LIMIT 0)', 'LOAD DATA LOCAL INFILE \'csvdata/outputSantader20261202103019.csv\'\n    INTO TABLE output_simulatori_ram5\n    FIELDS TERMINATED BY \',\'\n    ENCLOSED BY \'"\'\n    LINES TERMINATED BY \'\\r\\n\'\n    IGNORE 1 LINES;', '\n    INSERT INTO output_simulatori (\n        fetching_date,\n        id_input,\n        rata_mensile,\n        TS00,\n        TS01,\n        TS02,\n        TS03,\n        TS04,\n        TS05,\n        TS06,\n        TS07,\n        TS08,\n        TS09,\n        TS10,\n        TS11,\n        TS12,\n        TS13,\n        TS14,\n        TS15,\n        TS16,\n        TS17,\n        TS18,\n        TS19,\n        TS20,\n        TS21,\n        TS22,\n        TS23,\n        TS24,\n        TS25,\n        TS26,\n        TS27,\n        TS28,\n        TS29,\n        TS30,\n        TS31,\n        TS32,\n        TS33,\n        TS34,\n        TS35,\n        TS36,\n        TS37\n    )\n    select * from output_simulatori_ram5\n    ', 'DROP TABLE output_simulatori_ram5']--
+--2026-12-02 10:30:51.152923-- --load csv to table fail csvdata/outputSantader20261202103019.csv-- --NoneType: None
+--
+--2026-12-02 10:30:51.153938-- --load csv to table fail-- --NoneType: None
+--
+--2026-12-02 10:30:51.359314-- --Error-- --Traceback (most recent call last):
+  File "C:\e\simulatoreBr\dbTools.py", line 33, in _exctuteSQLList
+    cursor.execute(query)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\MySQLdb\cursors.py", line 179, in execute
+    res = self._query(mogrified_query)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\MySQLdb\cursors.py", line 330, in _query
+    db.query(q)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\MySQLdb\connections.py", line 286, in query
+    _mysql.connection.query(self, query)
+MySQLdb.InternalError: (2, "File 'csvdata/outputSantader20261202103019.csv' not found (Errcode: 2)")
+--
+--2026-12-02 10:30:51.360854-- --inputTb querylist-- --['CREATE TEMPORARY TABLE IF NOT EXISTS output_simulatori_ram5 AS (SELECT * FROM output_simulatori_ram LIMIT 0)', 'LOAD DATA LOCAL INFILE \'csvdata/outputSantader20261202103019.csv\'\n    INTO TABLE output_simulatori_ram5\n    FIELDS TERMINATED BY \',\'\n    ENCLOSED BY \'"\'\n    LINES TERMINATED BY \'\\r\\n\'\n    IGNORE 1 LINES;', '\n    INSERT INTO output_simulatori (\n        fetching_date,\n        id_input,\n        rata_mensile,\n        TS00,\n        TS01,\n        TS02,\n        TS03,\n        TS04,\n        TS05,\n        TS06,\n        TS07,\n        TS08,\n        TS09,\n        TS10,\n        TS11,\n        TS12,\n        TS13,\n        TS14,\n        TS15,\n        TS16,\n        TS17,\n        TS18,\n        TS19,\n        TS20,\n        TS21,\n        TS22,\n        TS23,\n        TS24,\n        TS25,\n        TS26,\n        TS27,\n        TS28,\n        TS29,\n        TS30,\n        TS31,\n        TS32,\n        TS33,\n        TS34,\n        TS35,\n        TS36,\n        TS37\n    )\n    select * from output_simulatori_ram5\n    ', 'DROP TABLE output_simulatori_ram5']--
+--2026-12-02 10:30:51.362405-- --load csv to table fail csvdata/outputSantader20261202103019.csv-- --NoneType: None
+--
+--2026-12-02 10:30:51.363942-- --load csv to table fail-- --NoneType: None
+--
+--2026-12-02 10:30:51.672019-- --Error-- --Traceback (most recent call last):
+  File "C:\e\simulatoreBr\dbTools.py", line 33, in _exctuteSQLList
+    cursor.execute(query)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\MySQLdb\cursors.py", line 179, in execute
+    res = self._query(mogrified_query)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\MySQLdb\cursors.py", line 330, in _query
+    db.query(q)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\MySQLdb\connections.py", line 286, in query
+    _mysql.connection.query(self, query)
+MySQLdb.InternalError: (2, "File 'csvdata/outputSantader20261202103019.csv' not found (Errcode: 2)")
+--
+--2026-12-02 10:30:51.673552-- --inputTb querylist-- --['CREATE TEMPORARY TABLE IF NOT EXISTS output_simulatori_ram3 AS (SELECT * FROM output_simulatori_ram LIMIT 0)', 'LOAD DATA LOCAL INFILE \'csvdata/outputSantader20261202103019.csv\'\n    INTO TABLE output_simulatori_ram3\n    FIELDS TERMINATED BY \',\'\n    ENCLOSED BY \'"\'\n    LINES TERMINATED BY \'\\r\\n\'\n    IGNORE 1 LINES;', '\n    INSERT INTO output_simulatori (\n        fetching_date,\n        id_input,\n        rata_mensile,\n        TS00,\n        TS01,\n        TS02,\n        TS03,\n        TS04,\n        TS05,\n        TS06,\n        TS07,\n        TS08,\n        TS09,\n        TS10,\n        TS11,\n        TS12,\n        TS13,\n        TS14,\n        TS15,\n        TS16,\n        TS17,\n        TS18,\n        TS19,\n        TS20,\n        TS21,\n        TS22,\n        TS23,\n        TS24,\n        TS25,\n        TS26,\n        TS27,\n        TS28,\n        TS29,\n        TS30,\n        TS31,\n        TS32,\n        TS33,\n        TS34,\n        TS35,\n        TS36,\n        TS37\n    )\n    select * from output_simulatori_ram3\n    ', 'DROP TABLE output_simulatori_ram3']--
+--2026-12-02 10:30:51.675092-- --load csv to table fail csvdata/outputSantader20261202103019.csv-- --NoneType: None
+--
+--2026-12-02 10:30:51.675092-- --load csv to table fail-- --NoneType: None
+--
+--2026-12-02 10:30:51.879440-- --Error-- --Traceback (most recent call last):
+  File "C:\e\simulatoreBr\dbTools.py", line 33, in _exctuteSQLList
+    cursor.execute(query)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\MySQLdb\cursors.py", line 179, in execute
+    res = self._query(mogrified_query)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\MySQLdb\cursors.py", line 330, in _query
+    db.query(q)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\MySQLdb\connections.py", line 286, in query
+    _mysql.connection.query(self, query)
+MySQLdb.InternalError: (2, "File 'csvdata/outputSantader20261202103019.csv' not found (Errcode: 2)")
+--
+--2026-12-02 10:30:51.879440-- --inputTb querylist-- --['CREATE TEMPORARY TABLE IF NOT EXISTS output_simulatori_ram4 AS (SELECT * FROM output_simulatori_ram LIMIT 0)', 'LOAD DATA LOCAL INFILE \'csvdata/outputSantader20261202103019.csv\'\n    INTO TABLE output_simulatori_ram4\n    FIELDS TERMINATED BY \',\'\n    ENCLOSED BY \'"\'\n    LINES TERMINATED BY \'\\r\\n\'\n    IGNORE 1 LINES;', '\n    INSERT INTO output_simulatori (\n        fetching_date,\n        id_input,\n        rata_mensile,\n        TS00,\n        TS01,\n        TS02,\n        TS03,\n        TS04,\n        TS05,\n        TS06,\n        TS07,\n        TS08,\n        TS09,\n        TS10,\n        TS11,\n        TS12,\n        TS13,\n        TS14,\n        TS15,\n        TS16,\n        TS17,\n        TS18,\n        TS19,\n        TS20,\n        TS21,\n        TS22,\n        TS23,\n        TS24,\n        TS25,\n        TS26,\n        TS27,\n        TS28,\n        TS29,\n        TS30,\n        TS31,\n        TS32,\n        TS33,\n        TS34,\n        TS35,\n        TS36,\n        TS37\n    )\n    select * from output_simulatori_ram4\n    ', 'DROP TABLE output_simulatori_ram4']--
+--2026-12-02 10:30:51.880962-- --load csv to table fail csvdata/outputSantader20261202103019.csv-- --NoneType: None
+--
+--2026-12-02 10:30:51.882483-- --load csv to table fail-- --NoneType: None
+--
+--2026-12-02 10:30:51.884000-- --inputTb query-- --
+        select zinput.* from  input_simulatori_all as zinput
+            where zinput.ON_OFF = 1
+            and zinput.ENTITY = 'BCC'
+            and zinput.id not in (
+                select id_input 
+                from output_simulatori as zoutput 
+                where zoutput.fetching_date>='2026-11-30'
+                and zoutput.TS00 = 'BCC'
+        )
+    --
+--2026-12-02 10:30:52.138141-- --input_dataFrame-- --Empty DataFrame
+Columns: [id, ENTITY, total_amount, rate, PURPOSE, duration, ON_OFF]
+Index: []--
+--2026-12-02 10:30:52.139700-- --info-- --bcc inputDf is None 2--

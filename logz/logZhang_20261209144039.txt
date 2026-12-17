@@ -1,0 +1,512 @@
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+20261209144039
+Log Begin
+--2026-12-09 14:40:39.050677-- --inputTb query-- --
+        select zinput.* from  input_simulatori_all as zinput
+            where zinput.ON_OFF = 1
+            and zinput.ENTITY = 'AGOS'
+            and zinput.id not in (
+                select id_input 
+                from output_simulatori as zoutput 
+                where zoutput.fetching_date>='2026-12-09'
+                and zoutput.TS00 = 'AGOS'
+        )
+    --
+--2026-12-09 14:40:39.417196-- --input_dataFrame-- --      id ENTITY  total_amount  rate PURPOSE  duration  ON_OFF
+0    297   AGOS          1000    -1      -1        12       1
+1    298   AGOS          1000    -1      -1        24       1
+2    299   AGOS          1000    -1      -1        36       1
+3    300   AGOS          1000    -1      -1        48       1
+4    301   AGOS          1000    -1      -1        60       1
+..   ...    ...           ...   ...     ...       ...     ...
+155  452   AGOS         30000    -1      -1        72       1
+156  453   AGOS         30000    -1      -1        78       1
+157  454   AGOS         30000    -1      -1        84       1
+158  455   AGOS         30000    -1      -1        96       1
+159  456   AGOS         30000    -1      -1       120       1
+
+[160 rows x 7 columns]--
+--2026-12-09 14:40:39.473733-- --inputDicOri-- --{'id': 297, 'ENTITY': 'AGOS', 'total_amount': 1000, 'rate': -1, 'PURPOSE': '-1', 'duration': 12, 'ON_OFF': 1}--
+--2026-12-09 14:40:39.476731-- --info-- --execute count 1--
+--2026-12-09 14:40:44.582204-- --inputDicOri_fillForm-- --{'id': 297, 'ENTITY': 'AGOS', 'total_amount': 1000, 'rate': -1, 'PURPOSE': '-1', 'duration': 12, 'ON_OFF': 1}--
+--2026-12-09 14:40:47.745027-- --info-- -- begin set_slider_value total_amount--
+--2026-12-09 14:40:47.747027-- --info-- --set_slider_value begin.... 目标: 1000--
+--2026-12-09 14:40:48.881507-- --info-- --范围: 500 - 30000--
+--2026-12-09 14:40:48.882507-- --info-- --1000 > 30000,--
+--2026-12-09 14:40:48.883505-- --info-- --🔄 先归零...--
+--2026-12-09 14:40:49.397186-- --info-- --🔄 从 1% 逐步增加...--
+--2026-12-09 14:40:49.550817-- --info-- --  1%: 当前值=750--
+--2026-12-09 14:40:49.783367-- --info-- --✅ 达到目标: 1000 >= 1000 (在 2% 位置)--
+--2026-12-09 14:40:49.834332-- --info-- --✅ 设置完成: 1000--
+--2026-12-09 14:40:54.845241-- --info-- --set_slider_value begin.... 目标: 12--
+--2026-12-09 14:40:56.175961-- --info-- --范围: 6 - 84--
+--2026-12-09 14:40:56.177962-- --info-- --12 > 84,--
+--2026-12-09 14:40:56.178961-- --info-- --🔄 先归零...--
+--2026-12-09 14:40:56.668211-- --info-- --🔄 从 1% 逐步增加...--
+--2026-12-09 14:40:56.924823-- --info-- --  1%: 当前值=6--
+--2026-12-09 14:40:58.329370-- --info-- --✅ 达到目标: 12 >= 12 (在 6% 位置)--
+--2026-12-09 14:40:58.455925-- --info-- --✅ 设置完成: 12--
+--2026-12-09 14:41:13.959021-- --img_elements-- --11--
+--2026-12-09 14:41:21.603400-- --image_0.png-- --AgCs
+INFORMAZIONI EUROPEE DI BASE SUL CREDITO AI CONSUMATORI
+Informazioni fondamentali - Parte I
+Finanziatore (Creditore)
+Agos Ducato S.p.A.
+Intermediario del credito
+Importo totale del credito
+Euro
+1.000,00
+ Si tratta del limite massimo o del totale delle somme messe a disposizione nell'ambito
+del contratto di credito.
+Durata del contratto di credito
+l2 rate a partire dalla data di prima scadenza
+Tasso di interesse (debitore) o (se applicabile) tassi di interesse (debitori)
+TAN
+8,70%
+diversi che si applicano al contratto di credito
+Tasso annuo effettivo globale (TAEG)
+TAEG
+9,05%
+Si tratta del costo totale espresso in percentuale annua dell'importo totale del credito.
+II TAEG consente al consumatore di confrontare offerte diverse.
+Vedi nella sezione 2. Costi del credito I'esempio rappresentativo con tutte le ipotesi utilizzate
+per il calcolo del tasso.
+Importo totale dovuto (da pagare) dal consumatore
+Euro
+1.047,72
+Si tratta dell'importo del capitale preso in prestito con gli interessi e gli eventuali costi
+connessi al credito.
+- 9202/LL/02 lsp 1 *u -66v
+Costi in caso di ritardi di pagamento
+Per i ritardi di pagamento potranno essere addebitati al consumatore interessi di mora al tasso
+pari all'1,5% mensile (18% annuale) sulla quota capitale dell'importo dovuto alla scadenza
+di ciascuna rata, oltre alle seguenti spese: Spesa per eventuali solleciti postali o telefonici:
+€ 15,49 per ogni intervento: Spesa per eventuali interventi domiciliari: € 50,00 per £ 500,00 o
+frazione di € 500,00 di importo dovuto; Commissione insoluto ripresentazione SDD: € 5,16;
+Spesa di costituzione in mora: € 12,91; Spesa di decadenza dal beneficio del termine: € 20,66;
+Spese legali eventualmente sostenute da Agos Ducato. Il tasso degli interessi di mora pu
+essere modificato in presenza delle seguenti condizioni: se al momento della conclusione
+del contratto tale tasso fosse superiore a quello determinato ex art. 2 L. 108/96 e successive
+modifiche, il tasso effettivamente convenuto sara quello corrispondente al tasso soglia cosi
+come determinato ai sensi di detta legge
+N.PREVENTIVO 000000000
+Rilasciato in data:
+09/12/2026
+6 alle ore 14:41
+1/7--
+--2026-12-09 14:41:21.605397-- --TS01-- --1000--
+--2026-12-09 14:41:21.606397-- --TS35-- --1047,72--
+--2026-12-09 14:41:21.608400-- --TS07-- --8,70--
+--2026-12-09 14:41:21.609400-- --TS09-- --9,05--
+--2026-12-09 14:41:28.018381-- --image_1.png-- --Agg. n. 1 del 20/11/2026 - codice modulo S_P00002
+AgCs
+INFORMAZIONI EUROPEE DI BASE SUL CREDITO AI CONSUMATORI
+Parte II
+Pagamenti rateali e, se del caso, loro ordine di imputazione
+Rate da pagare:
+Importo Rata Euro
+87,31
+Numero Rate 12
+Periodicita' Mensile
+L'importo rata sara' maggiorato di spese mensili e bolli
+se previsti
+Il consumatore pagherä gli interessi e/o le spese nel seguente ordine: spese, interessi, capitale.
+Avvertimento relativo alle conseguenze dei mancati pagamenti o dei ritardi di
+Il mancato o ritardato pagamento potra, inoltre, comportare la segnalazione della posizione
+pagamento
+debitoria del Cliente nelle Banche Dati pubbliche e nelle Banche Dati private (Sistemi di
+I mancati pagamenti o i ritardi di pagamento potrebbero avere gravi conseguenze per
+Informazioni Creditizie, c.d. "SIC") ai sensi dell'informativa Codice di Condotta. Questo potra
+il consumatore (ad esempio, la vendita forzata) e rendergli piú difficile I'ottenimento
+rendere pi difficile I'accesso al credito.
+del credito in futuro.
+Diritto di recesso
+SI.
+I consumatore ha il ditto di recedere dal contratto di credito entro 14 giorni di 
+calendario.
+Rimborso anticipato
+SI.
+Il consumatore ha il diritto di rimborsare anticipatamente il credito in qualsiasi momento, integralmente o parzialmente
+Il consumatore ha il dirtto di rimborsare il credito anche prima della scadenza del contratto, in qualsiasi momento, in tutto o in parte. Il Cliente per rimborsare anticipatamente deve inoltrare
+richiesta scritta ad AD. In tal caso, ha dirtto alla riduzione, in misura proporzionale alla vita residua del Contratto, degli interessi e di tutti i costi compresi nel costo totale del credito. In
+caso di rimborso totale tali costi saranno rimborsati in base al criterio del costo ammortizzato. In caso di rimborso anticipato parziale la detrazione dei suddetti importi avverrä nella stessa
+proporzione con cui il versamento effettuato ridurrá il capitale residuo (calcolata la percentuale corrispondente allimporto versato rispetto al capitale residuo, la stessa percentuale sará
+applicata allimporto dei costi residui). Il tutto ipotizzando un pagamento con data valuta coincidente con la scadenza della prima rata successiva alla richiesta. Il pagamento dell'importo
+ dovuto deve avvenire in un'unica soluzione. L'estinzione si considera efettuata nella data di valuta del pagamento. Se tale data  antecedente rispetto a quella indicata nel conteggio di
+estinzione saranno rimborsati gli nteressi giornalieri non maturati. Come condizione di miglior favore, AD procederá con I'estinzione anche nel caso in cui i pagamento sia effttuato con
+data valuta entro i 10 giorni successivi alla data indicata nel conteggio. In difetto, I'estinzione non avrá luogo e potra essere effettuata previo rilascio di un conteggio aggiornato.
+Il creditore ha diritto ad un indennizzo in caso di rimborso anticipato.
+Creditore
+Agos Ducato S.p.A.
+Indirizzo geografico
+Viale Fulvio Testi 280 - 20126 Milano
+Numero di telefono
+02-6994.3001
+Indirizzo di posta elettronica
+clienti@agos.it; info@pec.agosducato.it 
+Intermediario del credito
+Indirizzo geografico
+Numero di telefono
+Indirizzo di posta elettronica
+N.PREVENTIVO 000000000
+Rilasciato in data:
+09/12/2026 alle ore 14:41
+2/7--
+--2026-12-09 14:41:28.019383-- --TS13-- --87,31--
+--2026-12-09 14:41:28.020384-- --TS17-- --12--
+--2026-12-09 14:41:34.012241-- --image_2.png-- --Agg. n. 1 del 20/11/2026 - codice modulo S_P00002
+AgCs
+INFORMAZIONI EUROPEE DI BASE SUL CREDITO AI CONSUMATORI
+Informazioni aggiuntive sul contratto di credito
+1. Descrizione delle caratteristiche principali del prodotto di credito
+Tipo di credito
+Prestito personale
+Condizioni di prelievo
+L'importo sará erogato entro 20 gg. dalla data di conclusione del contratto
+Si tratta delle modalita e dei tempi con i quali il consumatore otterra il denaro.
+Garanzie richieste
+Si tratta di una descrizione delle garanzie che il consumatore é tenuto a fornire in
+Il prezzo (costi del credito)  stato personalizzato sulla base di processi
+SI
+decisionali automatizzati
+2. Costi del credito
+Tassi di interesse (debitori) diversi che si applicano al contratto di credito
+TAN
+8,70%
+Esempio rappresentativo che illustra il tasso annuo effettivo globale (TAEG)
+Il TAEG e determinato includendo: interessi calcolati al TAN di Contratto e Costi Connessi.
+e I'importo totale che il consumatore é tenuto a pagare
+Nello specifico, il TAEG é calcolato prevedendo:
+* utilizzo iniziale pari all'lmporto totale del credito (importo erogato + eventuale premio delle
+assicurazioni facoltative):
+ rimborso dell'lmporto totale dovuto dal consumatore in rate mensili di importo indicato alla voce
+Rate, aumentatö delle spese mensili di gestione pratica, dellimposta di bollo/imposta sostitutiva
+su Contratto e su Rendiconto annuale, per gli mporti e nei mesi in cui tli spese sono dovute in
+base al Contratto.
+ITAEG pu variare in aumento a paritá di TAN in caso di prestito flessibile se prevista 'applicazione
+di imposta di bollo/imposta sostitutiva e costi attivita istruttoria e il Cliente sceglie di aumentare
+I'importo della rata di rimborso e ridurre la durata del finanziamento.
+- 9202/LL/0Z lp 1 u 66v
+E obbligatorio, per ottenere il credito oppure per ottenerlo alle condizioni
+contrattuali offerte, sottoscrivere:
+- una polizza assicurativa che garantisca il credito o
+NO.
+- un altro contratto avente ad oggetto un servizio accessorio?
+NO.
+Se i costi di tali servizi sono sconosciuti al creditore non vengono inclusi nel TAEG.
+2.1 Costi connessi
+Eventuali altri costi derivanti dal contratto di credito
+Spesa mensile gestione pratica
+Euro
+0,00
+Imposta rendiconto annuale non addebitata
+Euro
+2,00
+Imposta di bollo contratto non addebitata
+Euro
+16,00
+Costi attivita'
+istruttoria
+Euro
+0,00
+Imposta di bollo su Rendiconto annuale e di fine rapporto 2,00 Euro per
+importi superiori a 77,47 Euro, escluso nel caso del taeg 0,00%. L'importc
+N.PREVENTIVO 000000000
+Rilasciato in data:
+09/12/2026 alle ore 14:41
+3/7--
+--2026-12-09 14:41:34.014238-- --TS23-- --0,00--
+--2026-12-09 14:41:34.117444-- --DetailsDic-- --{'fetching_date': '2026-12-09', 'id_input': 297, 'rata_mensile': '87,31', 'TS00': 'AGOS', 'TS01': '1000', 'TS02': None, 'TS03': None, 'TS04': None, 'TS05': None, 'TS06': None, 'TS07': '8,70', 'TS08': None, 'TS09': '9,05', 'TS10': None, 'TS11': None, 'TS12': None, 'TS13': '87,31', 'TS14': None, 'TS15': None, 'TS16': None, 'TS17': '12', 'TS18': None, 'TS19': None, 'TS20': None, 'TS21': None, 'TS22': None, 'TS23': '0,00', 'TS24': None, 'TS25': None, 'TS26': None, 'TS27': None, 'TS28': None, 'TS29': None, 'TS30': None, 'TS31': None, 'TS32': None, 'TS33': None, 'TS34': None, 'TS35': '1047,72', 'TS36': None, 'TS37': None}--
+--2026-12-09 14:41:34.120436-- --inputDicOri-- --{'id': 298, 'ENTITY': 'AGOS', 'total_amount': 1000, 'rate': -1, 'PURPOSE': '-1', 'duration': 24, 'ON_OFF': 1}--
+--2026-12-09 14:41:34.123434-- --info-- --execute count 1--
+--2026-12-09 14:41:38.913610-- --inputDicOri_fillForm-- --{'id': 298, 'ENTITY': 'AGOS', 'total_amount': 1000, 'rate': -1, 'PURPOSE': '-1', 'duration': 24, 'ON_OFF': 1}--
+--2026-12-09 14:41:41.969050-- --info-- -- begin set_slider_value total_amount--
+--2026-12-09 14:41:41.970048-- --info-- --set_slider_value begin.... 目标: 1000--
+--2026-12-09 14:41:43.176838-- --info-- --范围: 500 - 30000--
+--2026-12-09 14:41:43.176838-- --info-- --1000 > 30000,--
+--2026-12-09 14:41:43.177810-- --info-- --🔄 先归零...--
+--2026-12-09 14:41:43.682283-- --info-- --🔄 从 1% 逐步增加...--
+--2026-12-09 14:41:43.795313-- --info-- --  1%: 当前值=750--
+--2026-12-09 14:41:43.950642-- --info-- --✅ 达到目标: 1000 >= 1000 (在 2% 位置)--
+--2026-12-09 14:41:43.988696-- --info-- --✅ 设置完成: 1000--
+--2026-12-09 14:41:48.998528-- --info-- --set_slider_value begin.... 目标: 24--
+--2026-12-09 14:41:50.098054-- --info-- --范围: 6 - 84--
+--2026-12-09 14:41:50.099053-- --info-- --24 > 84,--
+--2026-12-09 14:41:50.100059-- --info-- --🔄 先归零...--
+--2026-12-09 14:41:50.612219-- --info-- --🔄 从 1% 逐步增加...--
+--2026-12-09 14:41:50.907892-- --info-- --  1%: 当前值=6--
+--2026-12-09 14:41:52.289211-- --info-- --  10%: 当前值=12--
+--2026-12-09 14:41:53.760571-- --info-- --  20%: 当前值=18--
+--2026-12-09 14:41:54.922038-- --info-- --✅ 达到目标: 24 >= 24 (在 28% 位置)--
+--2026-12-09 14:41:54.963041-- --info-- --✅ 设置完成: 24--
+--2026-12-09 14:42:36.696755-- --img_elements-- --11--
+--2026-12-09 14:42:41.915964-- --image_0.png-- --AgCs
+INFORMAZIONI EUROPEE DI BASE SUL CREDITO AI CONSUMATORI
+Informazioni fondamentali - Parte I
+Finanziatore (Creditore)
+Agos Ducato S.p.A.
+Intermediario del credito
+Importo totale del credito
+Euro
+1.000,00
+ Si tratta del limite massimo o del totale delle somme messe a disposizione nell'ambito
+del contratto di credito.
+Durata del contratto di credito
+24 rate a partire dalla data di prima scadenza
+Tasso di interesse (debitore) o (se applicabile) tassi di interesse (debitori)
+TAN
+8,71%
+diversi che si applicano al contratto di credito
+Tasso annuo effettivo globale (TAEG)
+TAEG
+9,07%
+Si tratta del costo totale espresso in percentuale annua dell'importo totale del credito.
+II TAEG consente al consumatore di confrontare offerte diverse.
+Vedi nella sezione 2. Costi del credito I'esempio rappresentativo con tutte le ipotesi utilizzate
+per il calcolo del tasso.
+Importo totale dovuto (da pagare) dal consumatore
+Euro
+1.093,20
+Si tratta dell'importo del capitale preso in prestito con gli interessi e gli eventuali costi
+connessi al credito.
+- 9202/LL/02 lsp 1 *u -66v
+Costi in caso di ritardi di pagamento
+Per i ritardi di pagamento potranno essere addebitati al consumatore interessi di mora al tasso
+pari all'1,5% mensile (18% annuale) sulla quota capitale dell'importo dovuto alla scadenza
+di ciascuna rata, oltre alle seguenti spese: Spesa per eventuali solleciti postali o telefonici:
+€ 15,49 per ogni intervento: Spesa per eventuali interventi domiciliari: € 50,00 per £ 500,00 o
+frazione di € 500,00 di importo dovuto; Commissione insoluto ripresentazione SDD: € 5,16;
+Spesa di costituzione in mora: € 12,91; Spesa di decadenza dal beneficio del termine: € 20,66;
+Spese legali eventualmente sostenute da Agos Ducato. Il tasso degli interessi di mora pu
+essere modificato in presenza delle seguenti condizioni: se al momento della conclusione
+del contratto tale tasso fosse superiore a quello determinato ex art. 2 L. 108/96 e successive
+modifiche, il tasso effettivamente convenuto sara quello corrispondente al tasso soglia cosi
+come determinato ai sensi di detta legge
+N.PREVENTIVO 000000000
+Rilasciato in data:
+09/12/2026
+6 alle ore 14:41
+1/7--
+--2026-12-09 14:42:41.916967-- --TS01-- --1000--
+--2026-12-09 14:42:41.917966-- --TS35-- --1093,20--
+--2026-12-09 14:42:41.918967-- --TS07-- --8,71--
+--2026-12-09 14:42:41.920968-- --TS09-- --9,07--
+--2026-12-09 14:42:47.837568-- --image_1.png-- --Agg. n. 1 del 20/11/2026 - codice modulo S_P00002
+AgCs
+INFORMAZIONI EUROPEE DI BASE SUL CREDITO AI CONSUMATORI
+Parte II
+Pagamenti rateali e, se del caso, loro ordine di imputazione
+Rate da pagare:
+Importo Rata Euro
+45,55
+Numero Rate 24
+Periodicita' Mensile
+L'importo rata sara' maggiorato di spese mensili e bolli
+se previsti
+Il consumatore pagherä gli interessi e/o le spese nel seguente ordine: spese, interessi, capitale.
+Avvertimento relativo alle conseguenze dei mancati pagamenti o dei ritardi di
+Il mancato o ritardato pagamento potra, inoltre, comportare la segnalazione della posizione
+pagamento
+debitoria del Cliente nelle Banche Dati pubbliche e nelle Banche Dati private (Sistemi di
+I mancati pagamenti o i ritardi di pagamento potrebbero avere gravi conseguenze per
+Informazioni Creditizie, c.d. "SIC") ai sensi dell'informativa Codice di Condotta. Questo potra
+il consumatore (ad esempio, la vendita forzata) e rendergli piú difficile I'ottenimento
+rendere pi difficile I'accesso al credito.
+del credito in futuro.
+Diritto di recesso
+SI.
+I consumatore ha il ditto di recedere dal contratto di credito entro 14 giorni di 
+calendario.
+Rimborso anticipato
+SI.
+Il consumatore ha il diritto di rimborsare anticipatamente il credito in qualsiasi momento, integralmente o parzialmente
+Il consumatore ha il dirtto di rimborsare il credito anche prima della scadenza del contratto, in qualsiasi momento, in tutto o in parte. Il Cliente per rimborsare anticipatamente deve inoltrare
+richiesta scritta ad AD. In tal caso, ha dirtto alla riduzione, in misura proporzionale alla vita residua del Contratto, degli interessi e di tutti i costi compresi nel costo totale del credito. In
+caso di rimborso totale tali costi saranno rimborsati in base al criterio del costo ammortizzato. In caso di rimborso anticipato parziale la detrazione dei suddetti importi avverrä nella stessa
+proporzione con cui il versamento effettuato ridurrá il capitale residuo (calcolata la percentuale corrispondente allimporto versato rispetto al capitale residuo, la stessa percentuale sará
+applicata allimporto dei costi residui). Il tutto ipotizzando un pagamento con data valuta coincidente con la scadenza della prima rata successiva alla richiesta. Il pagamento dell'importo
+ dovuto deve avvenire in un'unica soluzione. L'estinzione si considera efettuata nella data di valuta del pagamento. Se tale data  antecedente rispetto a quella indicata nel conteggio di
+estinzione saranno rimborsati gli nteressi giornalieri non maturati. Come condizione di miglior favore, AD procederá con I'estinzione anche nel caso in cui i pagamento sia effttuato con
+data valuta entro i 10 giorni successivi alla data indicata nel conteggio. In difetto, I'estinzione non avrá luogo e potra essere effettuata previo rilascio di un conteggio aggiornato.
+Il creditore ha diritto ad un indennizzo in caso di rimborso anticipato.
+Creditore
+Agos Ducato S.p.A.
+Indirizzo geografico
+Viale Fulvio Testi 280 - 20126 Milano
+Numero di telefono
+02-6994.3001
+Indirizzo di posta elettronica
+clienti@agos.it; info@pec.agosducato.it 
+Intermediario del credito
+Indirizzo geografico
+Numero di telefono
+Indirizzo di posta elettronica
+N.PREVENTIVO 000000000
+Rilasciato in data:
+09/12/2026 alle ore 14:41
+2/7--
+--2026-12-09 14:42:47.839567-- --TS13-- --45,55--
+--2026-12-09 14:42:47.840567-- --TS17-- --24--
+--2026-12-09 14:42:52.510464-- --image_2.png-- --Agg. n. 1 del 20/11/2026 - codice modulo S_P00002
+AgCs
+INFORMAZIONI EUROPEE DI BASE SUL CREDITO AI CONSUMATORI
+Informazioni aggiuntive sul contratto di credito
+1. Descrizione delle caratteristiche principali del prodotto di credito
+Tipo di credito
+Prestito personale
+Condizioni di prelievo
+L'importo sará erogato entro 20 gg. dalla data di conclusione del contratto
+Si tratta delle modalita e dei tempi con i quali il consumatore otterra il denaro.
+Garanzie richieste
+Si tratta di una descrizione delle garanzie che il consumatore é tenuto a fornire in
+Il prezzo (costi del credito)  stato personalizzato sulla base di processi 
+SI
+decisionali automatizzati
+2. Costi del credito
+Tassi di interesse (debitori) diversi che si applicano al contratto di credito
+TAN
+8,71%
+Esempio rappresentativo che illustra il tasso annuo effettivo globale (TAEG)
+Il TAEG e determinato includendo: interessi calcolati al TAN di Contratto e Costi Connessi.
+e I'importo totale che il consumatore é tenuto a pagare
+Nello specifico, il TAEG é calcolato prevedendo:
+* utilizzo iniziale pari all'lmporto totale del credito (importo erogato + eventuale premio delle
+assicurazioni facoltative):
+ rimborso dell'lmporto totale dovuto dal consumatore in rate mensili di importo indicato alla voce
+Rate, aumentatö delle spese mensili di gestione pratica, dellimposta di bollo/imposta sostitutiva
+su Contratto e su Rendiconto annuale, per gli importi e nei mesi in cui tali spese sono dovute in
+base al Contratto
+Il TAEG pu variare in aumento a paritá di TAN in caso di prestito flessibile se prevista l'applicazione 
+di imposta di bollo/imposta sostitutiva e costi attivita istruttoria e il Cliente sceglie di aumentare
+I'importo della rata di rimborso e ridurre la durata del finanziamento.
+- 9202/LL/0Z lp 1 u 66v
+E obbligatorio, per ottenere il credito oppure per ottenerlo alle condizioni
+contrattuali offerte, sottoscrivere:
+- una polizza assicurativa che garantisca il credito o
+NO.
+- un altro contratto avente ad oggetto un servizio accessorio?
+NO.
+Se i costi di tali servizi sono sconosciuti al creditore non vengono inclusi nel TAEG.
+2.1 Costi connessi
+Eventuali altri costi derivanti dal contratto di credito
+Spesa mensile gestione pratica
+Euro
+0,00
+Imposta sostitutiva non addebitata
+Euro
+2,50
+Costi attivita' istruttoria
+Euro
+0,00
+N.PREVENTIVO 000000000
+Rilasciato in data:
+09/12/2026 alle ore 14:41
+3/7--
+--2026-12-09 14:42:52.512476-- --TS23-- --0,00--
+--2026-12-09 14:42:52.513475-- --TS20-- --0,00--
+--2026-12-09 14:42:52.549990-- --DetailsDic-- --{'fetching_date': '2026-12-09', 'id_input': 298, 'rata_mensile': '45,55', 'TS00': 'AGOS', 'TS01': '1000', 'TS02': None, 'TS03': None, 'TS04': None, 'TS05': None, 'TS06': None, 'TS07': '8,71', 'TS08': None, 'TS09': '9,07', 'TS10': None, 'TS11': None, 'TS12': None, 'TS13': '45,55', 'TS14': None, 'TS15': None, 'TS16': None, 'TS17': '24', 'TS18': None, 'TS19': None, 'TS20': '0,00', 'TS21': None, 'TS22': None, 'TS23': '0,00', 'TS24': None, 'TS25': None, 'TS26': None, 'TS27': None, 'TS28': None, 'TS29': None, 'TS30': None, 'TS31': None, 'TS32': None, 'TS33': None, 'TS34': None, 'TS35': '1093,20', 'TS36': None, 'TS37': None}--
+--2026-12-09 14:42:52.554992-- --inputDicOri-- --{'id': 299, 'ENTITY': 'AGOS', 'total_amount': 1000, 'rate': -1, 'PURPOSE': '-1', 'duration': 36, 'ON_OFF': 1}--
+--2026-12-09 14:42:52.562991-- --info-- --execute count 1--
+--2026-12-09 14:42:58.096739-- --inputDicOri_fillForm-- --{'id': 299, 'ENTITY': 'AGOS', 'total_amount': 1000, 'rate': -1, 'PURPOSE': '-1', 'duration': 36, 'ON_OFF': 1}--
+--2026-12-09 14:43:01.186226-- --info-- -- begin set_slider_value total_amount--
+--2026-12-09 14:43:01.187225-- --info-- --set_slider_value begin.... 目标: 1000--
+--2026-12-09 14:43:02.255237-- --info-- --范围: 500 - 30000--
+--2026-12-09 14:43:02.256235-- --info-- --1000 > 30000,--
+--2026-12-09 14:43:02.257240-- --info-- --🔄 先归零...--
+--2026-12-09 14:43:02.748335-- --info-- --🔄 从 1% 逐步增加...--
+--2026-12-09 14:43:02.894373-- --info-- --  1%: 当前值=10000--
+--2026-12-09 14:43:02.895318-- --info-- --✅ 达到目标: 10000 >= 1000 (在 1% 位置)--
+--2026-12-09 14:43:03.008827-- --info-- --✅ 设置完成: 10000--
+--2026-12-09 14:43:07.992298-- --info-- --set_slider_value begin.... 目标: 36--
+--2026-12-09 14:43:09.129855-- --info-- --范围: 12 - 120--
+--2026-12-09 14:43:09.129855-- --info-- --36 > 120,--
+--2026-12-09 14:43:09.130828-- --info-- --🔄 先归零...--
+--2026-12-09 14:43:09.639181-- --info-- --🔄 从 1% 逐步增加...--
+--2026-12-09 14:43:09.805956-- --info-- --  1%: 当前值=48--
+--2026-12-09 14:43:09.805956-- --info-- --✅ 达到目标: 48 >= 36 (在 1% 位置)--
+--2026-12-09 14:43:09.842746-- --info-- --✅ 设置完成: 48--
+--2026-12-09 14:43:14.000393-- --err-- --Traceback (most recent call last):
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 61, in __init__
+    uc.loop().run_until_complete(self.run(port))
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 641, in run_until_complete
+    return future.result()
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 533, in run
+    await asyncio.wait_for(self.fillForm(), timeout=150)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\tasks.py", line 447, in wait_for
+    return fut.result()
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 216, in fillForm
+    submitBtn = await page.find('a#btn-goto-form')
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\nodriver\core\tab.py", line 287, in find
+    item = await self.find_element_by_text(
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\nodriver\core\tab.py", line 703, in find_element_by_text
+    doc = await self.send(cdp.dom.get_document(-1, True))
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\nodriver\core\connection.py", line 510, in send
+    await self.connect()
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\nodriver\core\connection.py", line 325, in connect
+    self._websocket = await websockets.connect(
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\websockets\asyncio\client.py", line 555, in __await_impl__
+    self.connection = await self.create_connection()
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\websockets\asyncio\client.py", line 470, in create_connection
+    _, connection = await loop.create_connection(factory, **kwargs)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 1055, in create_connection
+    raise exceptions[0]
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 1040, in create_connection
+    sock = await self._connect_sock(
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 954, in _connect_sock
+    await self.sock_connect(sock, address)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\proactor_events.py", line 704, in sock_connect
+    return await self._proactor.connect(sock, address)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\windows_events.py", line 812, in _poll
+    value = callback(transferred, key, ov)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\windows_events.py", line 599, in finish_connect
+    ov.getresult()
+ConnectionRefusedError: [WinError 1225] Il computer remoto ha rifiutato la connessione di rete
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\e\simulatoreBr\TimeOutZhang.py", line 75, in wrapper
+    task_result = task_func(*args, **kwargs)
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 77, in __init__
+    raise Exception(errString)
+Exception: fillFormError: Traceback (most recent call last):
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 61, in __init__
+    uc.loop().run_until_complete(self.run(port))
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 641, in run_until_complete
+    return future.result()
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 533, in run
+    await asyncio.wait_for(self.fillForm(), timeout=150)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\tasks.py", line 447, in wait_for
+    return fut.result()
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 216, in fillForm
+    submitBtn = await page.find('a#btn-goto-form')
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\nodriver\core\tab.py", line 287, in find
+    item = await self.find_element_by_text(
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\nodriver\core\tab.py", line 703, in find_element_by_text
+    doc = await self.send(cdp.dom.get_document(-1, True))
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\nodriver\core\connection.py", line 510, in send
+    await self.connect()
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\nodriver\core\connection.py", line 325, in connect
+    self._websocket = await websockets.connect(
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\websockets\asyncio\client.py", line 555, in __await_impl__
+    self.connection = await self.create_connection()
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\websockets\asyncio\client.py", line 470, in create_connection
+    _, connection = await loop.create_connection(factory, **kwargs)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 1055, in create_connection
+    raise exceptions[0]
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 1040, in create_connection
+    sock = await self._connect_sock(
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 954, in _connect_sock
+    await self.sock_connect(sock, address)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\proactor_events.py", line 704, in sock_connect
+    return await self._proactor.connect(sock, address)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\windows_events.py", line 812, in _poll
+    value = callback(transferred, key, ov)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\windows_events.py", line 599, in finish_connect
+    ov.getresult()
+ConnectionRefusedError: [WinError 1225] Il computer remoto ha rifiutato la connessione di rete
+
+--
+--2026-12-09 14:43:16.003569-- --info-- --execute count 2--

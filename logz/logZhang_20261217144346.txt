@@ -1,0 +1,129 @@
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+20261217144346
+Log Begin
+--2026-12-17 14:43:46.787352-- --inputTb query-- --
+        select zinput.* from  input_simulatori_all as zinput
+            where zinput.ON_OFF = 1
+            and zinput.ENTITY = 'COMPASS'
+            and zinput.id not in (
+                select id_input 
+                from output_simulatori as zoutput 
+                where zoutput.fetching_date>='2026-12-17'
+                and zoutput.TS00 = 'COMPASS'
+        )
+    --
+--2026-12-17 14:43:47.139405-- --input_dataFrame-- --    id   ENTITY  total_amount  rate                    PURPOSE  duration  ON_OFF
+0    1  COMPASS          1000    50            Spese Familiari        -1       1
+1    2  COMPASS          2000   100            Spese Familiari        -1       1
+2    3  COMPASS          3000   120            Spese Familiari        -1       1
+3    4  COMPASS          4000   100            Spese Familiari        -1       1
+4    5  COMPASS          5000   125            Spese Familiari        -1       1
+..  ..      ...           ...   ...                        ...       ...     ...
+91  92  COMPASS         15000   325  Acquisto beni per la casa        -1       1
+92  93  COMPASS         16000   400  Acquisto beni per la casa        -1       1
+93  94  COMPASS         20000   500  Acquisto beni per la casa        -1       1
+94  95  COMPASS         25000   600  Acquisto beni per la casa        -1       1
+95  96  COMPASS         30000   750  Acquisto beni per la casa        -1       1
+
+[96 rows x 7 columns]--
+--2026-12-17 14:43:48.176812-- --workGroup-- --1--
+--2026-12-17 14:43:48.178479-- --inputDicOri-- --{'id': 1, 'ENTITY': 'COMPASS', 'total_amount': 1000, 'rate': 50, 'PURPOSE': 'Spese Familiari', 'duration': -1, 'ON_OFF': 1}--
+--2026-12-17 14:43:48.180040-- --info-- --execute count 1--
+--2026-12-17 14:43:48.181559-- --info-- --====== 1. [完美域名合体] 正在初始化 Camoufox 内核并绑定住宅代理 ======--
+--2026-12-17 14:43:52.291595-- --info-- --====== 2. 正在通过域名代理跨越 DataDome 边界: https://www.compass.it/simulatore-prestito-online/ ======--
+--2026-12-17 14:44:02.395469-- --info-- --====== 3. 正在执行 2026 DataDome 拦截状态安全复检 ======--
+--2026-12-17 14:44:02.397001-- --info-- --🎉 [突破成功]：太不可思议了！域名住宅代理 + Camoufox 定制指纹完美融合，直接免滑块无感穿透！--
+--2026-12-17 14:44:02.398570-- --info-- --👉 成功加载的页面标题(Title): Simulazione Prestito Online, richiedi il tuo prestito | Compass - Richiesta Prestito Online--
+--2026-12-17 14:44:02.398570-- --info-- --👉 当前页面真实 URL: https://www.compass.it/simulatore-prestito-online/--
+--2026-12-17 14:44:06.409166-- --info-- --execute count 1--
+--2026-12-17 14:44:06.410764-- --inputDicOri_fillForm-- --{'id': 1, 'ENTITY': 'COMPASS', 'total_amount': 1000, 'rate': 50, 'PURPOSE': 'Spese Familiari', 'duration': -1, 'ON_OFF': 1}--
+--2026-12-17 14:44:13.461451-- --minpayStr-- --50--
+--2026-12-17 14:44:13.467178-- --maxpayStr-- --50--
+--2026-12-17 14:44:13.474122-- --nowPayStr-- --50--
+--2026-12-17 14:44:13.475153-- --info-- --find pay 50 -- 50--
+--2026-12-17 14:44:19.491182-- --errGetList-- --fillFormError: Traceback (most recent call last):
+  File "C:\e\simulatoreBr\getListDataCompass.py", line 71, in __init__
+    asyncio.run(self.run(port))
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\runners.py", line 44, in run
+    return loop.run_until_complete(main)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 641, in run_until_complete
+    return future.result()
+  File "C:\e\simulatoreBr\getListDataCompass.py", line 428, in run
+    await self.getDetails()
+  File "C:\e\simulatoreBr\getListDataCompass.py", line 246, in getDetails
+    TS03 = TS0304Text.split('da MIN')[1].split('a MAX')[0].replace("%", "").strip()
+IndexError: list index out of range
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\e\simulatoreBr\getListDataCompass.py", line 457, in getList
+    scraper = GetListScraper(port, inputDicOri, nowPayNr,csvFileName)
+  File "C:\e\simulatoreBr\TimeOutZhang.py", line 75, in wrapper
+    task_result = task_func(*args, **kwargs)
+  File "C:\e\simulatoreBr\getListDataCompass.py", line 74, in __init__
+    raise BaseException(errString)
+BaseException: fillFormError: Traceback (most recent call last):
+  File "C:\e\simulatoreBr\getListDataCompass.py", line 71, in __init__
+    asyncio.run(self.run(port))
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\runners.py", line 44, in run
+    return loop.run_until_complete(main)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 641, in run_until_complete
+    return future.result()
+  File "C:\e\simulatoreBr\getListDataCompass.py", line 428, in run
+    await self.getDetails()
+  File "C:\e\simulatoreBr\getListDataCompass.py", line 246, in getDetails
+    TS03 = TS0304Text.split('da MIN')[1].split('a MAX')[0].replace("%", "").strip()
+IndexError: list index out of range
+
+--
+--2026-12-17 14:44:19.492698-- --getData fail-- --input ID: 1--
+--2026-12-17 14:44:19.494224-- --Error-- --Traceback (most recent call last):
+  File "C:\e\simulatoreBr\main_simularoti.py", line 90, in beginCompasswork
+    stateOutput, errcode, detailsDic, csvFileName = getListDataCompass.getList(
+  File "C:\e\simulatoreBr\getListDataCompass.py", line 475, in getList
+    raise Exception(errString)
+Exception: fillFormError: Traceback (most recent call last):
+  File "C:\e\simulatoreBr\getListDataCompass.py", line 71, in __init__
+    asyncio.run(self.run(port))
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\runners.py", line 44, in run
+    return loop.run_until_complete(main)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 641, in run_until_complete
+    return future.result()
+  File "C:\e\simulatoreBr\getListDataCompass.py", line 428, in run
+    await self.getDetails()
+  File "C:\e\simulatoreBr\getListDataCompass.py", line 246, in getDetails
+    TS03 = TS0304Text.split('da MIN')[1].split('a MAX')[0].replace("%", "").strip()
+IndexError: list index out of range
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\e\simulatoreBr\getListDataCompass.py", line 457, in getList
+    scraper = GetListScraper(port, inputDicOri, nowPayNr,csvFileName)
+  File "C:\e\simulatoreBr\TimeOutZhang.py", line 75, in wrapper
+    task_result = task_func(*args, **kwargs)
+  File "C:\e\simulatoreBr\getListDataCompass.py", line 74, in __init__
+    raise BaseException(errString)
+BaseException: fillFormError: Traceback (most recent call last):
+  File "C:\e\simulatoreBr\getListDataCompass.py", line 71, in __init__
+    asyncio.run(self.run(port))
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\runners.py", line 44, in run
+    return loop.run_until_complete(main)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 641, in run_until_complete
+    return future.result()
+  File "C:\e\simulatoreBr\getListDataCompass.py", line 428, in run
+    await self.getDetails()
+  File "C:\e\simulatoreBr\getListDataCompass.py", line 246, in getDetails
+    TS03 = TS0304Text.split('da MIN')[1].split('a MAX')[0].replace("%", "").strip()
+IndexError: list index out of range
+
+
+--
+--2026-12-17 14:44:20.495970-- --workGroup-- --1--
+--2026-12-17 14:44:20.497647-- --inputDicOri-- --{'id': 2, 'ENTITY': 'COMPASS', 'total_amount': 2000, 'rate': 100, 'PURPOSE': 'Spese Familiari', 'duration': -1, 'ON_OFF': 1}--
+--2026-12-17 14:44:20.499209-- --info-- --execute count 1--
+--2026-12-17 14:44:20.500730-- --info-- --====== 1. [完美域名合体] 正在初始化 Camoufox 内核并绑定住宅代理 ======--
+--2026-12-17 14:44:23.896788-- --info-- --====== 2. 正在通过域名代理跨越 DataDome 边界: https://www.compass.it/simulatore-prestito-online/ ======--

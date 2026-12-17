@@ -1,0 +1,71 @@
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+20261201070556
+Log Begin
+--2026-12-01 07:05:56.292429-- --inputTb query-- --
+        select zinput.* from  input_simulatori_all as zinput
+            where zinput.ON_OFF = 1
+            and zinput.ENTITY = 'AGOS'
+            and zinput.id not in (
+                select id_input 
+                from output_simulatori as zoutput 
+                where zoutput.fetching_date>='2026-11-30'
+                and zoutput.TS00 = 'AGOS'
+        )
+    --
+--2026-12-01 07:05:56.512799-- --input_dataFrame-- --    id ENTITY  total_amount  rate PURPOSE  duration  ON_OFF
+0  305   AGOS          1000    -1      -1        96       1
+1  306   AGOS          1000    -1      -1       120       1
+2  315   AGOS          2000    -1      -1        96       1
+3  316   AGOS          2000    -1      -1       120       1--
+--2026-12-01 07:05:56.533816-- --inputDicOri-- --{'id': 305, 'ENTITY': 'AGOS', 'total_amount': 1000, 'rate': -1, 'PURPOSE': '-1', 'duration': 96, 'ON_OFF': 1}--
+--2026-12-01 07:05:56.535336-- --info-- --execute count 1--
+--2026-12-01 07:06:00.286282-- --inputDicOri_fillForm-- --{'id': 305, 'ENTITY': 'AGOS', 'total_amount': 1000, 'rate': -1, 'PURPOSE': '-1', 'duration': 96, 'ON_OFF': 1}--
+--2026-12-01 07:06:22.657562-- --info-- -- begin set_slider_value total_amount--
+--2026-12-01 07:06:22.658121-- --info-- --set_slider_value begin.... 目标: 1000--
+--2026-12-01 07:06:32.707655-- --err_info-- --Traceback (most recent call last):
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 87, in set_slider_value
+    await page.wait_for(f'input#{slider_id}', timeout=10)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\nodriver\core\tab.py", line 1296, in wait_for
+    raise asyncio.TimeoutError(
+asyncio.exceptions.TimeoutError: time ran out while waiting for input#range-slider-amount
+--
+--2026-12-01 07:06:32.766573-- --err-- --Traceback (most recent call last):
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 61, in __init__
+    uc.loop().run_until_complete(self.run(port))
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 641, in run_until_complete
+    return future.result()
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 533, in run
+    await asyncio.wait_for(self.fillForm(), timeout=150)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\tasks.py", line 447, in wait_for
+    return fut.result()
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 209, in fillForm
+    raise Exception('statea1 is false')
+Exception: statea1 is false
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\e\simulatoreBr\TimeOutZhang.py", line 75, in wrapper
+    task_result = task_func(*args, **kwargs)
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 77, in __init__
+    raise Exception(errString)
+Exception: fillFormError: Traceback (most recent call last):
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 61, in __init__
+    uc.loop().run_until_complete(self.run(port))
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 641, in run_until_complete
+    return future.result()
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 533, in run
+    await asyncio.wait_for(self.fillForm(), timeout=150)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\tasks.py", line 447, in wait_for
+    return fut.result()
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 209, in fillForm
+    raise Exception('statea1 is false')
+Exception: statea1 is false
+
+--
+--2026-12-01 07:06:34.784667-- --info-- --execute count 2--
+--2026-12-01 07:06:38.622825-- --inputDicOri_fillForm-- --{'id': 305, 'ENTITY': 'AGOS', 'total_amount': 1000, 'rate': -1, 'PURPOSE': '-1', 'duration': 96, 'ON_OFF': 1}--
+--2026-12-01 07:09:10.631498-- --info-- -- begin set_slider_value total_amount--
+--2026-12-01 07:09:10.633067-- --info-- --set_slider_value begin.... 目标: 1000--

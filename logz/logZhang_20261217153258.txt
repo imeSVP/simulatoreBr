@@ -1,0 +1,37 @@
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+20261217153258
+Log Begin
+--2026-12-17 15:32:58.190347-- --inputTb query-- --
+        select zinput.* from  input_simulatori_all as zinput
+            where zinput.ON_OFF = 1
+            and zinput.ENTITY = 'FIDITALIA'
+            and zinput.id not in (
+                select id_input 
+                from output_simulatori as zoutput 
+                where zoutput.fetching_date>='2026-12-17'
+                and zoutput.TS00 = 'FIDITALIA'
+        )
+    --
+--2026-12-17 15:32:58.607810-- --input_dataFrame-- --      id     ENTITY  total_amount  rate PURPOSE  duration  ON_OFF
+0    127  FIDITALIA          3000    -1      -1        24       1
+1    128  FIDITALIA          3000    -1      -1        30       1
+2    129  FIDITALIA          3000    -1      -1        36       1
+3    130  FIDITALIA          3000    -1      -1        42       1
+4    131  FIDITALIA          3000    -1      -1        48       1
+..   ...        ...           ...   ...     ...       ...     ...
+149  276  FIDITALIA         30000    -1      -1        60       1
+150  277  FIDITALIA         30000    -1      -1        66       1
+151  278  FIDITALIA         30000    -1      -1        72       1
+152  279  FIDITALIA         30000    -1      -1        78       1
+153  280  FIDITALIA         30000    -1      -1        84       1
+
+[154 rows x 7 columns]--
+--2026-12-17 15:32:59.638928-- --workGroup-- --1--
+--2026-12-17 15:32:59.640590-- --inputDicOri-- --{'id': 127, 'ENTITY': 'FIDITALIA', 'total_amount': 3000, 'rate': -1, 'PURPOSE': '-1', 'duration': 24, 'ON_OFF': 1}--
+--2026-12-17 15:32:59.640590-- --info-- --execute count 1--
+--2026-12-17 15:32:59.643645-- --info-- --====== 1. [完美域名合体] 正在初始化 Camoufox 内核并绑定住宅代理 ======--
+--2026-12-17 15:33:03.376781-- --info-- --====== 2. 正在通过域名代理跨越 DataDome 边界: https://www.facile.it/ ======--
+--2026-12-17 15:33:18.704106-- --info-- --execute count 1--
+--2026-12-17 15:33:18.705746-- --inputDicOri_fillForm-- --{'id': 127, 'ENTITY': 'FIDITALIA', 'total_amount': 3000, 'rate': -1, 'PURPOSE': '-1', 'duration': 24, 'ON_OFF': 1}--

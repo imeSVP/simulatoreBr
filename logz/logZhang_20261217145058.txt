@@ -1,0 +1,169 @@
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+20261217145058
+Log Begin
+--2026-12-17 14:50:58.598078-- --inputTb query-- --
+        select zinput.* from  input_simulatori_all as zinput
+            where zinput.ON_OFF = 1
+            and zinput.ENTITY = 'COMPASS'
+            and zinput.id not in (
+                select id_input 
+                from output_simulatori as zoutput 
+                where zoutput.fetching_date>='2026-12-17'
+                and zoutput.TS00 = 'COMPASS'
+        )
+    --
+--2026-12-17 14:50:58.818279-- --input_dataFrame-- --    id   ENTITY  total_amount  rate                    PURPOSE  duration  ON_OFF
+0    1  COMPASS          1000    50            Spese Familiari        -1       1
+1    2  COMPASS          2000   100            Spese Familiari        -1       1
+2    3  COMPASS          3000   120            Spese Familiari        -1       1
+3    4  COMPASS          4000   100            Spese Familiari        -1       1
+4    5  COMPASS          5000   125            Spese Familiari        -1       1
+..  ..      ...           ...   ...                        ...       ...     ...
+91  92  COMPASS         15000   325  Acquisto beni per la casa        -1       1
+92  93  COMPASS         16000   400  Acquisto beni per la casa        -1       1
+93  94  COMPASS         20000   500  Acquisto beni per la casa        -1       1
+94  95  COMPASS         25000   600  Acquisto beni per la casa        -1       1
+95  96  COMPASS         30000   750  Acquisto beni per la casa        -1       1
+
+[96 rows x 7 columns]--
+--2026-12-17 14:50:59.850547-- --workGroup-- --1--
+--2026-12-17 14:50:59.852154-- --inputDicOri-- --{'id': 1, 'ENTITY': 'COMPASS', 'total_amount': 1000, 'rate': 50, 'PURPOSE': 'Spese Familiari', 'duration': -1, 'ON_OFF': 1}--
+--2026-12-17 14:50:59.852154-- --info-- --execute count 1--
+--2026-12-17 14:50:59.855211-- --info-- --====== 1. [完美域名合体] 正在初始化 Camoufox 内核并绑定住宅代理 ======--
+--2026-12-17 14:51:04.421453-- --info-- --====== 2. 正在通过域名代理跨越 DataDome 边界: https://www.compass.it/simulatore-prestito-online/ ======--
+--2026-12-17 14:51:35.251417-- --info-- --====== 3. 正在执行 2026 DataDome 拦截状态安全复检 ======--
+--2026-12-17 14:51:35.252937-- --info-- --🎉 [突破成功]：太不可思议了！域名住宅代理 + Camoufox 定制指纹完美融合，直接免滑块无感穿透！--
+--2026-12-17 14:51:35.254460-- --info-- --👉 成功加载的页面标题(Title): Simulazione Prestito Online, richiedi il tuo prestito | Compass - Richiesta Prestito Online--
+--2026-12-17 14:51:35.254460-- --info-- --👉 当前页面真实 URL: https://www.compass.it/simulatore-prestito-online/--
+--2026-12-17 14:51:39.258354-- --info-- --execute count 1--
+--2026-12-17 14:51:39.260077-- --inputDicOri_fillForm-- --{'id': 1, 'ENTITY': 'COMPASS', 'total_amount': 1000, 'rate': 50, 'PURPOSE': 'Spese Familiari', 'duration': -1, 'ON_OFF': 1}--
+--2026-12-17 14:51:46.316516-- --minpayStr-- --50--
+--2026-12-17 14:51:46.322735-- --maxpayStr-- --50--
+--2026-12-17 14:51:46.328499-- --nowPayStr-- --50--
+--2026-12-17 14:51:46.328499-- --info-- --find pay 50 -- 50--
+--2026-12-17 14:51:51.446081-- --TS1819Sel-- --Spese di istruttoria finanziate: 0,00 €--
+--2026-12-17 14:51:54.079402-- --info_del-- --__del__--
+--2026-12-17 14:51:54.080913-- --nowPayNr >= maxPayNr-- --50 - 50--
+--2026-12-17 14:51:54.082539-- --DetailsDic-- --[{'fetching_date': '2026-12-17', 'id_input': 1, 'rata_mensile': 50, 'TS00': 'COMPASS', 'TS01': '1.000', 'TS02': None, 'TS03': '6,91', 'TS04': '6,91', 'TS05': '7,45', 'TS06': '17,57', 'TS07': None, 'TS08': None, 'TS09': None, 'TS10': None, 'TS11': '44,73', 'TS12': '47,96', 'TS13': None, 'TS14': None, 'TS15': '24', 'TS16': '24', 'TS17': None, 'TS18': '0,00', 'TS19': '0,00', 'TS20': None, 'TS21': None, 'TS22': None, 'TS23': None, 'TS24': '0,00', 'TS25': '1,00', 'TS26': None, 'TS27': '6,91', 'TS28': '13,89', 'TS29': '7,45', 'TS30': '17,57', 'TS31': None, 'TS32': None, 'TS33': '1.076,58', 'TS34': '1.178,10', 'TS35': None, 'TS36': None, 'TS37': None}]--
+--2026-12-17 14:51:54.419299-- --inputTb querylist-- --['CREATE TEMPORARY TABLE IF NOT EXISTS output_simulatori_ram1 AS (SELECT * FROM output_simulatori_ram LIMIT 0)', 'LOAD DATA LOCAL INFILE \'csvdata/outputCompass20261217145059.csv\'\n    INTO TABLE output_simulatori_ram1\n    FIELDS TERMINATED BY \',\'\n    ENCLOSED BY \'"\'\n    LINES TERMINATED BY \'\\r\\n\'\n    IGNORE 1 LINES;', '\n    INSERT INTO output_simulatori (\n        fetching_date,\n        id_input,\n        rata_mensile,\n        TS00,\n        TS01,\n        TS02,\n        TS03,\n        TS04,\n        TS05,\n        TS06,\n        TS07,\n        TS08,\n        TS09,\n        TS10,\n        TS11,\n        TS12,\n        TS13,\n        TS14,\n        TS15,\n        TS16,\n        TS17,\n        TS18,\n        TS19,\n        TS20,\n        TS21,\n        TS22,\n        TS23,\n        TS24,\n        TS25,\n        TS26,\n        TS27,\n        TS28,\n        TS29,\n        TS30,\n        TS31,\n        TS32,\n        TS33,\n        TS34,\n        TS35,\n        TS36,\n        TS37\n    )\n    select * from output_simulatori_ram1\n    ', 'DROP TABLE output_simulatori_ram1']--
+--2026-12-17 14:51:55.424045-- --workGroup-- --1--
+--2026-12-17 14:51:55.425574-- --inputDicOri-- --{'id': 2, 'ENTITY': 'COMPASS', 'total_amount': 2000, 'rate': 100, 'PURPOSE': 'Spese Familiari', 'duration': -1, 'ON_OFF': 1}--
+--2026-12-17 14:51:55.427102-- --info-- --execute count 1--
+--2026-12-17 14:51:55.428708-- --info-- --====== 1. [完美域名合体] 正在初始化 Camoufox 内核并绑定住宅代理 ======--
+--2026-12-17 14:51:58.759607-- --info-- --====== 2. 正在通过域名代理跨越 DataDome 边界: https://www.compass.it/simulatore-prestito-online/ ======--
+--2026-12-17 14:52:08.624792-- --info-- --====== 3. 正在执行 2026 DataDome 拦截状态安全复检 ======--
+--2026-12-17 14:52:08.625306-- --info-- --🎉 [突破成功]：太不可思议了！域名住宅代理 + Camoufox 定制指纹完美融合，直接免滑块无感穿透！--
+--2026-12-17 14:52:08.626828-- --info-- --👉 成功加载的页面标题(Title): Simulazione Prestito Online, richiedi il tuo prestito | Compass - Richiesta Prestito Online--
+--2026-12-17 14:52:08.626828-- --info-- --👉 当前页面真实 URL: https://www.compass.it/simulatore-prestito-online/--
+--2026-12-17 14:52:12.639107-- --info-- --execute count 1--
+--2026-12-17 14:52:12.640721-- --inputDicOri_fillForm-- --{'id': 2, 'ENTITY': 'COMPASS', 'total_amount': 2000, 'rate': 100, 'PURPOSE': 'Spese Familiari', 'duration': -1, 'ON_OFF': 1}--
+--2026-12-17 14:52:19.698465-- --minpayStr-- --55--
+--2026-12-17 14:52:19.705730-- --maxpayStr-- --100--
+--2026-12-17 14:52:19.711147-- --nowPayStr-- --55--
+--2026-12-17 14:52:19.721783-- --nowPayStr-- --0: 55 -- 50--
+--2026-12-17 14:52:19.722290-- --info-- --find pay 55 -- 50--
+--2026-12-17 14:52:24.759275-- --TS1819Sel-- --Spese di istruttoria finanziate: 0,00 €--
+--2026-12-17 14:52:27.339653-- --info_del-- --__del__--
+--2026-12-17 14:52:27.341210-- --nowPayNr >= maxPayNr-- --55 - 100--
+--2026-12-17 14:52:27.341210-- --info-- --execute count 1--
+--2026-12-17 14:52:27.342729-- --info-- --====== 1. [完美域名合体] 正在初始化 Camoufox 内核并绑定住宅代理 ======--
+--2026-12-17 14:52:30.501308-- --info-- --====== 2. 正在通过域名代理跨越 DataDome 边界: https://www.compass.it/simulatore-prestito-online/ ======--
+--2026-12-17 14:52:40.450373-- --info-- --====== 3. 正在执行 2026 DataDome 拦截状态安全复检 ======--
+--2026-12-17 14:52:40.451893-- --info-- --🎉 [突破成功]：太不可思议了！域名住宅代理 + Camoufox 定制指纹完美融合，直接免滑块无感穿透！--
+--2026-12-17 14:52:40.451893-- --info-- --👉 成功加载的页面标题(Title): Simulazione Prestito Online, richiedi il tuo prestito | Compass - Richiesta Prestito Online--
+--2026-12-17 14:52:40.453412-- --info-- --👉 当前页面真实 URL: https://www.compass.it/simulatore-prestito-online/--
+--2026-12-17 14:52:44.459602-- --info-- --execute count 1--
+--2026-12-17 14:52:44.461279-- --inputDicOri_fillForm-- --{'id': 2, 'ENTITY': 'COMPASS', 'total_amount': 2000, 'rate': 100, 'PURPOSE': 'Spese Familiari', 'duration': -1, 'ON_OFF': 1}--
+--2026-12-17 14:52:51.515688-- --minpayStr-- --55--
+--2026-12-17 14:52:51.521903-- --maxpayStr-- --100--
+--2026-12-17 14:52:51.528732-- --nowPayStr-- --55--
+--2026-12-17 14:52:51.538974-- --nowPayStr-- --0: 55 -- 60--
+--2026-12-17 14:52:51.545883-- --nowPayStr-- --1: 55 -- 60--
+--2026-12-17 14:52:51.557105-- --nowPayStr-- --2: 55 -- 60--
+--2026-12-17 14:52:51.566099-- --nowPayStr-- --3: 55 -- 60--
+--2026-12-17 14:52:51.573661-- --nowPayStr-- --4: 55 -- 60--
+--2026-12-17 14:52:51.583698-- --nowPayStr-- --5: 55 -- 60--
+--2026-12-17 14:52:51.595036-- --nowPayStr-- --6: 60 -- 60--
+--2026-12-17 14:52:51.596566-- --info-- --find pay 60 -- 60--
+--2026-12-17 14:52:57.260473-- --TS1819Sel-- --Spese di istruttoria finanziate: 0,00 €--
+--2026-12-17 14:52:59.898340-- --info_del-- --__del__--
+--2026-12-17 14:52:59.899936-- --nowPayNr >= maxPayNr-- --60 - 100--
+--2026-12-17 14:52:59.899936-- --info-- --execute count 1--
+--2026-12-17 14:52:59.901461-- --info-- --====== 1. [完美域名合体] 正在初始化 Camoufox 内核并绑定住宅代理 ======--
+--2026-12-17 14:53:03.121474-- --info-- --====== 2. 正在通过域名代理跨越 DataDome 边界: https://www.compass.it/simulatore-prestito-online/ ======--
+--2026-12-17 14:53:12.690520-- --info-- --====== 3. 正在执行 2026 DataDome 拦截状态安全复检 ======--
+--2026-12-17 14:53:12.692054-- --info-- --🎉 [突破成功]：太不可思议了！域名住宅代理 + Camoufox 定制指纹完美融合，直接免滑块无感穿透！--
+--2026-12-17 14:53:12.692585-- --info-- --👉 成功加载的页面标题(Title): Simulazione Prestito Online, richiedi il tuo prestito | Compass - Richiesta Prestito Online--
+--2026-12-17 14:53:12.693102-- --info-- --👉 当前页面真实 URL: https://www.compass.it/simulatore-prestito-online/--
+--2026-12-17 14:53:16.696643-- --info-- --execute count 1--
+--2026-12-17 14:53:16.698284-- --inputDicOri_fillForm-- --{'id': 2, 'ENTITY': 'COMPASS', 'total_amount': 2000, 'rate': 100, 'PURPOSE': 'Spese Familiari', 'duration': -1, 'ON_OFF': 1}--
+--2026-12-17 14:53:23.739255-- --minpayStr-- --55--
+--2026-12-17 14:53:23.743938-- --maxpayStr-- --100--
+--2026-12-17 14:53:23.750325-- --nowPayStr-- --55--
+--2026-12-17 14:53:23.761626-- --nowPayStr-- --0: 55 -- 65--
+--2026-12-17 14:53:23.770991-- --nowPayStr-- --1: 55 -- 65--
+--2026-12-17 14:53:23.780268-- --nowPayStr-- --2: 55 -- 65--
+--2026-12-17 14:53:23.787579-- --nowPayStr-- --3: 55 -- 65--
+--2026-12-17 14:53:23.798860-- --nowPayStr-- --4: 55 -- 65--
+--2026-12-17 14:53:23.807544-- --nowPayStr-- --5: 55 -- 65--
+--2026-12-17 14:53:23.820933-- --nowPayStr-- --6: 60 -- 65--
+--2026-12-17 14:53:23.831815-- --nowPayStr-- --7: 60 -- 65--
+--2026-12-17 14:53:23.840507-- --nowPayStr-- --8: 60 -- 65--
+--2026-12-17 14:53:23.851473-- --nowPayStr-- --9: 60 -- 65--
+--2026-12-17 14:53:23.860269-- --nowPayStr-- --10: 60 -- 65--
+--2026-12-17 14:53:23.871651-- --nowPayStr-- --11: 60 -- 65--
+--2026-12-17 14:53:23.881860-- --nowPayStr-- --12: 60 -- 65--
+--2026-12-17 14:53:23.889234-- --nowPayStr-- --13: 60 -- 65--
+--2026-12-17 14:53:23.899312-- --nowPayStr-- --14: 60 -- 65--
+--2026-12-17 14:53:23.908462-- --nowPayStr-- --15: 60 -- 65--
+--2026-12-17 14:53:23.916662-- --nowPayStr-- --16: 60 -- 65--
+--2026-12-17 14:53:23.931085-- --nowPayStr-- --17: 65 -- 65--
+--2026-12-17 14:53:23.932606-- --info-- --find pay 65 -- 65--
+--2026-12-17 14:53:28.970988-- --TS1819Sel-- --Spese di istruttoria finanziate: 0,00 €--
+--2026-12-17 14:53:31.584821-- --info_del-- --__del__--
+--2026-12-17 14:53:31.586348-- --nowPayNr >= maxPayNr-- --65 - 100--
+--2026-12-17 14:53:31.586348-- --info-- --execute count 1--
+--2026-12-17 14:53:31.589432-- --info-- --====== 1. [完美域名合体] 正在初始化 Camoufox 内核并绑定住宅代理 ======--
+--2026-12-17 14:53:34.817883-- --info-- --====== 2. 正在通过域名代理跨越 DataDome 边界: https://www.compass.it/simulatore-prestito-online/ ======--
+--2026-12-17 14:53:44.816305-- --info-- --====== 3. 正在执行 2026 DataDome 拦截状态安全复检 ======--
+--2026-12-17 14:53:44.817826-- --info-- --🎉 [突破成功]：太不可思议了！域名住宅代理 + Camoufox 定制指纹完美融合，直接免滑块无感穿透！--
+--2026-12-17 14:53:44.819378-- --info-- --👉 成功加载的页面标题(Title): Simulazione Prestito Online, richiedi il tuo prestito | Compass - Richiesta Prestito Online--
+--2026-12-17 14:53:44.820897-- --info-- --👉 当前页面真实 URL: https://www.compass.it/simulatore-prestito-online/--
+--2026-12-17 14:53:48.830469-- --info-- --execute count 1--
+--2026-12-17 14:53:48.832143-- --inputDicOri_fillForm-- --{'id': 2, 'ENTITY': 'COMPASS', 'total_amount': 2000, 'rate': 100, 'PURPOSE': 'Spese Familiari', 'duration': -1, 'ON_OFF': 1}--
+--2026-12-17 14:53:55.883343-- --minpayStr-- --55--
+--2026-12-17 14:53:55.889095-- --maxpayStr-- --100--
+--2026-12-17 14:53:55.896268-- --nowPayStr-- --55--
+--2026-12-17 14:53:55.906724-- --nowPayStr-- --0: 55 -- 70--
+--2026-12-17 14:53:55.918250-- --nowPayStr-- --1: 55 -- 70--
+--2026-12-17 14:53:55.929070-- --nowPayStr-- --2: 55 -- 70--
+--2026-12-17 14:53:55.938244-- --nowPayStr-- --3: 55 -- 70--
+--2026-12-17 14:53:55.950444-- --nowPayStr-- --4: 55 -- 70--
+--2026-12-17 14:53:55.962723-- --nowPayStr-- --5: 55 -- 70--
+--2026-12-17 14:53:55.980247-- --nowPayStr-- --6: 60 -- 70--
+--2026-12-17 14:53:55.990226-- --nowPayStr-- --7: 60 -- 70--
+--2026-12-17 14:53:56.001993-- --nowPayStr-- --8: 60 -- 70--
+--2026-12-17 14:53:56.013156-- --nowPayStr-- --9: 60 -- 70--
+--2026-12-17 14:53:56.025371-- --nowPayStr-- --10: 60 -- 70--
+--2026-12-17 14:53:56.036557-- --nowPayStr-- --11: 60 -- 70--
+--2026-12-17 14:53:56.048655-- --nowPayStr-- --12: 60 -- 70--
+--2026-12-17 14:53:56.059844-- --nowPayStr-- --13: 60 -- 70--
+--2026-12-17 14:53:56.068237-- --nowPayStr-- --14: 60 -- 70--
+--2026-12-17 14:53:56.080484-- --nowPayStr-- --15: 60 -- 70--
+--2026-12-17 14:53:56.089306-- --nowPayStr-- --16: 60 -- 70--
+--2026-12-17 14:53:56.106205-- --nowPayStr-- --17: 65 -- 70--
+--2026-12-17 14:53:56.116629-- --nowPayStr-- --18: 65 -- 70--
+--2026-12-17 14:53:56.127669-- --nowPayStr-- --19: 65 -- 70--
+--2026-12-17 14:53:56.136446-- --nowPayStr-- --20: 65 -- 70--
+--2026-12-17 14:53:56.149291-- --nowPayStr-- --21: 65 -- 70--
+--2026-12-17 14:53:56.161058-- --nowPayStr-- --22: 65 -- 70--
+--2026-12-17 14:53:56.171067-- --nowPayStr-- --23: 65 -- 70--
+--2026-12-17 14:53:56.182851-- --nowPayStr-- --24: 65 -- 70--
+--2026-12-17 14:53:56.193899-- --nowPayStr-- --25: 65 -- 70--
+--2026-12-17 14:53:56.204514-- --nowPayStr-- --26: 65 -- 70--
+--2026-12-17 14:53:56.215581-- --nowPayStr-- --27: 65 -- 70--
+--2026-12-17 14:53:56.233956-- --nowPayStr-- --28: 70 -- 70--
+--2026-12-17 14:53:56.234987-- --info-- --find pay 70 -- 70--
+--2026-12-17 14:54:01.436959-- --TS1819Sel-- --Spese di istruttoria finanziate: 0,00 €--

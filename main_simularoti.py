@@ -314,10 +314,10 @@ def split_list(lst, m):
 def main():
     workGroup, refreshFromDate = mainInit()
 
-    # beginAgoswork(workGroup, refreshFromDate) 
-    #beginCompasswork(workGroup,refreshFromDate)
-    # beginSantaderwork(workGroup, refreshFromDate)
-    # beginFiditaliawork(workGroup,refreshFromDate)
+    beginAgoswork(workGroup, refreshFromDate) 
+    beginCompasswork(workGroup,refreshFromDate)
+    beginSantaderwork(workGroup, refreshFromDate)
+    beginFiditaliawork(workGroup,refreshFromDate)
     beginBCCwork(workGroup, refreshFromDate)
 
 

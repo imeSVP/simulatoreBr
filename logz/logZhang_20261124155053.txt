@@ -1,0 +1,165 @@
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+20261124155053
+Log Begin
+--2026-11-24 15:50:53.735965-- --inputTb query-- --
+        select zinput.* from  input_simulatori_all as zinput
+            where zinput.ON_OFF = 1
+            and zinput.ENTITY = 'AGOS'
+            and zinput.id not in (
+                select id_input 
+                from output_simulatori as zoutput 
+                where zoutput.fetching_date>='2026-11-24'
+                and zoutput.TS00 = 'AGOS'
+        )
+    --
+--2026-11-24 15:50:54.071055-- --input_dataFrame-- --      id ENTITY  total_amount  rate PURPOSE  duration  ON_OFF
+0    297   AGOS          1000    -1      -1        12       1
+1    298   AGOS          1000    -1      -1        24       1
+2    299   AGOS          1000    -1      -1        36       1
+3    300   AGOS          1000    -1      -1        48       1
+4    301   AGOS          1000    -1      -1        60       1
+..   ...    ...           ...   ...     ...       ...     ...
+155  452   AGOS         30000    -1      -1        72       1
+156  453   AGOS         30000    -1      -1        78       1
+157  454   AGOS         30000    -1      -1        84       1
+158  455   AGOS         30000    -1      -1        96       1
+159  456   AGOS         30000    -1      -1       120       1
+
+[160 rows x 7 columns]--
+--2026-11-24 15:50:54.087247-- --inputDicOri-- --{'id': 297, 'ENTITY': 'AGOS', 'total_amount': 1000, 'rate': -1, 'PURPOSE': '-1', 'duration': 12, 'ON_OFF': 1}--
+--2026-11-24 15:50:54.088766-- --info-- --execute count 1--
+--2026-11-24 15:50:58.330200-- --inputDicOri_fillForm-- --{'id': 297, 'ENTITY': 'AGOS', 'total_amount': 1000, 'rate': -1, 'PURPOSE': '-1', 'duration': 12, 'ON_OFF': 1}--
+--2026-11-24 15:51:01.391307-- --info-- -- begin set_slider_value total_amount--
+--2026-11-24 15:51:01.392831-- --info-- --set_slider_value begin.... 目标: 1000--
+--2026-11-24 15:51:02.535103-- --info-- --范围: 500 - 30000--
+--2026-11-24 15:51:02.536618-- --info-- --🔄 先归零...--
+--2026-11-24 15:51:03.051177-- --info-- --🔄 从 1% 逐步增加...--
+--2026-11-24 15:51:03.198443-- --info-- --  1%: 当前值=750--
+--2026-11-24 15:51:03.404595-- --info-- --✅ 达到目标: 1000 >= 1000 (在 2% 位置)--
+--2026-11-24 15:51:03.442051-- --info-- --✅ 设置完成: 1000--
+--2026-11-24 15:51:03.447602-- --err-- --Traceback (most recent call last):
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 61, in __init__
+    uc.loop().run_until_complete(self.run(port))
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 641, in run_until_complete
+    return future.result()
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 531, in run
+    await asyncio.wait_for(self.fillForm(), timeout=150)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\tasks.py", line 447, in wait_for
+    return fut.result()
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 206, in fillForm
+    if not state:
+NameError: name 'state' is not defined
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\e\simulatoreBr\TimeOutZhang.py", line 75, in wrapper
+    task_result = task_func(*args, **kwargs)
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 77, in __init__
+    raise Exception(errString)
+Exception: fillFormError: Traceback (most recent call last):
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 61, in __init__
+    uc.loop().run_until_complete(self.run(port))
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 641, in run_until_complete
+    return future.result()
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 531, in run
+    await asyncio.wait_for(self.fillForm(), timeout=150)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\tasks.py", line 447, in wait_for
+    return fut.result()
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 206, in fillForm
+    if not state:
+NameError: name 'state' is not defined
+
+--
+--2026-11-24 15:51:05.456296-- --info-- --execute count 2--
+--2026-11-24 15:51:09.644310-- --inputDicOri_fillForm-- --{'id': 297, 'ENTITY': 'AGOS', 'total_amount': 1000, 'rate': -1, 'PURPOSE': '-1', 'duration': 12, 'ON_OFF': 1}--
+--2026-11-24 15:51:12.685654-- --info-- -- begin set_slider_value total_amount--
+--2026-11-24 15:51:12.685654-- --info-- --set_slider_value begin.... 目标: 1000--
+--2026-11-24 15:51:13.811849-- --info-- --范围: 500 - 30000--
+--2026-11-24 15:51:13.813369-- --info-- --🔄 先归零...--
+--2026-11-24 15:51:14.327991-- --info-- --🔄 从 1% 逐步增加...--
+--2026-11-24 15:51:14.475307-- --info-- --  1%: 当前值=750--
+--2026-11-24 15:51:14.620723-- --info-- --✅ 达到目标: 1000 >= 1000 (在 2% 位置)--
+--2026-11-24 15:51:14.654761-- --info-- --✅ 设置完成: 1000--
+--2026-11-24 15:51:14.657824-- --err-- --Traceback (most recent call last):
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 61, in __init__
+    uc.loop().run_until_complete(self.run(port))
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 641, in run_until_complete
+    return future.result()
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 531, in run
+    await asyncio.wait_for(self.fillForm(), timeout=150)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\tasks.py", line 447, in wait_for
+    return fut.result()
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 206, in fillForm
+    if not state:
+NameError: name 'state' is not defined
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\e\simulatoreBr\TimeOutZhang.py", line 75, in wrapper
+    task_result = task_func(*args, **kwargs)
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 77, in __init__
+    raise Exception(errString)
+Exception: fillFormError: Traceback (most recent call last):
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 61, in __init__
+    uc.loop().run_until_complete(self.run(port))
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 641, in run_until_complete
+    return future.result()
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 531, in run
+    await asyncio.wait_for(self.fillForm(), timeout=150)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\tasks.py", line 447, in wait_for
+    return fut.result()
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 206, in fillForm
+    if not state:
+NameError: name 'state' is not defined
+
+--
+--2026-11-24 15:51:16.668761-- --DetailsDic-- --{}--
+--2026-11-24 15:51:16.670347-- --inputDicOri-- --{'id': 298, 'ENTITY': 'AGOS', 'total_amount': 1000, 'rate': -1, 'PURPOSE': '-1', 'duration': 24, 'ON_OFF': 1}--
+--2026-11-24 15:51:16.670347-- --info-- --execute count 1--
+--2026-11-24 15:51:20.989971-- --inputDicOri_fillForm-- --{'id': 298, 'ENTITY': 'AGOS', 'total_amount': 1000, 'rate': -1, 'PURPOSE': '-1', 'duration': 24, 'ON_OFF': 1}--
+--2026-11-24 15:51:24.056549-- --info-- -- begin set_slider_value total_amount--
+--2026-11-24 15:51:24.058099-- --info-- --set_slider_value begin.... 目标: 1000--
+--2026-11-24 15:51:25.294190-- --info-- --范围: 500 - 30000--
+--2026-11-24 15:51:25.294190-- --info-- --🔄 先归零...--
+--2026-11-24 15:51:25.797429-- --info-- --🔄 从 1% 逐步增加...--
+--2026-11-24 15:51:25.946247-- --info-- --  1%: 当前值=750--
+--2026-11-24 15:51:26.093256-- --info-- --✅ 达到目标: 1000 >= 1000 (在 2% 位置)--
+--2026-11-24 15:51:26.129839-- --info-- --✅ 设置完成: 1000--
+--2026-11-24 15:51:26.132892-- --err-- --Traceback (most recent call last):
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 61, in __init__
+    uc.loop().run_until_complete(self.run(port))
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 641, in run_until_complete
+    return future.result()
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 531, in run
+    await asyncio.wait_for(self.fillForm(), timeout=150)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\tasks.py", line 447, in wait_for
+    return fut.result()
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 206, in fillForm
+    if not state:
+NameError: name 'state' is not defined
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\e\simulatoreBr\TimeOutZhang.py", line 75, in wrapper
+    task_result = task_func(*args, **kwargs)
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 77, in __init__
+    raise Exception(errString)
+Exception: fillFormError: Traceback (most recent call last):
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 61, in __init__
+    uc.loop().run_until_complete(self.run(port))
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 641, in run_until_complete
+    return future.result()
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 531, in run
+    await asyncio.wait_for(self.fillForm(), timeout=150)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\tasks.py", line 447, in wait_for
+    return fut.result()
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 206, in fillForm
+    if not state:
+NameError: name 'state' is not defined
+
+--

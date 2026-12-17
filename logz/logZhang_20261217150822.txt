@@ -1,0 +1,136 @@
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+20261217150822
+Log Begin
+--2026-12-17 15:08:22.669734-- --inputTb query-- --
+        select zinput.* from  input_simulatori_all as zinput
+            where zinput.ON_OFF = 1
+            and zinput.ENTITY = 'SANTANDER'
+            and zinput.id not in (
+                select id_input 
+                from output_simulatori as zoutput 
+                where zoutput.fetching_date>='2026-12-17'
+                and zoutput.TS00 = 'SANTANDER'
+        )
+    --
+--2026-12-17 15:08:22.889204-- --input_dataFrame-- --     id     ENTITY  total_amount  rate PURPOSE  duration  ON_OFF
+0   113  SANTANDER          3000    -1      -1        -1       1
+1   114  SANTANDER          4000    -1      -1        -1       1
+2   115  SANTANDER          5000    -1      -1        -1       1
+3   116  SANTANDER          6000    -1      -1        -1       1
+4   117  SANTANDER          7000    -1      -1        -1       1
+5   118  SANTANDER          8000    -1      -1        -1       1
+6   119  SANTANDER          9000    -1      -1        -1       1
+7   120  SANTANDER         10000    -1      -1        -1       1
+8   121  SANTANDER         12000    -1      -1        -1       1
+9   122  SANTANDER         15000    -1      -1        -1       1
+10  123  SANTANDER         16000    -1      -1        -1       1
+11  124  SANTANDER         20000    -1      -1        -1       1
+12  125  SANTANDER         25000    -1      -1        -1       1
+13  126  SANTANDER         30000    -1      -1        -1       1--
+--2026-12-17 15:08:23.914001-- --workGroup-- --1--
+--2026-12-17 15:08:23.915530-- --inputDicOri-- --{'id': 113, 'ENTITY': 'SANTANDER', 'total_amount': 3000, 'rate': -1, 'PURPOSE': '-1', 'duration': -1, 'ON_OFF': 1}--
+--2026-12-17 15:08:23.917076-- --info-- --execute count 1--
+--2026-12-17 15:08:23.918631-- --info-- --====== 1. [完美域名合体] 正在初始化 Camoufox 内核并绑定住宅代理 ======--
+--2026-12-17 15:08:28.420494-- --info-- --====== 2. 正在通过域名代理跨越 DataDome 边界: https://www.santanderconsumer.it/prestito/santander ======--
+--2026-12-17 15:08:42.265109-- --info-- --execute count 1--
+--2026-12-17 15:08:42.265109-- --inputDicOri_fillForm-- --{'id': 113, 'ENTITY': 'SANTANDER', 'total_amount': 3000, 'rate': -1, 'PURPOSE': '-1', 'duration': -1, 'ON_OFF': 1}--
+--2026-12-17 15:08:47.407540-- --total_amount_value-- --3000--
+--2026-12-17 15:08:59.485778-- --outputDic-- --{'fetching_date': '2026-12-17', 'id_input': 113, 'rata_mensile': '73,21', 'TS00': 'SANTANDER', 'TS01': '3000', 'TS02': None, 'TS03': None, 'TS04': None, 'TS05': None, 'TS06': None, 'TS07': '7,980', 'TS08': None, 'TS09': '9,05', 'TS10': None, 'TS11': None, 'TS12': None, 'TS13': '73,21', 'TS14': None, 'TS15': None, 'TS16': None, 'TS17': '48', 'TS18': None, 'TS19': None, 'TS20': '0,00', 'TS21': None, 'TS22': None, 'TS23': None, 'TS24': None, 'TS25': None, 'TS26': '1,00', 'TS27': None, 'TS28': None, 'TS29': None, 'TS30': None, 'TS31': None, 'TS32': None, 'TS33': None, 'TS34': None, 'TS35': '3562,08', 'TS36': None, 'TS37': None}--
+--2026-12-17 15:08:59.490375-- --text_all-- --Annuncio pubblicitario con finalità promozionale. Esempio rappresentativo di finanziamento: richiesta di prestito personale del valore di € 3.000,00, importo totale del credito € 3.000,00 da restituire in 48 rate mensili ognuna di € 73,21, importo totale dovuto dal consumatore € 3.562,08. TAN 7,980% (tasso fisso) - TAEG 9,05% (tasso fisso). Spese comprese nel costo totale del credito: interessi € 514,08, istruttoria € 0,00, incasso rata € 1,00 cad. a mezzo SDD, produzione e invio lettera conferma contratto € 0,00; comunicazione periodica annuale € 0,00 cad. ; imposta sostitutiva o imposta di bollo sul contratto e sulle comunicazione alla clientela: € 0,00. Condizioni contrattuali ed economiche nelle "Informazioni europee di base sul credito ai consumatori" nella sezione Trasparenza. Salvo approvazione di Santander Consumer Bank.--
+--2026-12-17 15:08:59.520629-- --attrs-- --{'version': '1.1', 'id': 'Capa_1', 'xmlns': 'http://www.w3.org/2000/svg', 'xmlns:xlink': 'http://www.w3.org/1999/xlink', 'x': '0px', 'y': '0px', 'viewBox': '0 0 50 50', 'xml:space': 'preserve', 'aria-hidden': 'false', 'class': 'icons_icon__PsvjN rataselector_more__gWqHk rataselector_animate__IxqeH', 'tabindex': '0', 'role': 'button', 'aria-label': 'aumenta importo rata'}--
+--2026-12-17 15:09:03.167113-- --outputDic-- --{'fetching_date': '2026-12-17', 'id_input': 113, 'rata_mensile': '82,10', 'TS00': 'SANTANDER', 'TS01': '3000', 'TS02': None, 'TS03': None, 'TS04': None, 'TS05': None, 'TS06': None, 'TS07': '7,980', 'TS08': None, 'TS09': '9,05', 'TS10': None, 'TS11': None, 'TS12': None, 'TS13': '82,10', 'TS14': None, 'TS15': None, 'TS16': None, 'TS17': '42', 'TS18': None, 'TS19': None, 'TS20': '0,00', 'TS21': None, 'TS22': None, 'TS23': None, 'TS24': None, 'TS25': None, 'TS26': '1,00', 'TS27': None, 'TS28': None, 'TS29': None, 'TS30': None, 'TS31': None, 'TS32': None, 'TS33': None, 'TS34': None, 'TS35': '3490,20', 'TS36': None, 'TS37': None}--
+--2026-12-17 15:09:03.168657-- --text_all-- --Annuncio pubblicitario con finalità promozionale. Esempio rappresentativo di finanziamento: richiesta di prestito personale del valore di € 3.000,00, importo totale del credito € 3.000,00 da restituire in 42 rate mensili ognuna di € 82,10, importo totale dovuto dal consumatore € 3.490,20. TAN 7,980% (tasso fisso) - TAEG 9,05% (tasso fisso). Spese comprese nel costo totale del credito: interessi € 448,20, istruttoria € 0,00, incasso rata € 1,00 cad. a mezzo SDD, produzione e invio lettera conferma contratto € 0,00; comunicazione periodica annuale € 0,00 cad. ; imposta sostitutiva o imposta di bollo sul contratto e sulle comunicazione alla clientela: € 0,00. Condizioni contrattuali ed economiche nelle "Informazioni europee di base sul credito ai consumatori" nella sezione Trasparenza. Salvo approvazione di Santander Consumer Bank.--
+--2026-12-17 15:09:03.187041-- --attrs-- --{'version': '1.1', 'id': 'Capa_1', 'xmlns': 'http://www.w3.org/2000/svg', 'xmlns:xlink': 'http://www.w3.org/1999/xlink', 'x': '0px', 'y': '0px', 'viewBox': '0 0 50 50', 'xml:space': 'preserve', 'aria-hidden': 'false', 'class': 'icons_icon__PsvjN rataselector_more__gWqHk rataselector_animate__IxqeH', 'tabindex': '0', 'role': 'button', 'aria-label': 'aumenta importo rata'}--
+--2026-12-17 15:09:06.424742-- --outputDic-- --{'fetching_date': '2026-12-17', 'id_input': 113, 'rata_mensile': '93,98', 'TS00': 'SANTANDER', 'TS01': '3000', 'TS02': None, 'TS03': None, 'TS04': None, 'TS05': None, 'TS06': None, 'TS07': '7,980', 'TS08': None, 'TS09': '9,06', 'TS10': None, 'TS11': None, 'TS12': None, 'TS13': '93,98', 'TS14': None, 'TS15': None, 'TS16': None, 'TS17': '36', 'TS18': None, 'TS19': None, 'TS20': '0,00', 'TS21': None, 'TS22': None, 'TS23': None, 'TS24': None, 'TS25': None, 'TS26': '1,00', 'TS27': None, 'TS28': None, 'TS29': None, 'TS30': None, 'TS31': None, 'TS32': None, 'TS33': None, 'TS34': None, 'TS35': '3419,28', 'TS36': None, 'TS37': None}--
+--2026-12-17 15:09:06.425755-- --text_all-- --Annuncio pubblicitario con finalità promozionale. Esempio rappresentativo di finanziamento: richiesta di prestito personale del valore di € 3.000,00, importo totale del credito € 3.000,00 da restituire in 36 rate mensili ognuna di € 93,98, importo totale dovuto dal consumatore € 3.419,28. TAN 7,980% (tasso fisso) - TAEG 9,06% (tasso fisso). Spese comprese nel costo totale del credito: interessi € 383,28, istruttoria € 0,00, incasso rata € 1,00 cad. a mezzo SDD, produzione e invio lettera conferma contratto € 0,00; comunicazione periodica annuale € 0,00 cad. ; imposta sostitutiva o imposta di bollo sul contratto e sulle comunicazione alla clientela: € 0,00. Condizioni contrattuali ed economiche nelle "Informazioni europee di base sul credito ai consumatori" nella sezione Trasparenza. Salvo approvazione di Santander Consumer Bank.--
+--2026-12-17 15:09:06.443495-- --attrs-- --{'version': '1.1', 'id': 'Capa_1', 'xmlns': 'http://www.w3.org/2000/svg', 'xmlns:xlink': 'http://www.w3.org/1999/xlink', 'x': '0px', 'y': '0px', 'viewBox': '0 0 50 50', 'xml:space': 'preserve', 'aria-hidden': 'false', 'class': 'icons_icon__PsvjN rataselector_more__gWqHk rataselector_animate__IxqeH', 'tabindex': '0', 'role': 'button', 'aria-label': 'aumenta importo rata'}--
+--2026-12-17 15:09:11.072799-- --outputDic-- --{'fetching_date': '2026-12-17', 'id_input': 113, 'rata_mensile': '110,64', 'TS00': 'SANTANDER', 'TS01': '3000', 'TS02': None, 'TS03': None, 'TS04': None, 'TS05': None, 'TS06': None, 'TS07': '7,990', 'TS08': None, 'TS09': '9,07', 'TS10': None, 'TS11': None, 'TS12': None, 'TS13': '110,64', 'TS14': None, 'TS15': None, 'TS16': None, 'TS17': '30', 'TS18': None, 'TS19': None, 'TS20': '0,00', 'TS21': None, 'TS22': None, 'TS23': None, 'TS24': None, 'TS25': None, 'TS26': '1,00', 'TS27': None, 'TS28': None, 'TS29': None, 'TS30': None, 'TS31': None, 'TS32': None, 'TS33': None, 'TS34': None, 'TS35': '3349,20', 'TS36': None, 'TS37': None}--
+--2026-12-17 15:09:11.074324-- --text_all-- --Annuncio pubblicitario con finalità promozionale. Esempio rappresentativo di finanziamento: richiesta di prestito personale del valore di € 3.000,00, importo totale del credito € 3.000,00 da restituire in 30 rate mensili ognuna di € 110,64, importo totale dovuto dal consumatore € 3.349,20. TAN 7,990% (tasso fisso) - TAEG 9,07% (tasso fisso). Spese comprese nel costo totale del credito: interessi € 319,20, istruttoria € 0,00, incasso rata € 1,00 cad. a mezzo SDD, produzione e invio lettera conferma contratto € 0,00; comunicazione periodica annuale € 0,00 cad. ; imposta sostitutiva o imposta di bollo sul contratto e sulle comunicazione alla clientela: € 0,00. Condizioni contrattuali ed economiche nelle "Informazioni europee di base sul credito ai consumatori" nella sezione Trasparenza. Salvo approvazione di Santander Consumer Bank.--
+--2026-12-17 15:09:11.094419-- --attrs-- --{'version': '1.1', 'id': 'Capa_1', 'xmlns': 'http://www.w3.org/2000/svg', 'xmlns:xlink': 'http://www.w3.org/1999/xlink', 'x': '0px', 'y': '0px', 'viewBox': '0 0 50 50', 'xml:space': 'preserve', 'aria-hidden': 'false', 'class': 'icons_icon__PsvjN rataselector_more__gWqHk rataselector_animate__IxqeH', 'tabindex': '0', 'role': 'button', 'aria-label': 'aumenta importo rata'}--
+--2026-12-17 15:09:15.247176-- --outputDic-- --{'fetching_date': '2026-12-17', 'id_input': 113, 'rata_mensile': '135,65', 'TS00': 'SANTANDER', 'TS01': '3000', 'TS02': None, 'TS03': None, 'TS04': None, 'TS05': None, 'TS06': None, 'TS07': '7,980', 'TS08': None, 'TS09': '9,07', 'TS10': None, 'TS11': None, 'TS12': None, 'TS13': '135,65', 'TS14': None, 'TS15': None, 'TS16': None, 'TS17': '24', 'TS18': None, 'TS19': None, 'TS20': '0,00', 'TS21': None, 'TS22': None, 'TS23': None, 'TS24': None, 'TS25': None, 'TS26': '1,00', 'TS27': None, 'TS28': None, 'TS29': None, 'TS30': None, 'TS31': None, 'TS32': None, 'TS33': None, 'TS34': None, 'TS35': '3279,60', 'TS36': None, 'TS37': None}--
+--2026-12-17 15:09:15.248714-- --text_all-- --Annuncio pubblicitario con finalità promozionale. Esempio rappresentativo di finanziamento: richiesta di prestito personale del valore di € 3.000,00, importo totale del credito € 3.000,00 da restituire in 24 rate mensili ognuna di € 135,65, importo totale dovuto dal consumatore € 3.279,60. TAN 7,980% (tasso fisso) - TAEG 9,07% (tasso fisso). Spese comprese nel costo totale del credito: interessi € 255,60, istruttoria € 0,00, incasso rata € 1,00 cad. a mezzo SDD, produzione e invio lettera conferma contratto € 0,00; comunicazione periodica annuale € 0,00 cad. ; imposta sostitutiva o imposta di bollo sul contratto e sulle comunicazione alla clientela: € 0,00. Condizioni contrattuali ed economiche nelle "Informazioni europee di base sul credito ai consumatori" nella sezione Trasparenza. Salvo approvazione di Santander Consumer Bank.--
+--2026-12-17 15:09:15.265402-- --attrs-- --{'version': '1.1', 'id': 'Capa_1', 'xmlns': 'http://www.w3.org/2000/svg', 'xmlns:xlink': 'http://www.w3.org/1999/xlink', 'x': '0px', 'y': '0px', 'viewBox': '0 0 50 50', 'xml:space': 'preserve', 'aria-hidden': 'false', 'class': 'icons_icon__PsvjN rataselector_more__gWqHk rataselector_animate__IxqeH', 'tabindex': '0', 'role': 'button', 'aria-label': 'aumenta importo rata'}--
+--2026-12-17 15:09:18.512756-- --outputDic-- --{'fetching_date': '2026-12-17', 'id_input': 113, 'rata_mensile': '177,39', 'TS00': 'SANTANDER', 'TS01': '3000', 'TS02': None, 'TS03': None, 'TS04': None, 'TS05': None, 'TS06': None, 'TS07': '7,980', 'TS08': None, 'TS09': '9,07', 'TS10': None, 'TS11': None, 'TS12': None, 'TS13': '177,39', 'TS14': None, 'TS15': None, 'TS16': None, 'TS17': '18', 'TS18': None, 'TS19': None, 'TS20': '0,00', 'TS21': None, 'TS22': None, 'TS23': None, 'TS24': None, 'TS25': None, 'TS26': '1,00', 'TS27': None, 'TS28': None, 'TS29': None, 'TS30': None, 'TS31': None, 'TS32': None, 'TS33': None, 'TS34': None, 'TS35': '3211,02', 'TS36': None, 'TS37': None}--
+--2026-12-17 15:09:18.514275-- --text_all-- --Annuncio pubblicitario con finalità promozionale. Esempio rappresentativo di finanziamento: richiesta di prestito personale del valore di € 3.000,00, importo totale del credito € 3.000,00 da restituire in 18 rate mensili ognuna di € 177,39, importo totale dovuto dal consumatore € 3.211,02. TAN 7,980% (tasso fisso) - TAEG 9,07% (tasso fisso). Spese comprese nel costo totale del credito: interessi € 193,02, istruttoria € 0,00, incasso rata € 1,00 cad. a mezzo SDD, produzione e invio lettera conferma contratto € 0,00; comunicazione periodica annuale € 0,00 cad. ; imposta sostitutiva o imposta di bollo sul contratto e sulle comunicazione alla clientela: € 0,00. Condizioni contrattuali ed economiche nelle "Informazioni europee di base sul credito ai consumatori" nella sezione Trasparenza. Salvo approvazione di Santander Consumer Bank.--
+--2026-12-17 15:09:18.527211-- --attrs-- --{'version': '1.1', 'id': 'Capa_1', 'xmlns': 'http://www.w3.org/2000/svg', 'xmlns:xlink': 'http://www.w3.org/1999/xlink', 'x': '0px', 'y': '0px', 'viewBox': '0 0 50 50', 'xml:space': 'preserve', 'aria-hidden': 'false', 'class': 'icons_icon__PsvjN rataselector_more__gWqHk rataselector_animate__IxqeH', 'tabindex': '0', 'role': 'button', 'aria-label': 'aumenta importo rata'}--
+--2026-12-17 15:09:22.758042-- --outputDic-- --{'fetching_date': '2026-12-17', 'id_input': 113, 'rata_mensile': '260,94', 'TS00': 'SANTANDER', 'TS01': '3000', 'TS02': None, 'TS03': None, 'TS04': None, 'TS05': None, 'TS06': None, 'TS07': '7,990', 'TS08': None, 'TS09': '9,06', 'TS10': None, 'TS11': None, 'TS12': None, 'TS13': '260,94', 'TS14': None, 'TS15': None, 'TS16': None, 'TS17': '12', 'TS18': None, 'TS19': None, 'TS20': '0,00', 'TS21': None, 'TS22': None, 'TS23': None, 'TS24': None, 'TS25': None, 'TS26': '1,00', 'TS27': None, 'TS28': None, 'TS29': None, 'TS30': None, 'TS31': None, 'TS32': None, 'TS33': None, 'TS34': None, 'TS35': '3143,28', 'TS36': None, 'TS37': None}--
+--2026-12-17 15:09:22.759560-- --text_all-- --Annuncio pubblicitario con finalità promozionale. Esempio rappresentativo di finanziamento: richiesta di prestito personale del valore di € 3.000,00, importo totale del credito € 3.000,00 da restituire in 12 rate mensili ognuna di € 260,94, importo totale dovuto dal consumatore € 3.143,28. TAN 7,990% (tasso fisso) - TAEG 9,06% (tasso fisso). Spese comprese nel costo totale del credito: interessi € 131,28, istruttoria € 0,00, incasso rata € 1,00 cad. a mezzo SDD, produzione e invio lettera conferma contratto € 0,00; comunicazione periodica annuale € 0,00 cad. ; imposta sostitutiva o imposta di bollo sul contratto e sulle comunicazione alla clientela: € 0,00. Condizioni contrattuali ed economiche nelle "Informazioni europee di base sul credito ai consumatori" nella sezione Trasparenza. Salvo approvazione di Santander Consumer Bank.--
+--2026-12-17 15:09:22.775654-- --attrs-- --{'version': '1.1', 'id': 'Capa_1', 'xmlns': 'http://www.w3.org/2000/svg', 'xmlns:xlink': 'http://www.w3.org/1999/xlink', 'x': '0px', 'y': '0px', 'viewBox': '0 0 50 50', 'xml:space': 'preserve', 'aria-hidden': 'false', 'class': 'icons_icon__PsvjN rataselector_more__gWqHk rataselector_disabled__KI5AZ', 'tabindex': '0', 'role': 'button', 'aria-label': 'aumenta importo rata'}--
+--2026-12-17 15:09:27.829441-- --errGetList-- --fillFormError: Traceback (most recent call last):
+  File "C:\e\simulatoreBr\getListDataSantader.py", line 68, in __init__
+    asyncio.run(self.run(port))
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\runners.py", line 44, in run
+    return loop.run_until_complete(main)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 641, in run_until_complete
+    return future.result()
+  File "C:\e\simulatoreBr\getListDataSantader.py", line 366, in run
+    await self.getDetails()
+TypeError: GetListScraper.getDetails() missing 1 required positional argument: 'contentPText'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\e\simulatoreBr\getListDataSantader.py", line 396, in getList
+    scraper = GetListScraper(port, inputDicOri, nowPayNr,csvFileName)
+  File "C:\e\simulatoreBr\TimeOutZhang.py", line 75, in wrapper
+    task_result = task_func(*args, **kwargs)
+  File "C:\e\simulatoreBr\getListDataSantader.py", line 71, in __init__
+    raise BaseException(errString)
+BaseException: fillFormError: Traceback (most recent call last):
+  File "C:\e\simulatoreBr\getListDataSantader.py", line 68, in __init__
+    asyncio.run(self.run(port))
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\runners.py", line 44, in run
+    return loop.run_until_complete(main)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 641, in run_until_complete
+    return future.result()
+  File "C:\e\simulatoreBr\getListDataSantader.py", line 366, in run
+    await self.getDetails()
+TypeError: GetListScraper.getDetails() missing 1 required positional argument: 'contentPText'
+
+--
+--2026-12-17 15:09:27.830968-- --getData fail-- --input ID: 113--
+--2026-12-17 15:09:27.832499-- --Error-- --Traceback (most recent call last):
+  File "C:\e\simulatoreBr\main_simularoti.py", line 156, in beginSantaderwork
+    stateOutput, errcode, detailsDic, csvFileName = getListDataSantader.getList(
+  File "C:\e\simulatoreBr\getListDataSantader.py", line 414, in getList
+    raise Exception(errString)
+Exception: fillFormError: Traceback (most recent call last):
+  File "C:\e\simulatoreBr\getListDataSantader.py", line 68, in __init__
+    asyncio.run(self.run(port))
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\runners.py", line 44, in run
+    return loop.run_until_complete(main)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 641, in run_until_complete
+    return future.result()
+  File "C:\e\simulatoreBr\getListDataSantader.py", line 366, in run
+    await self.getDetails()
+TypeError: GetListScraper.getDetails() missing 1 required positional argument: 'contentPText'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\e\simulatoreBr\getListDataSantader.py", line 396, in getList
+    scraper = GetListScraper(port, inputDicOri, nowPayNr,csvFileName)
+  File "C:\e\simulatoreBr\TimeOutZhang.py", line 75, in wrapper
+    task_result = task_func(*args, **kwargs)
+  File "C:\e\simulatoreBr\getListDataSantader.py", line 71, in __init__
+    raise BaseException(errString)
+BaseException: fillFormError: Traceback (most recent call last):
+  File "C:\e\simulatoreBr\getListDataSantader.py", line 68, in __init__
+    asyncio.run(self.run(port))
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\runners.py", line 44, in run
+    return loop.run_until_complete(main)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 641, in run_until_complete
+    return future.result()
+  File "C:\e\simulatoreBr\getListDataSantader.py", line 366, in run
+    await self.getDetails()
+TypeError: GetListScraper.getDetails() missing 1 required positional argument: 'contentPText'
+
+
+--
+--2026-12-17 15:09:28.844979-- --workGroup-- --1--
+--2026-12-17 15:09:28.845495-- --inputDicOri-- --{'id': 114, 'ENTITY': 'SANTANDER', 'total_amount': 4000, 'rate': -1, 'PURPOSE': '-1', 'duration': -1, 'ON_OFF': 1}--
+--2026-12-17 15:09:28.847021-- --info-- --execute count 1--
+--2026-12-17 15:09:28.848608-- --info-- --====== 1. [完美域名合体] 正在初始化 Camoufox 内核并绑定住宅代理 ======--
+--2026-12-17 15:09:34.182925-- --info-- --====== 2. 正在通过域名代理跨越 DataDome 边界: https://www.santanderconsumer.it/prestito/santander ======--

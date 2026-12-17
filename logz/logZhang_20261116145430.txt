@@ -1,0 +1,66 @@
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+20261116145430
+Log Begin
+--2026-11-16 14:54:30.957097-- --inputTb query-- --
+        select zinput.* from  input_simulatori_all as zinput
+            where zinput.ON_OFF = 1
+            and zinput.ENTITY = 'AGOS'
+            and zinput.id not in (
+                select id_input 
+                from output_simulatori as zoutput 
+                where zoutput.fetching_date>='2026-11-11'
+                and zoutput.TS00 = 'AGOS'
+        )
+    --
+--2026-11-16 14:54:31.263888-- --input_dataFrame-- --Empty DataFrame
+Columns: [id, ENTITY, total_amount, rate, PURPOSE, duration, ON_OFF]
+Index: []--
+--2026-11-16 14:54:31.263888-- --info-- --agos inputDf is None 2--
+--2026-11-16 14:54:31.271975-- --inputTb query-- --
+        select zinput.* from  input_simulatori_all as zinput
+            where zinput.ON_OFF = 1
+            and zinput.ENTITY = 'COMPASS'
+            and zinput.id not in (
+                select id_input 
+                from output_simulatori as zoutput 
+                where zoutput.fetching_date>='2026-11-11'
+                and zoutput.TS00 = 'COMPASS'
+        )
+    --
+--2026-11-16 14:54:31.476466-- --input_dataFrame-- --Empty DataFrame
+Columns: [id, ENTITY, total_amount, rate, PURPOSE, duration, ON_OFF]
+Index: []--
+--2026-11-16 14:54:31.489966-- --info-- --compass inputDf is None 2--
+--2026-11-16 14:54:31.489966-- --inputTb query-- --
+        select zinput.* from  input_simulatori_all as zinput
+            where zinput.ON_OFF = 1
+            and zinput.ENTITY = 'SANTANDER'
+            and zinput.id not in (
+                select id_input 
+                from output_simulatori as zoutput 
+                where zoutput.fetching_date>='2026-11-11'
+                and zoutput.TS00 = 'SANTANDER'
+        )
+    --
+--2026-11-16 14:54:31.740753-- --input_dataFrame-- --Empty DataFrame
+Columns: [id, ENTITY, total_amount, rate, PURPOSE, duration, ON_OFF]
+Index: []--
+--2026-11-16 14:54:31.740753-- --info-- --unicredit inputDf is None 2--
+--2026-11-16 14:54:31.740753-- --inputTb query-- --
+        select zinput.* from  input_simulatori_all as zinput
+            where zinput.ON_OFF = 1
+            and zinput.ENTITY = 'FIDITALIA'
+            and zinput.id not in (
+                select id_input 
+                from output_simulatori as zoutput 
+                where zoutput.fetching_date>='2026-11-11'
+                and zoutput.TS00 = 'FIDITALIA'
+        )
+    --
+--2026-11-16 14:54:31.968605-- --input_dataFrame-- --    id     ENTITY  total_amount  rate PURPOSE  duration  ON_OFF
+0  137  FIDITALIA          3000    -1      -1        84       1--
+--2026-11-16 14:54:33.000668-- --workGroup-- --1--
+--2026-11-16 14:54:33.000668-- --inputDicOri-- --{'id': 137, 'ENTITY': 'FIDITALIA', 'total_amount': 3000, 'rate': -1, 'PURPOSE': '-1', 'duration': 84, 'ON_OFF': 1}--
+--2026-11-16 14:54:33.002671-- --info-- --execute count 1--

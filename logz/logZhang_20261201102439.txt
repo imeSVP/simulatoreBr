@@ -1,0 +1,26 @@
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+20261201102439
+Log Begin
+--2026-12-01 10:24:39.403854-- --inputTb query-- --
+        select zinput.* from  input_simulatori_all as zinput
+            where zinput.ON_OFF = 1
+            and zinput.ENTITY = 'AGOS'
+            and zinput.id not in (
+                select id_input 
+                from output_simulatori as zoutput 
+                where zoutput.fetching_date>='2026-11-30'
+                and zoutput.TS00 = 'AGOS'
+        )
+    --
+--2026-12-01 10:24:39.753967-- --input_dataFrame-- --    id ENTITY  total_amount  rate PURPOSE  duration  ON_OFF
+0  305   AGOS          1000    -1      -1        96       1
+1  306   AGOS          1000    -1      -1       120       1
+2  315   AGOS          2000    -1      -1        96       1
+3  316   AGOS          2000    -1      -1       120       1--
+--2026-12-01 10:24:39.767692-- --inputDicOri-- --{'id': 305, 'ENTITY': 'AGOS', 'total_amount': 1000, 'rate': -1, 'PURPOSE': '-1', 'duration': 96, 'ON_OFF': 1}--
+--2026-12-01 10:24:39.769213-- --info-- --execute count 1--
+--2026-12-01 10:24:44.026189-- --inputDicOri_fillForm-- --{'id': 305, 'ENTITY': 'AGOS', 'total_amount': 1000, 'rate': -1, 'PURPOSE': '-1', 'duration': 96, 'ON_OFF': 1}--
+--2026-12-01 10:25:06.280714-- --info-- -- begin set_slider_value total_amount--
+--2026-12-01 10:25:06.282289-- --info-- --set_slider_value begin.... 目标: 1000--

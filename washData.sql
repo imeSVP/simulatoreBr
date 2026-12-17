@@ -260,4 +260,4 @@ SELECT
     END
 
 FROM finser_banks_db.output_simulatori
-WHERE fetching_date BETWEEN '2026-10-12' AND '2026-10-13';
+WHERE fetching_date BETWEEN '2026-11-16' AND '2026-11-19';

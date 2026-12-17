@@ -1,0 +1,128 @@
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+20261124094710
+Log Begin
+--2026-11-24 09:47:10.451011-- --inputTb query-- --
+        select zinput.* from  input_simulatori_all as zinput
+            where zinput.ON_OFF = 1
+            and zinput.ENTITY = 'AGOS'
+            and zinput.id not in (
+                select id_input 
+                from output_simulatori as zoutput 
+                where zoutput.fetching_date>='2026-11-23'
+                and zoutput.TS00 = 'AGOS'
+        )
+    --
+--2026-11-24 09:47:10.748697-- --input_dataFrame-- --      id ENTITY  total_amount  rate PURPOSE  duration  ON_OFF
+0    297   AGOS          1000    -1      -1        12       1
+1    298   AGOS          1000    -1      -1        24       1
+2    299   AGOS          1000    -1      -1        36       1
+3    300   AGOS          1000    -1      -1        48       1
+4    301   AGOS          1000    -1      -1        60       1
+..   ...    ...           ...   ...     ...       ...     ...
+155  452   AGOS         30000    -1      -1        72       1
+156  453   AGOS         30000    -1      -1        78       1
+157  454   AGOS         30000    -1      -1        84       1
+158  455   AGOS         30000    -1      -1        96       1
+159  456   AGOS         30000    -1      -1       120       1
+
+[160 rows x 7 columns]--
+--2026-11-24 09:47:10.761113-- --inputDicOri-- --{'id': 297, 'ENTITY': 'AGOS', 'total_amount': 1000, 'rate': -1, 'PURPOSE': '-1', 'duration': 12, 'ON_OFF': 1}--
+--2026-11-24 09:47:10.761113-- --info-- --execute count 1--
+--2026-11-24 09:47:15.423907-- --info-- --execute count 1--
+--2026-11-24 09:47:15.423907-- --inputDicOri_fillForm-- --{'id': 297, 'ENTITY': 'AGOS', 'total_amount': 1000, 'rate': -1, 'PURPOSE': '-1', 'duration': 12, 'ON_OFF': 1}--
+--2026-11-24 09:47:18.518960-- --info-- -- begin set_slider_value total_amount--
+--2026-11-24 09:47:18.518960-- --info-- --set_slider_value begin.... 目标: 1000--
+--2026-11-24 09:47:19.590044-- --info-- --范围: 500 - 30000--
+--2026-11-24 09:47:19.590044-- --info-- --🔄 先归零...--
+--2026-11-24 09:47:20.121796-- --info-- --🔄 从 1% 逐步增加...--
+--2026-11-24 09:47:20.263848-- --info-- --  1%: 当前值=750--
+--2026-11-24 09:47:20.475443-- --info-- --✅ 达到目标: 1000 >= 1000 (在 2% 位置)--
+--2026-11-24 09:47:20.514020-- --info-- --✅ 设置完成: 1000--
+--2026-11-24 09:47:25.528451-- --info-- --set_slider_value begin.... 目标: 12--
+--2026-11-24 09:47:26.637551-- --info-- --范围: 6 - 84--
+--2026-11-24 09:47:26.637551-- --info-- --🔄 先归零...--
+--2026-11-24 09:47:27.134328-- --info-- --🔄 从 1% 逐步增加...--
+--2026-11-24 09:47:27.287102-- --info-- --  1%: 当前值=6--
+--2026-11-24 09:47:28.093194-- --info-- --✅ 达到目标: 12 >= 12 (在 6% 位置)--
+--2026-11-24 09:47:28.129774-- --info-- --✅ 设置完成: 12--
+--2026-11-24 09:47:41.206175-- --img_elements-- --11--
+--2026-11-24 09:47:45.015810-- --image_0.png-- --AgCs
+INFORMAZIONI EUROPEE DI BASE SUL CREDITO AI CONSUMATORI
+Informazioni fondamentali - Parte I
+Finanziatore (Creditore)
+Agos Ducato S.p.A.
+Intermediario del credito
+Importo totale del credito
+Euro
+1.000,00
+ Si tratta del limite massimo o del totale delle somme messe a disposizione nell'ambito
+del contratto di credito.
+Durata del contratto di credito
+l2 rate a partire dalla data di prima scadenza
+Tasso di interesse (debitore) o (se applicabile) tassi di interesse (debitori)
+TAN
+8,70%
+diversi che si applicano al contratto di credito
+Tasso annuo effettivo globale (TAEG)
+TAEG
+9,05%
+Si tratta del costo totale espresso in percentuale annua dell'importo totale del credito.
+II TAEG consente al consumatore di confrontare offerte diverse.
+zodddoos ooooo ooipoo -
+Vedi nella sezione 2. Costi del credito I'esempio rappresentativo con tutte le ipotesi utilizzate
+per il calcolo del tasso.
+Importo totale dovuto (da pagare) dal consumatore
+Euro
+1.047,72
+Si tratta dell'importo del capitale preso in prestito con gli interessi e gli eventuali costi
+connessi al credito.
+- 9202/LL/02 lsp 1 *u -66v
+Costi in caso di ritardi di pagamento
+Per i ritardi di pagamento potranno essere addebitati al consumatore interessi di mora al tasso
+pari all'1,5% mensile (18% annuale) sulla quota capitale dell'importo dovuto alla scadenza
+di ciascuna rata, oltre alle seguenti spese: Spesa per eventuali solleciti postali o telefonici:
+€ 15,49 per ogni intervento: Spesa per eventuali interventi domiciliari: € 50,00 per £ 500,00 o
+frazione di € 500,00 di importo dovuto; Commissione insoluto ripresentazione SDD: € 5,16;
+Spesa di costituzione in mora: € 12,91; Spesa di decadenza dal beneficio del termine: € 20,66;
+Spese legali eventualmente sostenute da Agos Ducato. Il tasso degli interessi di mora pu
+essere modificato in presenza delle seguenti condizioni: se al momento della conclusione
+del contratto tale tasso fosse superiore a quello determinato ex art. 2 L. 108/96 e successive
+modifiche, il tasso effettivamente convenuto sara quello corrispondente al tasso soglia cosi
+come determinato ai sensi di detta legge
+N.PREVENTIVO 000000000
+Rilasciato in data:
+24/11/2026 alle ore 09:47
+1/7--
+--2026-11-24 09:47:45.015810-- --TS01-- --1000--
+--2026-11-24 09:47:45.087583-- --err-- --Traceback (most recent call last):
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 61, in __init__
+    uc.loop().run_until_complete(self.run(port))
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 641, in run_until_complete
+    return future.result()
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 460, in run
+    await self.getDetails()
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 310, in getDetails
+    TS13 = text.split("Importo Rata")[1]\
+IndexError: list index out of range
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\e\simulatoreBr\TimeOutZhang.py", line 75, in wrapper
+    task_result = task_func(*args, **kwargs)
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 77, in __init__
+    raise Exception(errString)
+Exception: fillFormError: Traceback (most recent call last):
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 61, in __init__
+    uc.loop().run_until_complete(self.run(port))
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 641, in run_until_complete
+    return future.result()
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 460, in run
+    await self.getDetails()
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 310, in getDetails
+    TS13 = text.split("Importo Rata")[1]\
+IndexError: list index out of range
+
+--

@@ -1,0 +1,85 @@
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+20261217140455
+Log Begin
+--2026-12-17 14:04:55.832583-- --inputTb query-- --
+        select zinput.* from  input_simulatori_all as zinput
+            where zinput.ON_OFF = 1
+            and zinput.ENTITY = 'AGOS'
+            and zinput.id not in (
+                select id_input 
+                from output_simulatori as zoutput 
+                where zoutput.fetching_date>='2026-12-17'
+                and zoutput.TS00 = 'AGOS'
+        )
+    --
+--2026-12-17 14:04:56.062777-- --input_dataFrame-- --      id ENTITY  total_amount  rate PURPOSE  duration  ON_OFF
+0    297   AGOS          1000    -1      -1        12       1
+1    298   AGOS          1000    -1      -1        24       1
+2    299   AGOS          1000    -1      -1        36       1
+3    300   AGOS          1000    -1      -1        48       1
+4    301   AGOS          1000    -1      -1        60       1
+..   ...    ...           ...   ...     ...       ...     ...
+155  452   AGOS         30000    -1      -1        72       1
+156  453   AGOS         30000    -1      -1        78       1
+157  454   AGOS         30000    -1      -1        84       1
+158  455   AGOS         30000    -1      -1        96       1
+159  456   AGOS         30000    -1      -1       120       1
+
+[160 rows x 7 columns]--
+--2026-12-17 14:04:56.088262-- --inputDicOri-- --{'id': 297, 'ENTITY': 'AGOS', 'total_amount': 1000, 'rate': -1, 'PURPOSE': '-1', 'duration': 12, 'ON_OFF': 1}--
+--2026-12-17 14:04:56.089302-- --info-- --execute count 1--
+--2026-12-17 14:04:56.091918-- --err-- --Traceback (most recent call last):
+  File "C:\e\simulatoreBr\TimeOutZhang.py", line 75, in wrapper
+    task_result = task_func(*args, **kwargs)
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 62, in __init__
+    self.personDataOri = personDataOri
+NameError: name 'personDataOri' is not defined
+--
+--2026-12-17 14:04:58.103423-- --info-- --execute count 2--
+--2026-12-17 14:04:58.103943-- --err-- --Traceback (most recent call last):
+  File "C:\e\simulatoreBr\TimeOutZhang.py", line 75, in wrapper
+    task_result = task_func(*args, **kwargs)
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 62, in __init__
+    self.personDataOri = personDataOri
+NameError: name 'personDataOri' is not defined
+--
+--2026-12-17 14:05:00.118986-- --info_del-- --__del__--
+--2026-12-17 14:05:00.120601-- --DetailsDic-- --{}--
+--2026-12-17 14:05:00.123652-- --inputDicOri-- --{'id': 298, 'ENTITY': 'AGOS', 'total_amount': 1000, 'rate': -1, 'PURPOSE': '-1', 'duration': 24, 'ON_OFF': 1}--
+--2026-12-17 14:05:00.123652-- --info-- --execute count 1--
+--2026-12-17 14:05:00.125178-- --err-- --Traceback (most recent call last):
+  File "C:\e\simulatoreBr\TimeOutZhang.py", line 75, in wrapper
+    task_result = task_func(*args, **kwargs)
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 62, in __init__
+    self.personDataOri = personDataOri
+NameError: name 'personDataOri' is not defined
+--
+--2026-12-17 14:05:02.134445-- --info-- --execute count 2--
+--2026-12-17 14:05:02.136069-- --err-- --Traceback (most recent call last):
+  File "C:\e\simulatoreBr\TimeOutZhang.py", line 75, in wrapper
+    task_result = task_func(*args, **kwargs)
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 62, in __init__
+    self.personDataOri = personDataOri
+NameError: name 'personDataOri' is not defined
+--
+--2026-12-17 14:05:04.146345-- --info_del-- --__del__--
+--2026-12-17 14:05:04.148285-- --DetailsDic-- --{}--
+--2026-12-17 14:05:04.149849-- --inputDicOri-- --{'id': 299, 'ENTITY': 'AGOS', 'total_amount': 1000, 'rate': -1, 'PURPOSE': '-1', 'duration': 36, 'ON_OFF': 1}--
+--2026-12-17 14:05:04.149849-- --info-- --execute count 1--
+--2026-12-17 14:05:04.151408-- --err-- --Traceback (most recent call last):
+  File "C:\e\simulatoreBr\TimeOutZhang.py", line 75, in wrapper
+    task_result = task_func(*args, **kwargs)
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 62, in __init__
+    self.personDataOri = personDataOri
+NameError: name 'personDataOri' is not defined
+--
+--2026-12-17 14:05:06.154921-- --info-- --execute count 2--
+--2026-12-17 14:05:06.156544-- --err-- --Traceback (most recent call last):
+  File "C:\e\simulatoreBr\TimeOutZhang.py", line 75, in wrapper
+    task_result = task_func(*args, **kwargs)
+  File "C:\e\simulatoreBr\getListDataAgos.py", line 62, in __init__
+    self.personDataOri = personDataOri
+NameError: name 'personDataOri' is not defined
+--

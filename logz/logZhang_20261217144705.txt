@@ -1,0 +1,130 @@
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+20261217144705
+Log Begin
+--2026-12-17 14:47:05.132500-- --inputTb query-- --
+        select zinput.* from  input_simulatori_all as zinput
+            where zinput.ON_OFF = 1
+            and zinput.ENTITY = 'COMPASS'
+            and zinput.id not in (
+                select id_input 
+                from output_simulatori as zoutput 
+                where zoutput.fetching_date>='2026-12-17'
+                and zoutput.TS00 = 'COMPASS'
+        )
+    --
+--2026-12-17 14:47:05.376768-- --input_dataFrame-- --    id   ENTITY  total_amount  rate                    PURPOSE  duration  ON_OFF
+0    1  COMPASS          1000    50            Spese Familiari        -1       1
+1    2  COMPASS          2000   100            Spese Familiari        -1       1
+2    3  COMPASS          3000   120            Spese Familiari        -1       1
+3    4  COMPASS          4000   100            Spese Familiari        -1       1
+4    5  COMPASS          5000   125            Spese Familiari        -1       1
+..  ..      ...           ...   ...                        ...       ...     ...
+91  92  COMPASS         15000   325  Acquisto beni per la casa        -1       1
+92  93  COMPASS         16000   400  Acquisto beni per la casa        -1       1
+93  94  COMPASS         20000   500  Acquisto beni per la casa        -1       1
+94  95  COMPASS         25000   600  Acquisto beni per la casa        -1       1
+95  96  COMPASS         30000   750  Acquisto beni per la casa        -1       1
+
+[96 rows x 7 columns]--
+--2026-12-17 14:47:06.404824-- --workGroup-- --1--
+--2026-12-17 14:47:06.406495-- --inputDicOri-- --{'id': 1, 'ENTITY': 'COMPASS', 'total_amount': 1000, 'rate': 50, 'PURPOSE': 'Spese Familiari', 'duration': -1, 'ON_OFF': 1}--
+--2026-12-17 14:47:06.406495-- --info-- --execute count 1--
+--2026-12-17 14:47:06.409752-- --info-- --====== 1. [完美域名合体] 正在初始化 Camoufox 内核并绑定住宅代理 ======--
+--2026-12-17 14:47:10.865741-- --info-- --====== 2. 正在通过域名代理跨越 DataDome 边界: https://www.compass.it/simulatore-prestito-online/ ======--
+--2026-12-17 14:47:20.947292-- --info-- --====== 3. 正在执行 2026 DataDome 拦截状态安全复检 ======--
+--2026-12-17 14:47:20.948836-- --info-- --🎉 [突破成功]：太不可思议了！域名住宅代理 + Camoufox 定制指纹完美融合，直接免滑块无感穿透！--
+--2026-12-17 14:47:20.948836-- --info-- --👉 成功加载的页面标题(Title): Simulazione Prestito Online, richiedi il tuo prestito | Compass - Richiesta Prestito Online--
+--2026-12-17 14:47:20.951369-- --info-- --👉 当前页面真实 URL: https://www.compass.it/simulatore-prestito-online/--
+--2026-12-17 14:47:24.957991-- --info-- --execute count 1--
+--2026-12-17 14:47:24.959699-- --inputDicOri_fillForm-- --{'id': 1, 'ENTITY': 'COMPASS', 'total_amount': 1000, 'rate': 50, 'PURPOSE': 'Spese Familiari', 'duration': -1, 'ON_OFF': 1}--
+--2026-12-17 14:47:32.007973-- --minpayStr-- --50--
+--2026-12-17 14:47:32.015204-- --maxpayStr-- --50--
+--2026-12-17 14:47:32.020710-- --nowPayStr-- --50--
+--2026-12-17 14:47:32.022329-- --info-- --find pay 50 -- 50--
+--2026-12-17 14:47:37.307932-- --TS1819Sel-- --Spese di istruttoria finanziate: 0,00 €--
+--2026-12-17 14:47:37.950250-- --errGetList-- --fillFormError: Traceback (most recent call last):
+  File "C:\e\simulatoreBr\getListDataCompass.py", line 71, in __init__
+    asyncio.run(self.run(port))
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\runners.py", line 44, in run
+    return loop.run_until_complete(main)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 641, in run_until_complete
+    return future.result()
+  File "C:\e\simulatoreBr\getListDataCompass.py", line 434, in run
+    await self.getDetails()
+  File "C:\e\simulatoreBr\getListDataCompass.py", line 357, in getDetails
+    get_csv(outputDic, self.csvFileName)
+AttributeError: 'GetListScraper' object has no attribute 'csvFileName'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\e\simulatoreBr\getListDataCompass.py", line 463, in getList
+    scraper = GetListScraper(port, inputDicOri, nowPayNr,csvFileName)
+  File "C:\e\simulatoreBr\TimeOutZhang.py", line 75, in wrapper
+    task_result = task_func(*args, **kwargs)
+  File "C:\e\simulatoreBr\getListDataCompass.py", line 74, in __init__
+    raise BaseException(errString)
+BaseException: fillFormError: Traceback (most recent call last):
+  File "C:\e\simulatoreBr\getListDataCompass.py", line 71, in __init__
+    asyncio.run(self.run(port))
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\runners.py", line 44, in run
+    return loop.run_until_complete(main)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 641, in run_until_complete
+    return future.result()
+  File "C:\e\simulatoreBr\getListDataCompass.py", line 434, in run
+    await self.getDetails()
+  File "C:\e\simulatoreBr\getListDataCompass.py", line 357, in getDetails
+    get_csv(outputDic, self.csvFileName)
+AttributeError: 'GetListScraper' object has no attribute 'csvFileName'
+
+--
+--2026-12-17 14:47:37.953322-- --getData fail-- --input ID: 1--
+--2026-12-17 14:47:37.954865-- --Error-- --Traceback (most recent call last):
+  File "C:\e\simulatoreBr\main_simularoti.py", line 90, in beginCompasswork
+    stateOutput, errcode, detailsDic, csvFileName = getListDataCompass.getList(
+  File "C:\e\simulatoreBr\getListDataCompass.py", line 481, in getList
+    raise Exception(errString)
+Exception: fillFormError: Traceback (most recent call last):
+  File "C:\e\simulatoreBr\getListDataCompass.py", line 71, in __init__
+    asyncio.run(self.run(port))
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\runners.py", line 44, in run
+    return loop.run_until_complete(main)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 641, in run_until_complete
+    return future.result()
+  File "C:\e\simulatoreBr\getListDataCompass.py", line 434, in run
+    await self.getDetails()
+  File "C:\e\simulatoreBr\getListDataCompass.py", line 357, in getDetails
+    get_csv(outputDic, self.csvFileName)
+AttributeError: 'GetListScraper' object has no attribute 'csvFileName'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\e\simulatoreBr\getListDataCompass.py", line 463, in getList
+    scraper = GetListScraper(port, inputDicOri, nowPayNr,csvFileName)
+  File "C:\e\simulatoreBr\TimeOutZhang.py", line 75, in wrapper
+    task_result = task_func(*args, **kwargs)
+  File "C:\e\simulatoreBr\getListDataCompass.py", line 74, in __init__
+    raise BaseException(errString)
+BaseException: fillFormError: Traceback (most recent call last):
+  File "C:\e\simulatoreBr\getListDataCompass.py", line 71, in __init__
+    asyncio.run(self.run(port))
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\runners.py", line 44, in run
+    return loop.run_until_complete(main)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 641, in run_until_complete
+    return future.result()
+  File "C:\e\simulatoreBr\getListDataCompass.py", line 434, in run
+    await self.getDetails()
+  File "C:\e\simulatoreBr\getListDataCompass.py", line 357, in getDetails
+    get_csv(outputDic, self.csvFileName)
+AttributeError: 'GetListScraper' object has no attribute 'csvFileName'
+
+
+--
+--2026-12-17 14:47:38.963068-- --workGroup-- --1--
+--2026-12-17 14:47:38.964707-- --inputDicOri-- --{'id': 2, 'ENTITY': 'COMPASS', 'total_amount': 2000, 'rate': 100, 'PURPOSE': 'Spese Familiari', 'duration': -1, 'ON_OFF': 1}--
+--2026-12-17 14:47:38.966238-- --info-- --execute count 1--
+--2026-12-17 14:47:38.967765-- --info-- --====== 1. [完美域名合体] 正在初始化 Camoufox 内核并绑定住宅代理 ======--
+--2026-12-17 14:47:42.771753-- --info-- --====== 2. 正在通过域名代理跨越 DataDome 边界: https://www.compass.it/simulatore-prestito-online/ ======--

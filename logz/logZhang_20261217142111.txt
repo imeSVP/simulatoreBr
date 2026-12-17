@@ -1,0 +1,421 @@
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+20261217142111
+Log Begin
+--2026-12-17 14:21:11.136594-- --inputTb query-- --
+        select zinput.* from  input_simulatori_all as zinput
+            where zinput.ON_OFF = 1
+            and zinput.ENTITY = 'AGOS'
+            and zinput.id not in (
+                select id_input 
+                from output_simulatori as zoutput 
+                where zoutput.fetching_date>='2026-12-17'
+                and zoutput.TS00 = 'AGOS'
+        )
+    --
+--2026-12-17 14:21:11.394978-- --input_dataFrame-- --      id ENTITY  total_amount  rate PURPOSE  duration  ON_OFF
+0    297   AGOS          1000    -1      -1        12       1
+1    298   AGOS          1000    -1      -1        24       1
+2    299   AGOS          1000    -1      -1        36       1
+3    300   AGOS          1000    -1      -1        48       1
+4    301   AGOS          1000    -1      -1        60       1
+..   ...    ...           ...   ...     ...       ...     ...
+155  452   AGOS         30000    -1      -1        72       1
+156  453   AGOS         30000    -1      -1        78       1
+157  454   AGOS         30000    -1      -1        84       1
+158  455   AGOS         30000    -1      -1        96       1
+159  456   AGOS         30000    -1      -1       120       1
+
+[160 rows x 7 columns]--
+--2026-12-17 14:21:11.416584-- --inputDicOri-- --{'id': 297, 'ENTITY': 'AGOS', 'total_amount': 1000, 'rate': -1, 'PURPOSE': '-1', 'duration': 12, 'ON_OFF': 1}--
+--2026-12-17 14:21:11.418340-- --info-- --execute count 1--
+--2026-12-17 14:21:11.420881-- --info-- --====== 1. [完美域名合体] 正在初始化 Camoufox 内核并绑定住宅代理 ======--
+--2026-12-17 14:21:16.373741-- --info-- --====== 2. 正在通过域名代理跨越 DataDome 边界: https://www.agos.it/ ======--
+--2026-12-17 14:21:26.920133-- --info-- --====== 3. 正在执行 2026 DataDome 拦截状态安全复检 ======--
+--2026-12-17 14:21:26.923244-- --info-- --🎉 [突破成功]：太不可思议了！域名住宅代理 + Camoufox 定制指纹完美融合，直接免滑块无感穿透！--
+--2026-12-17 14:21:26.924770-- --info-- --👉 成功加载的页面标题(Title): Prestiti Online e Finanziamenti Personali fino a 30.000€ | Agos--
+--2026-12-17 14:21:26.924770-- --info-- --👉 当前页面真实 URL: https://www.agos.it/--
+--2026-12-17 14:21:27.940450-- --inputDicOri_fillForm-- --{'id': 297, 'ENTITY': 'AGOS', 'total_amount': 1000, 'rate': -1, 'PURPOSE': '-1', 'duration': 12, 'ON_OFF': 1}--
+--2026-12-17 14:21:32.012738-- --info-- -- begin set_slider_value total_amount--
+--2026-12-17 14:21:32.014402-- --info-- --set_slider_value begin.... 目标: 1000--
+--2026-12-17 14:21:33.057670-- --info-- --范围: 500 - 30000--
+--2026-12-17 14:21:33.059248-- --info-- --1000 > 30000,--
+--2026-12-17 14:21:33.074115-- --info-- --🔄 先归零...--
+--2026-12-17 14:21:33.599445-- --info-- --🔄 从 1% 逐步增加...--
+--2026-12-17 14:21:33.670237-- --info-- --  1%: 当前值=750--
+--2026-12-17 14:21:33.747000-- --info-- --✅ 达到目标: 1000 >= 1000 (在 2% 位置)--
+--2026-12-17 14:21:33.754671-- --info-- --✅ 设置完成: 1000--
+--2026-12-17 14:21:38.764700-- --info-- --set_slider_value begin.... 目标: 12--
+--2026-12-17 14:21:39.817490-- --info-- --范围: 6 - 84--
+--2026-12-17 14:21:39.819038-- --info-- --12 > 84,--
+--2026-12-17 14:21:39.830918-- --info-- --🔄 先归零...--
+--2026-12-17 14:21:40.346958-- --info-- --🔄 从 1% 逐步增加...--
+--2026-12-17 14:21:40.416634-- --info-- --  1%: 当前值=6--
+--2026-12-17 14:21:40.747451-- --info-- --✅ 达到目标: 12 >= 12 (在 6% 位置)--
+--2026-12-17 14:21:40.754713-- --info-- --✅ 设置完成: 12--
+--2026-12-17 14:22:05.476822-- --img_elements-- --11--
+--2026-12-17 14:22:11.335680-- --image_0.png-- --AgCs
+INFORMAZIONI EUROPEE DI BASE SUL CREDITO AI CONSUMATORI
+Informazioni fondamentali - Parte I
+Finanziatore (Creditore)
+Agos Ducato S.p.A.
+Intermediario del credito
+Importo totale del credito
+Euro
+1.000,00
+ Si tratta del limite massimo o del totale delle somme messe a disposizione nell'ambito
+del contratto di credito.
+Durata del contratto di credito
+l2 rate a partire dalla data di prima scadenza
+Tasso di interesse (debitore) o (se applicabile) tassi di interesse (debitori)
+TAN
+8,70%
+diversi che si applicano al contratto di credito
+Tasso annuo effettivo globale (TAEG)
+TAEG
+9,05%
+Si tratta del costo totale espresso in percentuale annua dell'importo totale del credito.
+II TAEG consente al consumatore di confrontare offerte diverse.
+Vedi nella sezione 2. Costi del credito I'esempio rappresentativo con tutte le ipotesi utilizzate
+per il calcolo del tasso.
+Importo totale dovuto (da pagare) dal consumatore
+Euro
+1.047,72
+Si tratta dell'importo del capitale preso in prestito con gli interessi e gli eventuali costi
+connessi al credito.
+- 9202/LL/02 lsp 1 *u -66v
+Costi in caso di ritardi di pagamento
+Per i ritardi di pagamento potranno essere addebitati al consumatore interessi di mora al tasso
+pari all'1,5% mensile (18% annuale) sulla quota capitale dell'importo dovuto alla scadenza
+di ciascuna rata, oltre alle seguenti spese: Spesa per eventuali solleciti postali o telefonici:
+€ 15,49 per ogni intervento: Spesa per eventuali interventi domiciliari: € 50,00 per £ 500,00 o
+frazione di € 500,00 di importo dovuto; Commissione insoluto ripresentazione SDD: € 5,16;
+Spesa di costituzione in mora: € 12,91; Spesa di decadenza dal beneficio del termine: € 20,66;
+Spese legali eventualmente sostenute da Agos Ducato. Il tasso degli interessi di mora pu
+essere modificato in presenza delle seguenti condizioni: se al momento della conclusione
+del contratto tale tasso fosse superiore a quello determinato ex art. 2 L. 108/96 e successive
+modifiche, il tasso effettivamente convenuto sara quello corrispondente al tasso soglia cosi
+come determinato ai sensi di detta legge
+N.PREVENTIVO 000000000
+Rilasciato in data:
+17/12/2026
+6 alle ore 14:21
+1/7--
+--2026-12-17 14:22:11.338353-- --TS01-- --1000--
+--2026-12-17 14:22:11.339882-- --TS35-- --1047,72--
+--2026-12-17 14:22:11.341415-- --TS07-- --8,70--
+--2026-12-17 14:22:11.342943-- --TS09-- --9,05--
+--2026-12-17 14:22:18.734641-- --image_1.png-- --Agg. n. 1 del 20/11/2026 - codice modulo S_P00002
+AgCs
+INFORMAZIONI EUROPEE DI BASESUL CREDITO AI CONSUMATORI
+Parte II
+Pagamenti rateali e, se del caso, loro ordine di imputazione
+Rate da pagare:
+Importo Rata Euro
+87,31
+Numero Rate 12
+Periodicita' Mensile
+L'importo rata sara' maggiorato di spese mensili e bolli
+se previsti
+Il consumatore pagherä gli interessi e/o le spese nel seguente ordine: spese, interessi, capitale.
+Avvertimento relativo alle conseguenze dei mancati pagamenti o dei ritardi di
+Il mancato o ritardato pagamento potrá, inoltre, comportare la segnalazione della posizione
+pagamento
+debitoria del Cliente nelle Banche Dati pubbliche e nelle Banche Dati private (Sistemi di
+I mancati pagamenti o ritardi di pagamento potrebbero avere gravi conseguenze per
+Informazioni Creditizie, c.d. "SIC") ai sensi dell'informativa Codice di Condotta. Questo potra
+il consumatore (ad esempio, la vendita forzata) e rendergli pi difficile I'ottenimento
+rendere pi difficile I'accesso al credito.
+del credito in futuro.
+Diritto di recesso
+SI.
+II consumatore ha il ditto di recedere dal contratto di credito entro 14 giorni di 
+calendario.
+Rimborso anticipato
+SI.
+Il consumatore ha il diritto di rimborsare anticipatamente il credito in qualsiasi momento, integralmente o parzialmente
+Il consumatore ha il dirtto di rimborsare il credito anche prima della scadenza del contratto, in qualsiasi momento, in tutto o in parte. Il Cliente per rimborsare anticipatamente deve inoltrare
+richiesta scritta ad AD. In tal caso, ha dirtto alla riduzione, in misura proporzionale alla vita residua del Contratto, degli interessi e di tutti i costi compresi nel costo totale del credito. In
+caso di rimborso totale tali costi saranno rimborsati in base al criterio del costo ammortizzato. In caso di rimborso anticipato parziale la detrazione dei suddetti importi avverrä nella stessa
+proporzione con cui il versamento effettuato ridurrá il capitale residuo (calcolata la percentuale corrispondente allimporto versato rispetto al capitale residuo, la stessa percentuale sará
+applicata allimporto dei costi residui). Il tutto ipotizzando un pagamento con data valuta coincidente con la scadenza della prima rata successiva alla richiesta. Il pagamento dell'importo
+dovuto deve avvenire in un'unica soluzione. L'estinzione si considera effttuata nella data di valuta del pagamento. Se tale data  antecedente rispetto a quella indicata nel conteggio di
+estinzione saranno rimborsati gli nteressi giornalieri non maturati. Come condizione di miglior favore, AD procederá con I'estinzione anche nel caso in cui i pagamento sia effttuato con
+data valuta entro i 10 giorni successivi lla data indicata nel conteggio. In difetto, I'estinzione non avrá luogo e potrá essere effettuata previo rilascio di un conteggio aggiornato.
+Il creditore ha diritto ad un indennizzo in caso di rimborso anticipato.
+Creditore
+Agos Ducato S.p.A.
+Indirizzo geografico
+Viale Fulvio Testi 280 - 20126 Milano
+Numero di telefono
+02-6994.3001
+Indirizzo di posta elettronica
+clienti@agos.it; info@pec.agosducato.it 
+Intermediario del credito
+Indirizzo geografico
+Numero di telefono
+Indirizzo di posta elettronica
+N.PREVENTIVO 000000000
+Rilasciato in data:
+17/12/2026 al1e ore 14:21
+2/7--
+--2026-12-17 14:22:18.737684-- --TS13-- --87,31--
+--2026-12-17 14:22:18.739346-- --TS17-- --12--
+--2026-12-17 14:22:25.164395-- --image_2.png-- --Agg. n. 1 del 20/11/2026 - codice modulo S_P00002
+AgCs
+INFORMAZIONI EUROPEE DI BASE SUL CREDITO AI CONSUMATORI
+Informazioni aggiuntive sul contratto di credito
+1. Descrizione delle caratteristiche principali del prodotto di credito
+Tipo di credito
+Prestito personale
+Condizioni di prelievo
+L'importo sará erogato entro 20 gg. dalla data di conclusione del contratto
+Si tratta delle modalita e dei tempi con i quali il consumatore otterra il denaro.
+Garanzie richieste
+Si tratta di una descrizione delle garanzie che il consumatore é tenuto a fornire in
+Il prezzo (costi del credito)  stato personalizzato sulla base di processi
+SI
+decisionali automatizzati
+2. Costi del credito
+Tassi di interesse (debitori) diversi che si applicano al contratto di credito
+TAN
+8,70%
+Esempio rappresentativo che illustra il tasso annuo effettivo globale (TAEG)
+Il TAEG e determinato includendo: interessi calcolati al TAN di Contratto e Costi Connessi.
+e I'importo totale che il consumatore é tenuto a pagare
+Nello specifico, il TAEG é calcolato prevedendo:
+* utilizzo iniziale pari all'lmporto totale del credito (importo erogato + eventuale premio delle
+assicurazioni facoltative):
+ rimborso dell'lmporto totale dovuto dal consumatore in rate mensili di importo indicato alla voce
+Rate, aumentatö delle spese mensili di gestione pratica, dellimposta di bollo/imposta sostitutiva
+su Contratto e su Rendiconto annuale, per gli mporti e nei mesi in cui tli spese sono dovute in
+base al Contratto.
+ITAEG pu variare in aumento a paritá di TAN in caso di prestito flessibile se prevista 'applicazione
+di imposta di bollo/imposta sostitutiva e costi attivita istruttoria e il Cliente sceglie di aumentare
+I'importo della rata di rimborso e ridurre la durata del finanziamento.
+- 9202/LL/0Z lp 1 u 66v
+E obbligatorio, per ottenere il credito oppure per ottenerlo alle condizioni
+contrattuali offerte, sottoscrivere:
+- una polizza assicurativa che garantisca il credito o
+NO.
+- un altro contratto avente ad oggetto un servizio accessorio?
+NO.
+Se i costi di tali servizi sono sconosciuti al creditore non vengono inclusi nel TAEG.
+2.1 Costi connessi
+Eventuali altri costi derivanti dal contratto di credito
+Spesa mensile gestione pratica
+Euro
+0,00
+Imposta rendiconto annuale non addebitata
+Euro
+2,00
+Imposta di bollo contratto non addebitata
+Euro
+16,00
+Costi attivita'
+istruttoria
+Euro
+0,00
+Imposta di bollo su Rendiconto annuale e di fine rapporto 2,00 Euro per
+importi superiori a 77,47 Euro, escluso nel caso del taeg 0,00%. L'importc
+N.PREVENTIVO 000000000
+Rilasciato in data:
+17/12/2026 alle ore 14:21
+3/7--
+--2026-12-17 14:22:25.167479-- --TS23-- --0,00--
+--2026-12-17 14:22:28.118225-- --info_del-- --__del__--
+--2026-12-17 14:22:28.119747-- --DetailsDic-- --{'fetching_date': '2026-12-17', 'id_input': 297, 'rata_mensile': '87,31', 'TS00': 'AGOS', 'TS01': '1000', 'TS02': None, 'TS03': None, 'TS04': None, 'TS05': None, 'TS06': None, 'TS07': '8,70', 'TS08': None, 'TS09': '9,05', 'TS10': None, 'TS11': None, 'TS12': None, 'TS13': '87,31', 'TS14': None, 'TS15': None, 'TS16': None, 'TS17': '12', 'TS18': None, 'TS19': None, 'TS20': None, 'TS21': None, 'TS22': None, 'TS23': '0,00', 'TS24': None, 'TS25': None, 'TS26': None, 'TS27': None, 'TS28': None, 'TS29': None, 'TS30': None, 'TS31': None, 'TS32': None, 'TS33': None, 'TS34': None, 'TS35': '1047,72', 'TS36': None, 'TS37': None}--
+--2026-12-17 14:22:28.121285-- --inputDicOri-- --{'id': 298, 'ENTITY': 'AGOS', 'total_amount': 1000, 'rate': -1, 'PURPOSE': '-1', 'duration': 24, 'ON_OFF': 1}--
+--2026-12-17 14:22:28.122817-- --info-- --execute count 1--
+--2026-12-17 14:22:28.125868-- --info-- --====== 1. [完美域名合体] 正在初始化 Camoufox 内核并绑定住宅代理 ======--
+--2026-12-17 14:22:32.755863-- --info-- --====== 2. 正在通过域名代理跨越 DataDome 边界: https://www.agos.it/ ======--
+--2026-12-17 14:22:43.999611-- --info-- --====== 3. 正在执行 2026 DataDome 拦截状态安全复检 ======--
+--2026-12-17 14:22:44.002823-- --info-- --🎉 [突破成功]：太不可思议了！域名住宅代理 + Camoufox 定制指纹完美融合，直接免滑块无感穿透！--
+--2026-12-17 14:22:44.004341-- --info-- --👉 成功加载的页面标题(Title): Prestiti Online e Finanziamenti Personali fino a 30.000€ | Agos--
+--2026-12-17 14:22:44.004341-- --info-- --👉 当前页面真实 URL: https://www.agos.it/--
+--2026-12-17 14:22:45.017024-- --inputDicOri_fillForm-- --{'id': 298, 'ENTITY': 'AGOS', 'total_amount': 1000, 'rate': -1, 'PURPOSE': '-1', 'duration': 24, 'ON_OFF': 1}--
+--2026-12-17 14:22:48.697326-- --info-- -- begin set_slider_value total_amount--
+--2026-12-17 14:22:48.698989-- --info-- --set_slider_value begin.... 目标: 1000--
+--2026-12-17 14:22:49.725102-- --info-- --范围: 500 - 30000--
+--2026-12-17 14:22:49.726635-- --info-- --1000 > 30000,--
+--2026-12-17 14:22:49.739912-- --info-- --🔄 先归零...--
+--2026-12-17 14:22:50.252992-- --info-- --🔄 从 1% 逐步增加...--
+--2026-12-17 14:22:50.319781-- --info-- --  1%: 当前值=750--
+--2026-12-17 14:22:50.400362-- --info-- --✅ 达到目标: 1000 >= 1000 (在 2% 位置)--
+--2026-12-17 14:22:50.407094-- --info-- --✅ 设置完成: 1000--
+--2026-12-17 14:22:55.420786-- --info-- --set_slider_value begin.... 目标: 24--
+--2026-12-17 14:22:56.460227-- --info-- --范围: 6 - 84--
+--2026-12-17 14:22:56.461746-- --info-- --24 > 84,--
+--2026-12-17 14:22:56.478350-- --info-- --🔄 先归零...--
+--2026-12-17 14:22:56.995320-- --info-- --🔄 从 1% 逐步增加...--
+--2026-12-17 14:22:57.064865-- --info-- --  1%: 当前值=6--
+--2026-12-17 14:22:57.672143-- --info-- --  10%: 当前值=12--
+--2026-12-17 14:22:58.298672-- --info-- --  20%: 当前值=18--
+--2026-12-17 14:22:58.815427-- --info-- --✅ 达到目标: 24 >= 24 (在 28% 位置)--
+--2026-12-17 14:22:58.823952-- --info-- --✅ 设置完成: 24--
+--2026-12-17 14:23:14.940905-- --img_elements-- --11--
+--2026-12-17 14:23:19.350103-- --image_0.png-- --AgCs
+INFORMAZIONI EUROPEE DI BASE SUL CREDITO AI CONSUMATORI
+Informazioni fondamentali - Parte I
+Finanziatore (Creditore)
+Agos Ducato S.p.A.
+Intermediario del credito
+Importo totale del credito
+Euro
+1.000,00
+ Si tratta del limite massimo o del totale delle somme messe a disposizione nell'ambito
+del contratto di credito.
+Durata del contratto di credito
+24 rate a partire dalla data di prima scadenza
+Tasso di interesse (debitore) o (se applicabile) tassi di interesse (debitori)
+TAN
+8,71%
+diversi che si applicano al contratto di credito
+Tasso annuo effettivo globale (TAEG)
+TAEG
+9,07%
+Si tratta del costo totale espresso in percentuale annua dell'importo totale del credito.
+II TAEG consente al consumatore di confrontare offerte diverse.
+Vedi nella sezione 2. Costi del credito I'esempio rappresentativo con tutte le ipotesi utilizzate
+per il calcolo del tasso.
+Importo totale dovuto (da pagare) dal consumatore
+Euro
+1.093,20
+Si tratta dell'importo del capitale preso in prestito con gli interessi e gli eventuali costi
+connessi al credito.
+- 9202/LL/02 lsp 1 *u -66v
+Costi in caso di ritardi di pagamento
+Per i ritardi di pagamento potranno essere addebitati al consumatore interessi di mora al tasso
+pari all'1,5% mensile (18% annuale) sulla quota capitale dell'importo dovuto alla scadenza
+di ciascuna rata, oltre alle seguenti spese: Spesa per eventuali solleciti postali o telefonici:
+€ 15,49 per ogni intervento: Spesa per eventuali interventi domiciliari: € 50,00 per £ 500,00 o
+frazione di € 500,00 di importo dovuto; Commissione insoluto ripresentazione SDD: € 5,16;
+Spesa di costituzione in mora: € 12,91; Spesa di decadenza dal beneficio del termine: € 20,66;
+Spese legali eventualmente sostenute da Agos Ducato. Il tasso degli interessi di mora pu
+essere modificato in presenza delle seguenti condizioni: se al momento della conclusione
+del contratto tale tasso fosse superiore a quello determinato ex art. 2 L. 108/96 e successive
+modifiche, il tasso effettivamente convenuto sara quello corrispondente al tasso soglia cosi
+come determinato ai sensi di detta legge
+N.PREVENTIVO 000000000
+Rilasciato in data:
+17/12/2026
+6 alle ore 14:23
+1/7--
+--2026-12-17 14:23:19.351640-- --TS01-- --1000--
+--2026-12-17 14:23:19.353170-- --TS35-- --1093,20--
+--2026-12-17 14:23:19.354706-- --TS07-- --8,71--
+--2026-12-17 14:23:19.356235-- --TS09-- --9,07--
+--2026-12-17 14:23:25.835039-- --image_1.png-- --Agg. n. 1 del 20/11/2026 - codice modulo S_P00002
+AgCs
+INFORMAZIONI EUROPEE DI BASESUL CREDITO AI CONSUMATORI
+Parte II
+Pagamenti rateali e, se del caso, loro ordine di imputazione
+Rate da pagare:
+Importo Rata Euro
+45,55
+Numero Rate 24
+Periodicita' Mensile
+L'importo rata sara' maggiorato di spese mensili e bolli
+se previsti
+Il consumatore pagherä gli interessi e/o le spese nel seguente ordine: spese, interessi, capitale.
+Avvertimento relativo alle conseguenze dei mancati pagamenti o dei ritardi di
+Il mancato o ritardato pagamento potrá, inoltre, comportare la segnalazione della posizione
+pagamento
+debitoria del Cliente nelle Banche Dati pubbliche e nelle Banche Dati private (Sistemi di
+I mancati pagamenti o ritardi di pagamento potrebbero avere gravi conseguenze per
+Informazioni Creditizie, c.d. "SIC") ai sensi dell'informativa Codice di Condotta. Questo potra
+il consumatore (ad esempio, la vendita forzata) e rendergli pi difficile I'ottenimento
+rendere pi difficile I'accesso al credito.
+del credito in futuro.
+Diritto di recesso
+SI.
+II consumatore ha il ditto di recedere dal contratto di credito entro 14 giorni di 
+calendario.
+Rimborso anticipato
+SI.
+Il consumatore ha il diritto di rimborsare anticipatamente il credito in qualsiasi momento, integralmente o parzialmente
+Il consumatore ha il dirtto di rimborsare il credito anche prima della scadenza del contratto, in qualsiasi momento, in tutto o in parte. Il Cliente per rimborsare anticipatamente deve inoltrare
+richiesta scritta ad AD. In tal caso, ha dirtto alla riduzione, in misura proporzionale alla vita residua del Contratto, degli interessi e di tutti i costi compresi nel costo totale del credito. In
+caso di rimborso totale tali costi saranno rimborsati in base al criterio del costo ammortizzato. In caso di rimborso anticipato parziale la detrazione dei suddetti importi avverrä nella stessa
+proporzione con cui il versamento effettuato ridurrá il capitale residuo (calcolata la percentuale corrispondente allimporto versato rispetto al capitale residuo, la stessa percentuale sará
+applicata allimporto dei costi residui). Il tutto ipotizzando un pagamento con data valuta coincidente con la scadenza della prima rata successiva alla richiesta. Il pagamento dell'importo
+dovuto deve avvenire in un'unica soluzione. L'estinzione si considera effttuata nella data di valuta del pagamento. Se tale data  antecedente rispetto a quella indicata nel conteggio di
+estinzione saranno rimborsati gli nteressi giornalieri non maturati. Come condizione di miglior favore, AD procederá con I'estinzione anche nel caso in cui i pagamento sia effttuato con
+data valuta entro i 10 giorni successivi lla data indicata nel conteggio. In difetto, I'estinzione non avrá luogo e potrá essere effettuata previo rilascio di un conteggio aggiornato.
+Il creditore ha diritto ad un indennizzo in caso di rimborso anticipato.
+Creditore
+Agos Ducato S.p.A.
+Indirizzo geografico
+Viale Fulvio Testi 280 - 20126 Milano
+Numero di telefono
+02-6994.3001
+Indirizzo di posta elettronica
+clienti@agos.it; info@pec.agosducato.it 
+Intermediario del credito
+Indirizzo geografico
+Numero di telefono
+Indirizzo di posta elettronica
+N.PREVENTIVO 000000000
+Rilasciato in data:
+17/12/2026 al1e ore 14:23
+2/7--
+--2026-12-17 14:23:25.837192-- --TS13-- --45,55--
+--2026-12-17 14:23:25.839223-- --TS17-- --24--
+--2026-12-17 14:23:31.331718-- --image_2.png-- --Agg. n. 1 del 20/11/2026 - codice modulo S_P00002
+AgCs
+INFORMAZIONI EUROPEE DI BASE SUL CREDITO AI CONSUMATORI
+Informazioni aggiuntive sul contratto di credito
+1. Descrizione delle caratteristiche principali del prodotto di credito
+Tipo di credito
+Prestito personale
+Condizioni di prelievo
+L'importo sará erogato entro 20 gg. dalla data di conclusione del contratto.
+Si tratta delle modalita e dei tempi con i quali il consumatore otterra il denaro.
+Garanzie richieste
+Si tratta di una descrizione delle garanzie che il consumatore é tenuto a fornire in
+Il prezzo (costi del credito)  stato personalizzato sulla base di processi 
+SI
+decisionali automatizzati
+2. Costi del credito
+Tassi di interesse (debitori) diversi che si applicano al contratto di credito
+TAN
+8,71%
+Esempio rappresentativo che illustra il tasso annuo effettivo globale (TAEG)
+Il TAEG e determinato includendo: interessi calcolati al TAN di Contratto e Costi Connessi.
+e I'importo totale che il consumatore é tenuto a pagare
+Nello specifico, il TAEG é calcolato prevedendo:
+* utilizzo iniziale pari all'lmporto totale del credito (importo erogato + eventuale premio delle
+assicurazioni facoltative):
+ rimborso dell'lmporto totale dovuto dal consumatore in rate mensili di importo indicato alla voce
+Rate, aumentatö delle spese mensili di gestione pratica, dellimposta di bollo/imposta sostitutiva
+su Contratto e su Rendiconto annuale, per gli importi e nei mesi in cui tali spese sono dovute in
+base al Contratto
+Il TAEG pu variare in aumento a paritá di TAN in caso di prestito flessibile se prevista l'applicazione 
+di imposta di bollo/imposta sostitutiva e costi attivita istruttoria e il Cliente sceglie di aumentare
+I'importo della rata di rimborso e ridurre la durata del finanziamento.
+- 9202/LL/0Z lp 1 u 66v
+E obbligatorio, per ottenere il credito oppure per ottenerlo alle condizioni
+contrattuali offerte, sottoscrivere:
+- una polizza assicurativa che garantisca il credito o
+NO.
+- un altro contratto avente ad oggetto un servizio accessorio?
+NO.
+Se i costi di tali servizi sono sconosciuti al creditore non vengono inclusi nel TAEG.
+2.1 Costi connessi
+Eventuali altri costi derivanti dal contratto di credito
+Spesa mensile gestione pratica
+Euro
+0,00
+Imposta sostitutiva non addebitata
+Euro
+2,50
+Costi attivita' istruttoria
+Euro
+0,00
+N.PREVENTIVO 000000000
+Rilasciato in data:
+17/12/2026 alle ore 14:23
+3/7--
+--2026-12-17 14:23:31.333249-- --TS23-- --0,00--
+--2026-12-17 14:23:31.334787-- --TS20-- --0,00--

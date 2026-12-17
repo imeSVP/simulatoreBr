@@ -1,0 +1,268 @@
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+20261217155026
+Log Begin
+--2026-12-17 15:50:26.560209-- --inputTb query-- --
+        select zinput.* from  input_simulatori_all as zinput
+            where zinput.ON_OFF = 1
+            and zinput.ENTITY = 'BCC'
+            and zinput.id not in (
+                select id_input 
+                from output_simulatori as zoutput 
+                where zoutput.fetching_date>='2026-12-17'
+                and zoutput.TS00 = 'BCC'
+        )
+    --
+--2026-12-17 15:50:26.852266-- --input_dataFrame-- --     id ENTITY  total_amount  rate PURPOSE  duration  ON_OFF
+0   282    BCC          2000    -1      -1        -1       1
+1   283    BCC          3000    -1      -1        -1       1
+2   284    BCC          4000    -1      -1        -1       1
+3   285    BCC          5000    -1      -1        -1       1
+4   286    BCC          6000    -1      -1        -1       1
+5   287    BCC          7000    -1      -1        -1       1
+6   288    BCC          8000    -1      -1        -1       1
+7   289    BCC          9000    -1      -1        -1       1
+8   290    BCC         10000    -1      -1        -1       1
+9   291    BCC         12000    -1      -1        -1       1
+10  292    BCC         15000    -1      -1        -1       1
+11  293    BCC         16000    -1      -1        -1       1
+12  294    BCC         20000    -1      -1        -1       1
+13  295    BCC         25000    -1      -1        -1       1
+14  296    BCC         30000    -1      -1        -1       1--
+--2026-12-17 15:50:27.880967-- --workGroup-- --1--
+--2026-12-17 15:50:27.882592-- --inputDicOri-- --{'id': 282, 'ENTITY': 'BCC', 'total_amount': 2000, 'rate': -1, 'PURPOSE': '-1', 'duration': -1, 'ON_OFF': 1}--
+--2026-12-17 15:50:27.882592-- --info-- --execute count 1--
+--2026-12-17 15:50:27.885166-- --info-- --====== 1. [完美域名合体] 正在初始化 Camoufox 内核并绑定住宅代理 ======--
+--2026-12-17 15:50:36.668301-- --info-- --====== 2. 正在通过域名代理跨越 DataDome 边界: https://www.crediper.it/preventivatore/simulatore ======--
+--2026-12-17 15:50:50.656883-- --errGetList-- --fillFormError: Traceback (most recent call last):
+  File "C:\e\simulatoreBr\getListDataBcc.py", line 74, in __init__
+    asyncio.run(self.run(port))
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\runners.py", line 44, in run
+    return loop.run_until_complete(main)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 641, in run_until_complete
+    return future.result()
+  File "C:\e\simulatoreBr\getListDataBcc.py", line 627, in run
+    await asyncio.wait_for(self.brInit(port), timeout=100)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\tasks.py", line 447, in wait_for
+    return fut.result()
+  File "C:\e\simulatoreBr\getListDataBcc.py", line 568, in brInit
+    browser = await uc.start(
+NameError: name 'uc' is not defined
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\e\simulatoreBr\getListDataBcc.py", line 654, in getList
+    scraper = GetListScraper(port, inputDicOri, nowPayNr)
+  File "C:\e\simulatoreBr\TimeOutZhang.py", line 75, in wrapper
+    task_result = task_func(*args, **kwargs)
+  File "C:\e\simulatoreBr\getListDataBcc.py", line 77, in __init__
+    raise BaseException(errString)
+BaseException: fillFormError: Traceback (most recent call last):
+  File "C:\e\simulatoreBr\getListDataBcc.py", line 74, in __init__
+    asyncio.run(self.run(port))
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\runners.py", line 44, in run
+    return loop.run_until_complete(main)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 641, in run_until_complete
+    return future.result()
+  File "C:\e\simulatoreBr\getListDataBcc.py", line 627, in run
+    await asyncio.wait_for(self.brInit(port), timeout=100)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\tasks.py", line 447, in wait_for
+    return fut.result()
+  File "C:\e\simulatoreBr\getListDataBcc.py", line 568, in brInit
+    browser = await uc.start(
+NameError: name 'uc' is not defined
+
+--
+--2026-12-17 15:50:50.658431-- --getData fail-- --input ID: 282--
+--2026-12-17 15:50:50.659958-- --Error-- --Traceback (most recent call last):
+  File "C:\e\simulatoreBr\main_simularoti.py", line 228, in beginBCCwork
+    stateOutput, errcode, detailsDic, csvFileName = getListDataBcc.getList(
+  File "C:\e\simulatoreBr\getListDataBcc.py", line 673, in getList
+    raise Exception(errString)
+Exception: fillFormError: Traceback (most recent call last):
+  File "C:\e\simulatoreBr\getListDataBcc.py", line 74, in __init__
+    asyncio.run(self.run(port))
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\runners.py", line 44, in run
+    return loop.run_until_complete(main)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 641, in run_until_complete
+    return future.result()
+  File "C:\e\simulatoreBr\getListDataBcc.py", line 627, in run
+    await asyncio.wait_for(self.brInit(port), timeout=100)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\tasks.py", line 447, in wait_for
+    return fut.result()
+  File "C:\e\simulatoreBr\getListDataBcc.py", line 568, in brInit
+    browser = await uc.start(
+NameError: name 'uc' is not defined
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\e\simulatoreBr\getListDataBcc.py", line 654, in getList
+    scraper = GetListScraper(port, inputDicOri, nowPayNr)
+  File "C:\e\simulatoreBr\TimeOutZhang.py", line 75, in wrapper
+    task_result = task_func(*args, **kwargs)
+  File "C:\e\simulatoreBr\getListDataBcc.py", line 77, in __init__
+    raise BaseException(errString)
+BaseException: fillFormError: Traceback (most recent call last):
+  File "C:\e\simulatoreBr\getListDataBcc.py", line 74, in __init__
+    asyncio.run(self.run(port))
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\runners.py", line 44, in run
+    return loop.run_until_complete(main)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 641, in run_until_complete
+    return future.result()
+  File "C:\e\simulatoreBr\getListDataBcc.py", line 627, in run
+    await asyncio.wait_for(self.brInit(port), timeout=100)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\tasks.py", line 447, in wait_for
+    return fut.result()
+  File "C:\e\simulatoreBr\getListDataBcc.py", line 568, in brInit
+    browser = await uc.start(
+NameError: name 'uc' is not defined
+
+
+--
+--2026-12-17 15:50:51.677403-- --workGroup-- --1--
+--2026-12-17 15:50:51.679048-- --inputDicOri-- --{'id': 283, 'ENTITY': 'BCC', 'total_amount': 3000, 'rate': -1, 'PURPOSE': '-1', 'duration': -1, 'ON_OFF': 1}--
+--2026-12-17 15:50:51.679048-- --info-- --execute count 1--
+--2026-12-17 15:50:51.680567-- --info-- --====== 1. [完美域名合体] 正在初始化 Camoufox 内核并绑定住宅代理 ======--
+--2026-12-17 15:50:54.937023-- --info-- --====== 2. 正在通过域名代理跨越 DataDome 边界: https://www.crediper.it/preventivatore/simulatore ======--
+--2026-12-17 15:50:56.202922-- --errGetList-- --fillFormError: Traceback (most recent call last):
+  File "C:\e\simulatoreBr\getListDataBcc.py", line 74, in __init__
+    asyncio.run(self.run(port))
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\runners.py", line 44, in run
+    return loop.run_until_complete(main)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 641, in run_until_complete
+    return future.result()
+  File "C:\e\simulatoreBr\getListDataBcc.py", line 627, in run
+    await asyncio.wait_for(self.brInit(port), timeout=100)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\tasks.py", line 447, in wait_for
+    return fut.result()
+  File "C:\e\simulatoreBr\getListDataBcc.py", line 547, in brInit
+    await page.goto('https://api.ipify.org?format=json')
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\playwright\async_api\_generated.py", line 9869, in goto
+    await self._impl_obj.goto(
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\playwright\_impl\_page.py", line 560, in goto
+    return await self._main_frame.goto(**locals_to_params(locals()))
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\playwright\_impl\_frame.py", line 156, in goto
+    await self._channel.send(
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\playwright\_impl\_connection.py", line 76, in send
+    return await self._connection.wrap_api_call(
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\playwright\_impl\_connection.py", line 632, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TargetClosedError: Page.goto: Target page, context or browser has been closed
+Call log:
+  - navigating to "https://api.ipify.org/?format=json", waiting until "load"
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\e\simulatoreBr\getListDataBcc.py", line 654, in getList
+    scraper = GetListScraper(port, inputDicOri, nowPayNr)
+  File "C:\e\simulatoreBr\TimeOutZhang.py", line 75, in wrapper
+    task_result = task_func(*args, **kwargs)
+  File "C:\e\simulatoreBr\getListDataBcc.py", line 77, in __init__
+    raise BaseException(errString)
+BaseException: fillFormError: Traceback (most recent call last):
+  File "C:\e\simulatoreBr\getListDataBcc.py", line 74, in __init__
+    asyncio.run(self.run(port))
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\runners.py", line 44, in run
+    return loop.run_until_complete(main)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 641, in run_until_complete
+    return future.result()
+  File "C:\e\simulatoreBr\getListDataBcc.py", line 627, in run
+    await asyncio.wait_for(self.brInit(port), timeout=100)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\tasks.py", line 447, in wait_for
+    return fut.result()
+  File "C:\e\simulatoreBr\getListDataBcc.py", line 547, in brInit
+    await page.goto('https://api.ipify.org?format=json')
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\playwright\async_api\_generated.py", line 9869, in goto
+    await self._impl_obj.goto(
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\playwright\_impl\_page.py", line 560, in goto
+    return await self._main_frame.goto(**locals_to_params(locals()))
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\playwright\_impl\_frame.py", line 156, in goto
+    await self._channel.send(
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\playwright\_impl\_connection.py", line 76, in send
+    return await self._connection.wrap_api_call(
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\playwright\_impl\_connection.py", line 632, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TargetClosedError: Page.goto: Target page, context or browser has been closed
+Call log:
+  - navigating to "https://api.ipify.org/?format=json", waiting until "load"
+
+
+--
+--2026-12-17 15:50:56.203951-- --getData fail-- --input ID: 283--
+--2026-12-17 15:50:56.205505-- --Error-- --Traceback (most recent call last):
+  File "C:\e\simulatoreBr\main_simularoti.py", line 228, in beginBCCwork
+    stateOutput, errcode, detailsDic, csvFileName = getListDataBcc.getList(
+  File "C:\e\simulatoreBr\getListDataBcc.py", line 673, in getList
+    raise Exception(errString)
+Exception: fillFormError: Traceback (most recent call last):
+  File "C:\e\simulatoreBr\getListDataBcc.py", line 74, in __init__
+    asyncio.run(self.run(port))
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\runners.py", line 44, in run
+    return loop.run_until_complete(main)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 641, in run_until_complete
+    return future.result()
+  File "C:\e\simulatoreBr\getListDataBcc.py", line 627, in run
+    await asyncio.wait_for(self.brInit(port), timeout=100)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\tasks.py", line 447, in wait_for
+    return fut.result()
+  File "C:\e\simulatoreBr\getListDataBcc.py", line 547, in brInit
+    await page.goto('https://api.ipify.org?format=json')
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\playwright\async_api\_generated.py", line 9869, in goto
+    await self._impl_obj.goto(
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\playwright\_impl\_page.py", line 560, in goto
+    return await self._main_frame.goto(**locals_to_params(locals()))
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\playwright\_impl\_frame.py", line 156, in goto
+    await self._channel.send(
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\playwright\_impl\_connection.py", line 76, in send
+    return await self._connection.wrap_api_call(
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\playwright\_impl\_connection.py", line 632, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TargetClosedError: Page.goto: Target page, context or browser has been closed
+Call log:
+  - navigating to "https://api.ipify.org/?format=json", waiting until "load"
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\e\simulatoreBr\getListDataBcc.py", line 654, in getList
+    scraper = GetListScraper(port, inputDicOri, nowPayNr)
+  File "C:\e\simulatoreBr\TimeOutZhang.py", line 75, in wrapper
+    task_result = task_func(*args, **kwargs)
+  File "C:\e\simulatoreBr\getListDataBcc.py", line 77, in __init__
+    raise BaseException(errString)
+BaseException: fillFormError: Traceback (most recent call last):
+  File "C:\e\simulatoreBr\getListDataBcc.py", line 74, in __init__
+    asyncio.run(self.run(port))
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\runners.py", line 44, in run
+    return loop.run_until_complete(main)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 641, in run_until_complete
+    return future.result()
+  File "C:\e\simulatoreBr\getListDataBcc.py", line 627, in run
+    await asyncio.wait_for(self.brInit(port), timeout=100)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\tasks.py", line 447, in wait_for
+    return fut.result()
+  File "C:\e\simulatoreBr\getListDataBcc.py", line 547, in brInit
+    await page.goto('https://api.ipify.org?format=json')
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\playwright\async_api\_generated.py", line 9869, in goto
+    await self._impl_obj.goto(
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\playwright\_impl\_page.py", line 560, in goto
+    return await self._main_frame.goto(**locals_to_params(locals()))
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\playwright\_impl\_frame.py", line 156, in goto
+    await self._channel.send(
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\playwright\_impl\_connection.py", line 76, in send
+    return await self._connection.wrap_api_call(
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\playwright\_impl\_connection.py", line 632, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TargetClosedError: Page.goto: Target page, context or browser has been closed
+Call log:
+  - navigating to "https://api.ipify.org/?format=json", waiting until "load"
+
+
+
+--

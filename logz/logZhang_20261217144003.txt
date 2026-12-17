@@ -1,0 +1,193 @@
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+20261217144003
+Log Begin
+--2026-12-17 14:40:03.115241-- --inputTb query-- --
+        select zinput.* from  input_simulatori_all as zinput
+            where zinput.ON_OFF = 1
+            and zinput.ENTITY = 'COMPASS'
+            and zinput.id not in (
+                select id_input 
+                from output_simulatori as zoutput 
+                where zoutput.fetching_date>='2026-12-17'
+                and zoutput.TS00 = 'COMPASS'
+        )
+    --
+--2026-12-17 14:40:03.456441-- --input_dataFrame-- --    id   ENTITY  total_amount  rate                    PURPOSE  duration  ON_OFF
+0    1  COMPASS          1000    50            Spese Familiari        -1       1
+1    2  COMPASS          2000   100            Spese Familiari        -1       1
+2    3  COMPASS          3000   120            Spese Familiari        -1       1
+3    4  COMPASS          4000   100            Spese Familiari        -1       1
+4    5  COMPASS          5000   125            Spese Familiari        -1       1
+..  ..      ...           ...   ...                        ...       ...     ...
+91  92  COMPASS         15000   325  Acquisto beni per la casa        -1       1
+92  93  COMPASS         16000   400  Acquisto beni per la casa        -1       1
+93  94  COMPASS         20000   500  Acquisto beni per la casa        -1       1
+94  95  COMPASS         25000   600  Acquisto beni per la casa        -1       1
+95  96  COMPASS         30000   750  Acquisto beni per la casa        -1       1
+
+[96 rows x 7 columns]--
+--2026-12-17 14:40:04.481091-- --workGroup-- --1--
+--2026-12-17 14:40:04.482750-- --inputDicOri-- --{'id': 1, 'ENTITY': 'COMPASS', 'total_amount': 1000, 'rate': 50, 'PURPOSE': 'Spese Familiari', 'duration': -1, 'ON_OFF': 1}--
+--2026-12-17 14:40:04.484272-- --info-- --execute count 1--
+--2026-12-17 14:40:04.485795-- --info-- --====== 1. [完美域名合体] 正在初始化 Camoufox 内核并绑定住宅代理 ======--
+--2026-12-17 14:40:09.054085-- --info-- --====== 2. 正在通过域名代理跨越 DataDome 边界: https://www.compass.it/simulatore-prestito-online/ ======--
+--2026-12-17 14:40:18.823686-- --info-- --====== 3. 正在执行 2026 DataDome 拦截状态安全复检 ======--
+--2026-12-17 14:40:18.825204-- --info-- --🎉 [突破成功]：太不可思议了！域名住宅代理 + Camoufox 定制指纹完美融合，直接免滑块无感穿透！--
+--2026-12-17 14:40:18.827417-- --info-- --👉 成功加载的页面标题(Title): Simulazione Prestito Online, richiedi il tuo prestito | Compass - Richiesta Prestito Online--
+--2026-12-17 14:40:18.827952-- --info-- --👉 当前页面真实 URL: https://www.compass.it/simulatore-prestito-online/--
+--2026-12-17 14:40:22.833928-- --info-- --execute count 1--
+--2026-12-17 14:40:22.835443-- --inputDicOri_fillForm-- --{'id': 1, 'ENTITY': 'COMPASS', 'total_amount': 1000, 'rate': 50, 'PURPOSE': 'Spese Familiari', 'duration': -1, 'ON_OFF': 1}--
+--2026-12-17 14:40:29.892199-- --minpayStr-- --50--
+--2026-12-17 14:40:29.900647-- --maxpayStr-- --50--
+--2026-12-17 14:40:29.906881-- --nowPayStr-- --50--
+--2026-12-17 14:40:29.907932-- --info-- --find pay 50 -- 50--
+--2026-12-17 14:40:35.461980-- --errGetList-- --fillFormError: Traceback (most recent call last):
+  File "C:\e\simulatoreBr\getListDataCompass.py", line 71, in __init__
+    asyncio.run(self.run(port))
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\runners.py", line 44, in run
+    return loop.run_until_complete(main)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 641, in run_until_complete
+    return future.result()
+  File "C:\e\simulatoreBr\getListDataCompass.py", line 428, in run
+    await self.getDetails()
+  File "C:\e\simulatoreBr\getListDataCompass.py", line 244, in getDetails
+    await TS0304Sel.wait_for(state="visible", timeout=2000)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\playwright\async_api\_generated.py", line 20507, in wait_for
+    await self._impl_obj.wait_for(timeout=to_milliseconds(timeout), state=state)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\playwright\_impl\_locator.py", line 748, in wait_for
+    await self._frame.wait_for_selector(
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\playwright\_impl\_frame.py", line 394, in wait_for_selector
+    await self._channel.send(
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\playwright\_impl\_connection.py", line 76, in send
+    return await self._connection.wrap_api_call(
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\playwright\_impl\_connection.py", line 632, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.Error: Locator.wait_for: Error: strict mode violation: locator("//span[contains(text(),\"TAN:\")]/..") resolved to 2 elements:
+    1) <dd>…</dd> aka get_by_text("TAN: da 6,91% a 13,89%")
+    2) <p>…</p> aka get_by_text("TAN: fisso da MIN 6,91% a MAX")
+
+Call log:
+  - waiting for locator("//span[contains(text(),\"TAN:\")]/..") to be visible
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\e\simulatoreBr\getListDataCompass.py", line 457, in getList
+    scraper = GetListScraper(port, inputDicOri, nowPayNr,csvFileName)
+  File "C:\e\simulatoreBr\TimeOutZhang.py", line 75, in wrapper
+    task_result = task_func(*args, **kwargs)
+  File "C:\e\simulatoreBr\getListDataCompass.py", line 74, in __init__
+    raise BaseException(errString)
+BaseException: fillFormError: Traceback (most recent call last):
+  File "C:\e\simulatoreBr\getListDataCompass.py", line 71, in __init__
+    asyncio.run(self.run(port))
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\runners.py", line 44, in run
+    return loop.run_until_complete(main)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 641, in run_until_complete
+    return future.result()
+  File "C:\e\simulatoreBr\getListDataCompass.py", line 428, in run
+    await self.getDetails()
+  File "C:\e\simulatoreBr\getListDataCompass.py", line 244, in getDetails
+    await TS0304Sel.wait_for(state="visible", timeout=2000)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\playwright\async_api\_generated.py", line 20507, in wait_for
+    await self._impl_obj.wait_for(timeout=to_milliseconds(timeout), state=state)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\playwright\_impl\_locator.py", line 748, in wait_for
+    await self._frame.wait_for_selector(
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\playwright\_impl\_frame.py", line 394, in wait_for_selector
+    await self._channel.send(
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\playwright\_impl\_connection.py", line 76, in send
+    return await self._connection.wrap_api_call(
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\playwright\_impl\_connection.py", line 632, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.Error: Locator.wait_for: Error: strict mode violation: locator("//span[contains(text(),\"TAN:\")]/..") resolved to 2 elements:
+    1) <dd>…</dd> aka get_by_text("TAN: da 6,91% a 13,89%")
+    2) <p>…</p> aka get_by_text("TAN: fisso da MIN 6,91% a MAX")
+
+Call log:
+  - waiting for locator("//span[contains(text(),\"TAN:\")]/..") to be visible
+
+
+--
+--2026-12-17 14:40:35.464531-- --getData fail-- --input ID: 1--
+--2026-12-17 14:40:35.466135-- --Error-- --Traceback (most recent call last):
+  File "C:\e\simulatoreBr\main_simularoti.py", line 90, in beginCompasswork
+    stateOutput, errcode, detailsDic, csvFileName = getListDataCompass.getList(
+  File "C:\e\simulatoreBr\getListDataCompass.py", line 475, in getList
+    raise Exception(errString)
+Exception: fillFormError: Traceback (most recent call last):
+  File "C:\e\simulatoreBr\getListDataCompass.py", line 71, in __init__
+    asyncio.run(self.run(port))
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\runners.py", line 44, in run
+    return loop.run_until_complete(main)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 641, in run_until_complete
+    return future.result()
+  File "C:\e\simulatoreBr\getListDataCompass.py", line 428, in run
+    await self.getDetails()
+  File "C:\e\simulatoreBr\getListDataCompass.py", line 244, in getDetails
+    await TS0304Sel.wait_for(state="visible", timeout=2000)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\playwright\async_api\_generated.py", line 20507, in wait_for
+    await self._impl_obj.wait_for(timeout=to_milliseconds(timeout), state=state)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\playwright\_impl\_locator.py", line 748, in wait_for
+    await self._frame.wait_for_selector(
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\playwright\_impl\_frame.py", line 394, in wait_for_selector
+    await self._channel.send(
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\playwright\_impl\_connection.py", line 76, in send
+    return await self._connection.wrap_api_call(
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\playwright\_impl\_connection.py", line 632, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.Error: Locator.wait_for: Error: strict mode violation: locator("//span[contains(text(),\"TAN:\")]/..") resolved to 2 elements:
+    1) <dd>…</dd> aka get_by_text("TAN: da 6,91% a 13,89%")
+    2) <p>…</p> aka get_by_text("TAN: fisso da MIN 6,91% a MAX")
+
+Call log:
+  - waiting for locator("//span[contains(text(),\"TAN:\")]/..") to be visible
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\e\simulatoreBr\getListDataCompass.py", line 457, in getList
+    scraper = GetListScraper(port, inputDicOri, nowPayNr,csvFileName)
+  File "C:\e\simulatoreBr\TimeOutZhang.py", line 75, in wrapper
+    task_result = task_func(*args, **kwargs)
+  File "C:\e\simulatoreBr\getListDataCompass.py", line 74, in __init__
+    raise BaseException(errString)
+BaseException: fillFormError: Traceback (most recent call last):
+  File "C:\e\simulatoreBr\getListDataCompass.py", line 71, in __init__
+    asyncio.run(self.run(port))
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\runners.py", line 44, in run
+    return loop.run_until_complete(main)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 641, in run_until_complete
+    return future.result()
+  File "C:\e\simulatoreBr\getListDataCompass.py", line 428, in run
+    await self.getDetails()
+  File "C:\e\simulatoreBr\getListDataCompass.py", line 244, in getDetails
+    await TS0304Sel.wait_for(state="visible", timeout=2000)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\playwright\async_api\_generated.py", line 20507, in wait_for
+    await self._impl_obj.wait_for(timeout=to_milliseconds(timeout), state=state)
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\playwright\_impl\_locator.py", line 748, in wait_for
+    await self._frame.wait_for_selector(
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\playwright\_impl\_frame.py", line 394, in wait_for_selector
+    await self._channel.send(
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\playwright\_impl\_connection.py", line 76, in send
+    return await self._connection.wrap_api_call(
+  File "C:\Users\zhang\AppData\Local\Programs\Python\Python310\lib\site-packages\playwright\_impl\_connection.py", line 632, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.Error: Locator.wait_for: Error: strict mode violation: locator("//span[contains(text(),\"TAN:\")]/..") resolved to 2 elements:
+    1) <dd>…</dd> aka get_by_text("TAN: da 6,91% a 13,89%")
+    2) <p>…</p> aka get_by_text("TAN: fisso da MIN 6,91% a MAX")
+
+Call log:
+  - waiting for locator("//span[contains(text(),\"TAN:\")]/..") to be visible
+
+
+
+--
+--2026-12-17 14:40:36.470101-- --workGroup-- --1--
+--2026-12-17 14:40:36.471740-- --inputDicOri-- --{'id': 2, 'ENTITY': 'COMPASS', 'total_amount': 2000, 'rate': 100, 'PURPOSE': 'Spese Familiari', 'duration': -1, 'ON_OFF': 1}--
+--2026-12-17 14:40:36.473306-- --info-- --execute count 1--
+--2026-12-17 14:40:36.474837-- --info-- --====== 1. [完美域名合体] 正在初始化 Camoufox 内核并绑定住宅代理 ======--
+--2026-12-17 14:40:40.438339-- --info-- --====== 2. 正在通过域名代理跨越 DataDome 边界: https://www.compass.it/simulatore-prestito-online/ ======--
