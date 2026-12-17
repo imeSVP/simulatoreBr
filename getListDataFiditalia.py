@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 import asyncio
 from logging import exception
-import nodriver as uc
+from camoufox.async_api import AsyncCamoufox
 from sqlalchemy import except_
 import globals_and_constants
 import time
@@ -26,11 +26,13 @@ import aiohttp
 from pathlib import Path
 
 import json
+import os
+import sys
+import numpy as np
 
 
 
 class GetListScraper:
-    main_tab: uc.Tab
 
     USERNAME = globals_and_constants.USERNAME
     PASSWORD = globals_and_constants.PASSWORD
@@ -66,171 +68,115 @@ class GetListScraper:
         self.inputDicOri = inputDicOri
         self.nowPayNr = nowPayNr
         self.csvFileName = csvFileName
-        try:
-            uc.loop().run_until_complete(self.run(port))
-            if self.br is None:
-                raise Exception("self.br is null")
-            try:
-                self.br.stop()
-            except:
-                pass
 
+        if sys.platform == 'win32':
+            asyncio.set_event_loop_policy(asyncio.WindowsProactorEventLoopPolicy())
+        try:
+            asyncio.run(self.run(port))
         except:
-            if self.br is None:
-                raise Exception("self.br is null")
-            try:
-                self.br.stop()
-            except:
-                pass
             errString = f"fillFormError: {traceback.format_exc()}"
-            raise Exception(errString)
+            raise BaseException(errString)
+
 
     def __del__(self):
 
         addLogFile("info_del", "__del__")
 
+
     async def set_slider_value(self, page, slider_id, target_value):
         """使用加减按钮设置滑块值"""
         try:
-            # 等待滑块出现
-            await page.wait_for(f"#{slider_id}", timeout=10)
+            selector = f"#{slider_id}"
+            await page.locator(selector).wait_for(state="visible", timeout=10000)
             await asyncio.sleep(0.5)
-            
-            # 获取滑块元素
-            slider = await page.select(f"#{slider_id}")
-            if not slider:
-                print(f"找不到滑块: {slider_id}")
-                return False
-            
-            # 使用 attrs 属性获取
-            current_value = int(slider.attrs.get("data-start", 0))
-            min_val = int(slider.attrs.get("data-min", 0))
-            max_val = int(slider.attrs.get("data-max", 0))
-            step = int(slider.attrs.get("data-step", 0))
-            
-            # print(f"当前值: {current_value}, 目标值: {target_value}")
-            
-            # 确保目标值在范围内
+
+            slider = page.locator(selector)
+            current_value = int(await slider.get_attribute("data-start") or 0)
+            min_val = int(await slider.get_attribute("data-min") or 0)
+            max_val = int(await slider.get_attribute("data-max") or 0)
+            step = int(await slider.get_attribute("data-step") or 0)
+
             if target_value < min_val:
                 target_value = min_val
             if target_value > max_val:
                 target_value = max_val
-            
-            # 计算需要点击的次数
+
+            if step <= 0:
+                raise ValueError(f"无效的 step: {step}")
+
             diff = target_value - current_value
             clicks = abs(int(diff / step))
-            
+
             if clicks == 0:
-                # print(f"已经是目标值: {target_value}")
                 return True
-            
-            # 选择按钮
+
             if diff < 0:
                 btn_selector = f"[data-less='{slider_id}']"
                 btn_text = "less"
             else:
                 btn_selector = f"[data-more='{slider_id}']"
                 btn_text = "more"
-            
-            # print(f"需要点击 {btn_text} {clicks} 次")
-            
-            # 点击
+
             for i in range(clicks):
-                btn = await page.select(btn_selector, timeout=5)
-                if not btn:
-                    print(f"找不到按钮: {btn_selector}")
-                    return False
-                
+                btn = page.locator(btn_selector)
+                await btn.wait_for(state="visible", timeout=5000)
                 await btn.click()
-                # print(f"点击 {btn_text} ({i+1}/{clicks})")
                 await asyncio.sleep(0.2)
-            
-            # print(f"设置完成: {slider_id} -> {target_value}")
+
             await asyncio.sleep(0.5)
-            
             return True
-            
+
         except Exception as e:
             print(f"失败 {slider_id}: {e}")
             import traceback
             traceback.print_exc()
             return False
-       
+
 
     @task_retry(max_retry_count=5)
     async def fillForm(self):
         addLogFile("inputDicOri_fillForm", self.inputDicOri)
         '''
-        {'id': 127, 'ENTITY': 'FIDITALIA', 'total_amount': 3000, 
+        {'id': 127, 'ENTITY': 'FIDITALIA', 'total_amount': 3000,
         'rate': -1, 'PURPOSE': '-1', 'duration': 24, 'ON_OFF': 1}
         '''
         page = self.page
         if page is None:
             raise Exception("page is None")
+
         await asyncio.sleep(2)
         try:
-            acceptCookieBtn = await page.find(
-                f'//button[contains(text(),"Accetta tutti")]'
-            )
-            await acceptCookieBtn.mouse_click()
-
+            acceptCookieBtn = page.locator('//button[contains(text(),"Accetta tutti")]')
+            await acceptCookieBtn.click(timeout=5000)
             await asyncio.sleep(1)
         except:
             pass
-        
+
         try:
-            await page.wait_for_load_state("networkidle", timeout=60)
+            await page.wait_for_load_state("networkidle", timeout=60000)
         except:
             pass
+
         total_amount_int = self.inputDicOri['total_amount']
-        # total_amount_int = 30000 
+        # total_amount_int = 30000
         addLogFile("total_amount_value", str(total_amount_int))
-        await self.set_slider_value(page,"amounts", total_amount_int)
+        await self.set_slider_value(page, "amounts", total_amount_int)
+
         duration_int = self.inputDicOri['duration']
-        await self.set_slider_value(page,"payments", duration_int)
+        await self.set_slider_value(page, "payments", duration_int)
 
         await asyncio.sleep(1)
 
-        continueBtn = await page.find('//a[@aria-label="Fidiamo continua"]')
-        await continueBtn.mouse_click()
-    
-        '''
-        await asyncio.sleep(2)
-        pdf_data = []
-                
-        
-        downloadBtn = await page.find('//a[@id="generateSecciBtn"]')
-        await downloadBtn.mouse_click()
-
-        await asyncio.sleep(2)
-        tabs = self.br.tabs
-        pdf_tab = tabs[-1]  # 最新打开的标签页
-
-        print(f"📄 切换到最新标签页")
-        await pdf_tab.activate()
+        continueBtn = page.locator('//a[@aria-label="Fidiamo continua"]')
+        await continueBtn.click()
         await asyncio.sleep(1)
-       
-        await pdf_tab.set_download_path('./downloads')
 
-        url = await pdf_tab.evaluate("window.location.href")
-        input_id = self.inputDicOri['id']
-        nowTimez = datetime.now().strftime("Y%m%d%H%M%S")
-        pdfName = f"FIDITALIA_INPUT{input_id}{nowTimez}.pdf"
-        await pdf_tab.download_file(url, filename=pdfName)
-        
-        print("✅ PDF已下载")
-        '''
-        await asyncio.sleep(1)
-        await self.getDetails() 
-
-        
-
+        await self.getDetails()
 
         # addLogtoFile('testPdf', testPdf, True)
-        
-        await asyncio.sleep(2)
-        return 
 
+        await asyncio.sleep(2)
+        return
 
     async def getDetails(self):
         willContinue = False
@@ -238,8 +184,6 @@ class GetListScraper:
         page = self.page
         if page is None:
             raise Exception("page is None")
-
-
 
         outputDic = {}
         errStr = ""
@@ -254,7 +198,7 @@ class GetListScraper:
         TS07 = None
         TS08 = None
         TS09 = None
-       
+
         TS10 = None
         TS11 = None
         TS12 = None
@@ -265,8 +209,8 @@ class GetListScraper:
         TS17 = None
         TS18 = None
         TS19 = None
-        
-        TS20 = None 
+
+        TS20 = None
         TS21 = None
         TS22 = None
         TS23 = None
@@ -276,8 +220,8 @@ class GetListScraper:
         TS27 = None
         TS28 = None
         TS29 = None
-        
-        TS30 = None 
+
+        TS30 = None
         TS31 = None
         TS32 = None
         TS33 = None
@@ -285,31 +229,30 @@ class GetListScraper:
         TS35 = None
         TS36 = None
         TS37 = None
-        
-        # TS00 = "Finanziatore Fiditalia S.p.A., società finanziaria, soggetta alla vigilanza della Banca d’Italia"
-        # TS00 = "FIDITALIA"
-        allData = await page.find('input#offer2')
 
-        
+        allData = page.locator('input#offer2')
+        await allData.wait_for(state="attached", timeout=10000)
 
-        allDataStr = allData.attrs['value']
+        allDataStr = await allData.get_attribute('value')
+        if not allDataStr:
+            raise Exception("input#offer2 的 value 为空")
+
         addLogFile('inputDataStr', allDataStr)
         allDataDic = json.loads(allDataStr)
 
-        TS01 = int(allDataDic['importoRichiesto'].replace('.',''))
+        TS01 = int(allDataDic['importoRichiesto'].replace('.', ''))
         TS17 = int(allDataDic['numeroRate'])
         TS13 = allDataDic['rata']
         TS26 = allDataDic['incassoRata']
         TS35 = allDataDic['importoDovuto']
-        TS07 = allDataDic['tan'].replace('%','')
-        TS09 = allDataDic['taeg'].replace('%','')
+        TS07 = allDataDic['tan'].replace('%', '')
+        TS09 = allDataDic['taeg'].replace('%', '')
         TS20 = allDataDic['speseIstruttoria']
-
 
         outputDic["fetching_date"] = datetime.now().strftime("%Y-%m-%d")
         outputDic["id_input"] = self.inputDicOri['id']
-        outputDic["rata_mensile"] = TS13.replace('.','')
-        
+        outputDic["rata_mensile"] = TS13.replace('.', '')
+
         outputDic["TS00"] = TS00
         outputDic["TS01"] = TS01
         outputDic["TS02"] = TS02
@@ -354,8 +297,7 @@ class GetListScraper:
 
         addLogFile('outputDic', outputDic)
         self.outputDic = outputDic
-        get_csv(outputDic,self.csvFileName) 
-
+        get_csv(outputDic, self.csvFileName)
 
 
 
@@ -364,83 +306,60 @@ class GetListScraper:
 
 
     async def brInit(self, port):
-        user_agent = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36"
-        PROXY = f"{globals_and_constants.ENDPOINT}:{port}"
-        browser = await uc.start(
-            browser_args=[
-                # f'--user-agent={user_agent}',
-                f"--proxy-server={PROXY}",
-                f"--accept-lang={globals_and_constants.get_value('accept-la')}",
-                "--disable-blink-features=AutomationControlled",  # 隐藏自动化控制特征
-                "--disable-features=IsolateOrigins,site-per-process",
-                "--disable-site-isolation-trials",
-                
-                '--disable-features=DownloadBubble',
-                '--disable-features=DownloadLater',
-                '--safebrowsing-disable-download-protection',
-                '--disable-extensions',
-                '--disable-features=PDFViewer',  # 禁用内置PDF查看器
 
-            ],
+
+        target_url = "https://www.fiditalia.it/prestiti/fidiamo"
+            
+        # 【时空统一伪装】：在上下文中直接下发意大利环境与罗马时区，使浏览器指纹与你的意大利住宅 IP 完美重合
+        context = await self.br.new_context(
+            locale="it-IT",
+            timezone_id="Europe/Rome"  # 强制锁定罗马时区，斩断时区差引发的 Bot 标记
         )
-        self.main_tab = await browser.get("draft:,")
-        self.main_tab.add_handler(uc.cdp.fetch.RequestPaused, self.req_paused)
-        self.main_tab.add_handler(
-            uc.cdp.fetch.AuthRequired, self.auth_challenge_handler
-        )
-        await self.main_tab.send(uc.cdp.fetch.enable(handle_auth_requests=True))
+        page = await context.new_page()
+        addLogFile("info",f"====== 2. 正在通过域名代理跨越 DataDome 边界: {target_url} ======")
         
-        await self.main_tab.maximize()
-        # page = await browser.get("https://api.ipify.org?format=json")
-        # await asyncio.sleep(3)
+        await page.goto('https://api.ipify.org?format=json')
+
+        await asyncio.sleep(4)
+        # 发起请求。由于经过海外住宅网络域名路由，我们将超时时间放宽至 35 秒以应对国际链路抖动
+        await page.goto(target_url, wait_until="domcontentloaded", timeout=35000)
         
-        self.br = browser
-        urla = "https://www.fiditalia.it/prestiti/fidiamo"
-        page = await asyncio.wait_for(self.br.get(urla), timeout=30)
-      
-        await page.set_download_path('./downloads')
-        await asyncio.sleep(3)
+        # 成功进站后，给予探针 JavaScript 4 秒的数据比对与信任刷新时间
+        await asyncio.sleep(4)
+        
+        title = await page.title()
+        current_url = page.url
+        content = await page.content()
 
-        self.br = browser
-
-        fillFormState = False
-        errString = ""
-
+        self.context = context
         self.page = page
 
+        await asyncio.sleep(4)
+
+
+
     async def run(self, port):
-        await asyncio.wait_for(self.brInit(port), timeout=20)
-        await asyncio.wait_for(self.fillForm(), timeout=600)
-        fillFormState = True
-        # await asyncio.sleep(2000)
-        # await self.getDetails()
-        await self.page.close()
-        # await self.br.quit()
-        self.br.stop()
 
-    async def auth_challenge_handler(self, event: uc.cdp.fetch.AuthRequired):
-        # Split the credentials
-        # Respond to the authentication challenge
-        asyncio.create_task(
-            self.main_tab.send(
-                uc.cdp.fetch.continue_with_auth(
-                    request_id=event.request_id,
-                    auth_challenge_response=uc.cdp.fetch.AuthChallengeResponse(
-                        response="ProvideCredentials",
-                        username=self.USERNAME,
-                        password=self.PASSWORD,
-                    ),
-                )
-            )
-        )
+        proxy_config = {
+            "server": f"http://{globals_and_constants.ENDPOINT}:{port}",
+            "username": globals_and_constants.USERNAME,
+            "password": globals_and_constants.PASSWORD
+        }
+        addLogFile("info", "====== 1. [完美域名合体] 正在初始化 Camoufox 内核并绑定住宅代理 ======")
 
-    async def req_paused(self, event: uc.cdp.fetch.RequestPaused):
-        asyncio.create_task(
-            self.main_tab.send(
-                uc.cdp.fetch.continue_request(request_id=event.request_id)
-            )
-        )
-
+        async with AsyncCamoufox(
+            headless=False,             # Windows Server 上可直接开启高效后台无头模式
+            proxy=proxy_config,         # 绑定您提供的有密住宅代理
+            os="windows",               # 模拟的用户操作系统指纹，与您的宿主机完美共鸣
+            geoip=True,                 # 根据代理 IP 自动下发同步意大利当地时区、语言环境
+            humanize=True,
+            block_images=False,         # 必须保持图片加载，用以通过 DataDome 隐式的画布图形校验
+        ) as browser:
+            self.br = browser 
+            await asyncio.wait_for(self.brInit(port), timeout=100)
+            await asyncio.wait_for(self.fillForm(), timeout=200)
+            fillFormState = True
+            await asyncio.sleep(2)
 
 
 

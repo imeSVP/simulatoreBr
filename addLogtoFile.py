@@ -30,7 +30,7 @@ def createNewFile():
     # """
 
 
-def addLogFile(logkey, logStringLine, isPrint=False):
+def addLogFile(logkey, logStringLine, isPrint=True):
 
     lineString = f"\n++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++\n\n"
     update_heartbeat()

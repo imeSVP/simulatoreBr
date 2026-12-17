@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 import asyncio
 from logging import exception
-import nodriver as uc
+from camoufox.async_api import AsyncCamoufox
 from sqlalchemy import except_
 import globals_and_constants
 import time
@@ -28,8 +28,12 @@ from csvToolZ import get_csv
 import tabula
 import pandas as pd
 
+import os
+import sys
+import numpy as np
+
+
 class GetListScraper:
-    main_tab: uc.Tab
 
     USERNAME = globals_and_constants.USERNAME
     PASSWORD = globals_and_constants.PASSWORD
@@ -64,24 +68,14 @@ class GetListScraper:
         self.datadomeCodez = "null"
         self.inputDicOri = inputDicOri
         self.nowPayNr = nowPayNr
+        if sys.platform == 'win32':
+            asyncio.set_event_loop_policy(asyncio.WindowsProactorEventLoopPolicy())
         try:
-            uc.loop().run_until_complete(self.run(port))
-            if self.br is None:
-                raise Exception("self.br is null")
-            try:
-                self.br.stop()
-            except:
-                pass
-
+            asyncio.run(self.run(port))
         except:
-            if self.br is None:
-                raise Exception("self.br is null")
-            try:
-                self.br.stop()
-            except:
-                pass
             errString = f"fillFormError: {traceback.format_exc()}"
-            raise Exception(errString)
+            raise BaseException(errString)
+
 
     def __del__(self):
 
@@ -90,31 +84,35 @@ class GetListScraper:
     async def set_range_value(self, page, target_value):
         """设置 range 滑块值"""
         try:
-            await page.wait_for("input[type='range']", timeout=30)
+            await page.locator("input[type='range']").wait_for(state="visible", timeout=30000)
             await asyncio.sleep(0.5)
-            
-            decreaseBtn = await page.find('(//button[contains(@class,"hover:text-(--green-default)")])[2]')
-            increaseBtn = await page.find('(//button[contains(@class,"hover:text-(--green-default)")])[3]')
+
+            decreaseBtn = page.locator('(//button[contains(@class,"hover:text-(--green-default)")])[2]')
+            increaseBtn = page.locator('(//button[contains(@class,"hover:text-(--green-default)")])[3]')
+
+            numeroRateCheck = page.locator('//span[text()="numero rate"]/following-sibling::div')
+
             for i in range(8):
-                
-                numeroRateCheck = await page.find('//span[text()="numero rate"]/following-sibling::div')
-                nowRate = int(numeroRateCheck.text_all)
+                nowRate = int((await numeroRateCheck.inner_text()).strip())
+
                 if nowRate < target_value:
-                    await increaseBtn.mouse_click()
-                if nowRate > target_value:
-                    await decreaseBtn.mouse_click()
-                if nowRate == target_value:
+                    await increaseBtn.click()
+                elif nowRate > target_value:
+                    await decreaseBtn.click()
+                else:
                     break
 
                 await asyncio.sleep(1)
 
             return True
-            
+
         except Exception as e:
             print(f"失败: {e}")
             import traceback
             traceback.print_exc()
             return False
+
+
     async def read_pdf_tables(self, pdf_path):
         """用tabula读取PDF中的所有表格"""
         
@@ -196,217 +194,161 @@ class GetListScraper:
         
         return result
 
+
     @task_retry(max_retry_count=5)
     async def fillForm(self):
-
         csvFolderPath = globals_and_constants.csvFolderPath
         nowtime = datetime.now().strftime("%Y%m%d%H%M%S")
         csvFileName = f"{csvFolderPath}/outputSantader{nowtime}.csv"
 
-
-
         addLogFile("inputDicOri_fillForm", self.inputDicOri)
-        '''
-        {'id': 281, 'ENTITY': 'BCC', 'total_amount': 1000, 
-        'rate': -1, 'PURPOSE': '-1', 'duration': -1, 'ON_OFF': 1}
-        '''
+
         page = self.page
         if page is None:
             raise Exception("page is None")
 
         await asyncio.sleep(2)
-        
+
         try:
-            await page.wait_for_load_state("networkidle", timeout=60)
+            await page.wait_for_load_state("networkidle", timeout=60000)
         except:
             pass
-       
-        motoriBtn = await page.find('//input[@value="AUN"]/..')
-        await motoriBtn.mouse_click()
+
+        motoriBtn = page.locator('//input[@value="AUN"]/..')
+        await motoriBtn.click()
 
         await asyncio.sleep(0.5)
-        proseguiBtn = await page.find('//button[text()="Prosegui"]')
-        await proseguiBtn.mouse_click()
+        proseguiBtn = page.locator('//button[text()="Prosegui"]')
+        await proseguiBtn.click()
 
         await asyncio.sleep(1)
-        motoriBtn = await page.find('//input[@value="AUP"]/..')
-        await motoriBtn.mouse_click()
+        motoriBtn = page.locator('//input[@value="AUP"]/..')
+        await motoriBtn.click()
 
         await asyncio.sleep(0.5)
-        proseguiBtn = await page.find('//button[text()="Prosegui"]')
-        await proseguiBtn.mouse_click()
+        proseguiBtn = page.locator('//button[text()="Prosegui"]')
+        await proseguiBtn.click()
+
         await asyncio.sleep(1)
-        
-        motoriBtn = await page.find('//span[text()="Altro Importo"]/..')
-        await motoriBtn.mouse_click()
+
+        motoriBtn = page.locator('//span[text()="Altro Importo"]/..')
+        await motoriBtn.click()
 
         await asyncio.sleep(0.5)
-       
+
         inputAmountNr = self.inputDicOri['total_amount']
-        inputAmountSel = await page.find('//input[@placeholder="Inserisci un importo tra 1.500 € e 30.000 €"]')
-        await inputAmountSel.send_keys(str(inputAmountNr))
+        inputAmountSel = page.locator('//input[@placeholder="Inserisci un importo tra 1.500 € e 30.000 €"]')
+        await inputAmountSel.fill(str(inputAmountNr))
 
         await asyncio.sleep(0.5)
-        proseguiBtn = await page.find('//button[text()="Prosegui"]')
-        await proseguiBtn.mouse_click()
+        proseguiBtn = page.locator('//button[text()="Prosegui"]')
+        await proseguiBtn.click()
+
         await asyncio.sleep(2)
-        rateList = [12,24,36,42,48,60,72,84 ] 
-        for rateItem in  tqdm(rateList, desc="rate:", leave=False):
-            rangeinput = await page.find(
-                '//input[@type="range"]',
-                timeout=10
-            )
-        
+
+        async def download_and_parse(insurance, pdffilePath, target_path):
+            os.makedirs(pdffilePath, exist_ok=True)
+            os.makedirs(target_path, exist_ok=True)
+
+            pdfBtn = page.locator('//label[contains(text(),"Modulo SECCI")]').last
+
+            input_id = self.inputDicOri['id']
+            nowTimez = datetime.now().strftime("%Y%m%d%H%M%S")
+
+            pdfName = f"BCC_INPUT_{insurance}_{input_id}{nowTimez}.pdf"
+            new_path = os.path.join(pdffilePath, pdfName)
+            target_file = os.path.join(target_path, pdfName)
+
+            # 点击下载按钮，直接捕获浏览器下载事件
+            async with page.expect_download(timeout=60000) as download_info:
+                await pdfBtn.click()
+
+            download = await download_info.value
+            await download.save_as(new_path)
+
+            if not os.path.exists(new_path) or os.path.getsize(new_path) == 0:
+                raise Exception(f"PDF下载失败: {new_path}")
+
+            # 检查文件是否为有效PDF
+            with open(new_path, 'rb') as f:
+                pdf_header = f.read(5)
+
+            if pdf_header != b'%PDF-':
+                raise Exception(f"下载内容不是有效PDF: {new_path}")
+
+            pdfTables = await self.read_pdf_tables(new_path)
+
+            pdfDic = {}
+            for n, pdftableItem in enumerate(pdfTables):
+                pdfDic[n] = await self.df_to_dict(pdftableItem)
+
+            addLogFile('pdf', pdfDic)
+
+            await self.getDetails(pdfDic, insurance == "YES", csvFileName)
+
+            if os.path.exists(target_file):
+                os.remove(target_file)
+
+            shutil.move(new_path, target_path)
+
+        rateList = [12, 24, 36, 42, 48, 60, 72, 84]
+
+        for rateItem in tqdm(rateList, desc="rate:", leave=False):
+
+            rangeinput = page.locator('//input[@type="range"]')
+            await rangeinput.wait_for(state="visible", timeout=10000)
+
             try:
-                await page.wait_for_load_state("networkidle", timeout=60)
+                await page.wait_for_load_state("networkidle", timeout=60000)
             except:
                 pass
 
-            
-            await self.set_range_value(page,rateItem)
-            numeroRateCheck = await page.find('//span[text()="numero rate"]/following-sibling::div')
-            nowRate = int(numeroRateCheck.text_all)
+            await self.set_range_value(page, rateItem)
+
+            numeroRateCheck = page.locator('//span[text()="numero rate"]/following-sibling::div')
+            nowRate = int((await numeroRateCheck.inner_text()).strip())
+
             addLogFile('nowRate', nowRate)
-            
+
             await asyncio.sleep(1)
-            proseguiBtn = await page.find('//button[text()="Prosegui"]')
-            await proseguiBtn.mouse_click()
-            
+
+            proseguiBtn = page.locator('//button[text()="Prosegui"]')
+            await proseguiBtn.click()
+
             await asyncio.sleep(2)
-            
-            rataConAssiBtn = await page.find('//span[contains(text(),"Rata con assicurazione:")]')
+
+            rataConAssiBtn = page.locator('//span[contains(text(),"Rata con assicurazione:")]')
             await rataConAssiBtn.click()
 
             await asyncio.sleep(2)
-            
-            pdffilePath = "./downloads/BCC/YES"
-            if not os.path.exists(pdffilePath):
-                os.makedirs(pdffilePath)
-            target_path = "./pdf/BCC/YES"
-            if not os.path.exists(target_path):
-                os.makedirs(target_path)
-            
-            pdfBtn = await page.find('//label[contains(text(),"Modulo SECCI")]')
-            await pdfBtn.click()
-            
-            await asyncio.sleep(2)
-            tabs = self.br.tabs
-            pdf_tab = tabs[-1]  # 最新打开的标签页
 
-            await pdf_tab.set_download_path(pdffilePath)
-            # print(f"📄 切换到最新标签页")
-            await pdf_tab.activate()
- 
-
-            url = await pdf_tab.evaluate("window.location.href")
-            input_id = self.inputDicOri['id']
-            nowTimez = datetime.now().strftime("%Y%m%d%H%M%S")
-            pdfName = f"BCC_INPUT_YES_{input_id}{nowTimez}.pdf"
-            # await pdf_tab.download_file(url, filename=pdfName)
-            #
-            
-
-            # 获取 downloads 文件夹下所有 PDF
-            isFind = False
-            for k in range(10):
-
-                files = glob.glob(f'{pdffilePath}/*.pdf')
-                if files:
-                    # 按修改时间排序，取最新的
-                    latest = max(files, key=os.path.getmtime)
-                    new_path = f'{pdffilePath}/{pdfName}'
-                    os.rename(latest, new_path)
-                    # print(f"✅ PDF已下载并重命名: {pdfName}")
-                    pdfTables = await self.read_pdf_tables(new_path)
-                    pdfDic = {}
-                    for n, pdftableItem in enumerate(pdfTables):
-                        pdfDic[n] = await self.df_to_dict(pdftableItem) 
-                    addLogFile('pdf', pdfDic)
-                    await self.getDetails(pdfDic, True, csvFileName)
-                                        
-                    if os.path.exists(f"{target_path}/{pdfName}"):
-                        os.remove(f"{target_path}/{pdfName}")
- 
-                    shutil.move(new_path, target_path)
-                    isFind = True
-                    break
-                else:
-                    pass
-
-                await asyncio.sleep(2)
-            if not isFind:
-                print("❌ 没有找到下载的文件")
-                raise Exception("❌ 没有找到下载的文件") 
+            # YES：有保险
+            await download_and_parse(
+                "YES",
+                "./downloads/BCC/YES",
+                "./pdf/BCC/YES"
+            )
 
             await asyncio.sleep(1)
- 
-            rataConAssiBtn = await page.find('//span[contains(text(),"Rata senza assicurazione:")]')
+
+            rataConAssiBtn = page.locator('//span[contains(text(),"Rata senza assicurazione:")]')
             await rataConAssiBtn.click()
+
             await asyncio.sleep(2)
-            
-            pdffilePath = "./downloads/BCC/NO"
-            if not os.path.exists(pdffilePath):
-                os.makedirs(pdffilePath)
-            target_path = "./pdf/BCC/No"
-            if not os.path.exists(target_path):
-                os.makedirs(target_path)
- 
 
-            pdfBtn = await page.find('//label[contains(text(),"Modulo SECCI")]')
-            await pdfBtn.click()
-            
-            await asyncio.sleep(2)
-            tabs = self.br.tabs
-            pdf_tab = tabs[-1]  # 最新打开的标签页
-
-            await pdf_tab.set_download_path(pdffilePath)
-            # print(f"📄 切换到最新标签页")
-            await pdf_tab.activate()
- 
-            await pdf_tab.set_download_path(pdffilePath)
-
-            url = await pdf_tab.evaluate("window.location.href")
-            input_id = self.inputDicOri['id']
-            nowTimez = datetime.now().strftime("%Y%m%d%H%M%S")
-            pdfName = f"BCC_INPUT_NO_{input_id}{nowTimez}.pdf"
-            # await pdf_tab.download_file(url, filename=pdfName)
-
-            # 获取 downloads 文件夹下所有 PDF
-            isFind = False            
-            for k in range(10):
-
-                files = glob.glob(f'{pdffilePath}/*.pdf')
-                if files:
-                    # 按修改时间排序，取最新的
-                    latest = max(files, key=os.path.getmtime)
-                    new_path = f'{pdffilePath}/{pdfName}'
-                    os.rename(latest, new_path)
-                    # print(f"✅ PDF已下载并重命名: {pdfName}")
-                    pdfTables = await self.read_pdf_tables(new_path)
-                    pdfDic = {}
-                    for n, pdftableItem in enumerate(pdfTables):
-                        pdfDic[n] = await self.df_to_dict(pdftableItem) 
-                    addLogFile('pdf', pdfDic)
-                    await self.getDetails(pdfDic,False, csvFileName)
-                    
-                    if os.path.exists(f"{target_path}/{pdfName}"):
-                        os.remove(f"{target_path}/{pdfName}")
- 
-                    shutil.move(new_path, target_path)
-                    isFind = True
-                    break
-                else:
-                    pass
-                await asyncio.sleep(2)
-            if not isFind:
-                print("❌ 没有找到下载的文件")
-
-                raise Exception("❌ 没有找到下载的文件") 
+            # NO：无保险
+            await download_and_parse(
+                "NO",
+                "./downloads/BCC/NO",
+                "./pdf/BCC/No"
+            )
 
             await asyncio.sleep(1)
-            backBtn = await page.find('(//button[contains(@class,"hover:text-(--green-default)")])[1]')
-            await backBtn.mouse_click()
-        self.csvFileName = csvFileName 
+
+            backBtn = page.locator('(//button[contains(@class,"hover:text-(--green-default)")])[1]')
+            await backBtn.click()
+
+        self.csvFileName = csvFileName
         return
 
 
@@ -578,83 +520,58 @@ class GetListScraper:
 
 
     async def brInit(self, port):
-        user_agent = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36"
-        PROXY = f"{globals_and_constants.ENDPOINT}:{port}"
-        browser = await uc.start(
-            browser_args=[
-                # f'--user-agent={user_agent}',
-                f"--proxy-server={PROXY}",
-                f"--accept-lang={globals_and_constants.get_value('accept-la')}",
-                "--disable-blink-features=AutomationControlled",  # 隐藏自动化控制特征
-                "--disable-features=IsolateOrigins,site-per-process",
-                "--disable-site-isolation-trials",
-                                
-                '--disable-features=DownloadBubble',
-                '--disable-features=DownloadLater',
-                '--safebrowsing-disable-download-protection',
-                '--disable-extensions',
-                '--disable-features=PDFViewer',  # 禁用内置PDF查看器
 
 
-            ],
+            
+        target_url = "https://www.crediper.it/preventivatore/simulatore"
+        # 【时空统一伪装】：在上下文中直接下发意大利环境与罗马时区，使浏览器指纹与你的意大利住宅 IP 完美重合
+        context = await self.br.new_context(
+            locale="it-IT",
+            timezone_id="Europe/Rome"  # 强制锁定罗马时区，斩断时区差引发的 Bot 标记
         )
-        self.main_tab = await browser.get("draft:,")
-        self.main_tab.add_handler(uc.cdp.fetch.RequestPaused, self.req_paused)
-        self.main_tab.add_handler(
-            uc.cdp.fetch.AuthRequired, self.auth_challenge_handler
-        )
-        await self.main_tab.send(uc.cdp.fetch.enable(handle_auth_requests=True))
-        await self.main_tab.maximize()
-        # page = await browser.get("https://api.ipify.org?format=json")
-        # await asyncio.sleep(3)
+        page = await context.new_page()
+        addLogFile("info",f"====== 2. 正在通过域名代理跨越 DataDome 边界: {target_url} ======")
         
-        self.br = browser
+        await page.goto('https://api.ipify.org?format=json')
+
+        await asyncio.sleep(4)
+        # 发起请求。由于经过海外住宅网络域名路由，我们将超时时间放宽至 35 秒以应对国际链路抖动
+        await page.goto(target_url, wait_until="domcontentloaded", timeout=35000)
         
-        urla = "https://www.crediper.it/preventivatore/simulatore"
-        page = await asyncio.wait_for(self.br.get(urla), timeout=30)
-      
-        await asyncio.sleep(3)
+        # 成功进站后，给予探针 JavaScript 4 秒的数据比对与信任刷新时间
+        await asyncio.sleep(4)
+        
+        title = await page.title()
+        current_url = page.url
+        content = await page.content()
 
-        self.br = browser
-
-        fillFormState = False
-        errString = ""
-
+        self.context = context
         self.page = page
 
+        await asyncio.sleep(4)
+
+
     async def run(self, port):
-        await asyncio.wait_for(self.brInit(port), timeout=20)
-        await asyncio.wait_for(self.fillForm(), timeout=600)
-        fillFormState = True
-        # await asyncio.sleep(2000)
-        # await self.getDetails()
-        await self.page.close()
-        # await self.br.quit()
-        self.br.stop()
+        proxy_config = {
+            "server": f"http://{globals_and_constants.ENDPOINT}:{port}",
+            "username": globals_and_constants.USERNAME,
+            "password": globals_and_constants.PASSWORD
+        }
+        addLogFile("info", "====== 1. [完美域名合体] 正在初始化 Camoufox 内核并绑定住宅代理 ======")
 
-    async def auth_challenge_handler(self, event: uc.cdp.fetch.AuthRequired):
-        # Split the credentials
-        # Respond to the authentication challenge
-        asyncio.create_task(
-            self.main_tab.send(
-                uc.cdp.fetch.continue_with_auth(
-                    request_id=event.request_id,
-                    auth_challenge_response=uc.cdp.fetch.AuthChallengeResponse(
-                        response="ProvideCredentials",
-                        username=self.USERNAME,
-                        password=self.PASSWORD,
-                    ),
-                )
-            )
-        )
-
-    async def req_paused(self, event: uc.cdp.fetch.RequestPaused):
-        asyncio.create_task(
-            self.main_tab.send(
-                uc.cdp.fetch.continue_request(request_id=event.request_id)
-            )
-        )
-
+        async with AsyncCamoufox(
+            headless=False,             # Windows Server 上可直接开启高效后台无头模式
+            proxy=proxy_config,         # 绑定您提供的有密住宅代理
+            os="windows",               # 模拟的用户操作系统指纹，与您的宿主机完美共鸣
+            geoip=True,                 # 根据代理 IP 自动下发同步意大利当地时区、语言环境
+            humanize=True,
+            block_images=False,         # 必须保持图片加载，用以通过 DataDome 隐式的画布图形校验
+        ) as browser:
+            self.br = browser 
+            await asyncio.wait_for(self.brInit(port), timeout=100)
+            await asyncio.wait_for(self.fillForm(), timeout=200)
+            fillFormState = True
+            await asyncio.sleep(2)
 
 
 

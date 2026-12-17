@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+#
+
+from camoufox.async_api import AsyncCamoufox
 import asyncio
 from logging import exception
-import nodriver as uc
 from sqlalchemy import except_
 import globals_and_constants
 import time
@@ -21,12 +23,14 @@ import traceback
 from TimeOutZhang import timeout, task_retry
 
 from csvToolZ import get_csv
+import os
+import sys
+import numpy as np
 
 
 country = "it"
 
 class GetListScraper:
-    main_tab: uc.Tab
 
     USERNAME = globals_and_constants.USERNAME
     PASSWORD = globals_and_constants.PASSWORD
@@ -57,29 +61,21 @@ class GetListScraper:
 
     @task_retry(max_retry_count=2)
     def __init__(self, port, inputDicOri, nowPayNr, csvFileName):
-        errString = ""
+        self.csvFileName = csvFileName
+        self.nowPayNr = nowPayNr
+
         self.datadomeCodez = "null"
         self.inputDicOri = inputDicOri
-        self.nowPayNr = nowPayNr
-        self.csvFileName = csvFileName
+        self.cookie_file = ".session.dat"
+        if sys.platform == 'win32':
+            asyncio.set_event_loop_policy(asyncio.WindowsProactorEventLoopPolicy())
         try:
-            uc.loop().run_until_complete(self.run(port))
-            if self.br is None:
-                raise Exception("self.br is null")
-            try:
-                self.br.stop()
-            except:
-                pass
-
+            asyncio.run(self.run(port))
         except:
-            if self.br is None:
-                raise Exception("self.br is null")
-            try:
-                self.br.stop()
-            except:
-                pass
             errString = f"fillFormError: {traceback.format_exc()}"
-            raise Exception(errString)
+            raise BaseException(errString)
+
+
 
     def __del__(self):
 
@@ -90,7 +86,7 @@ class GetListScraper:
     async def fillForm(self):
         addLogFile("inputDicOri_fillForm", self.inputDicOri)
         '''
-        {'id': 1, 'ENTITY': 'COMPASS', 'total_amount': 1000, 
+        {'id': 1, 'ENTITY': 'COMPASS', 'total_amount': 1000,
         'monthly_repayment': 50, 'PURPOSE': 'Spese familiari', 'ON_OFF': 1}
         '''
         page = self.page
@@ -99,124 +95,92 @@ class GetListScraper:
 
         await asyncio.sleep(2)
         try:
-            acceptCookieBtn = await page.find(
-                f'//button[contains(text(),"Accetta tutti i cookie")]'
-            )
-            await acceptCookieBtn.click()
-
+            acceptCookieBtn = page.locator('//button[contains(text(),"Accetta tutti i cookie")]')
+            await acceptCookieBtn.click(timeout=5000)
             await asyncio.sleep(1)
         except:
             pass
-        # all_ranges = await self.page.find_all('input#range')
 
-        # addLogFile("all_ranges_lenth", len(all_ranges))
-        total_amount_sel = await self.page.find('input#loan')
-        # await total_amount_sel.set_value('50.00')
-        #
-        
+        total_amount_sel = page.locator('input#loan')
         total_amount_int = int(self.inputDicOri['total_amount'])
-        
         total_amount_persent = (total_amount_int-1000)/290
-        
-        await total_amount_sel.apply("""
-            (elem) => {
-                elem.value = '%s';
-                elem.dispatchEvent(new Event('input', { bubbles: true }));
-                elem.dispatchEvent(new Event('change', { bubbles: true }));
-            }
-        """ % total_amount_persent)
 
-        minpaySel = await page.find('((//div[@class="range-caption"])[2]/span)[1]')
-        minpayStr = int(minpaySel.text.replace(".",""))
+        await page.evaluate("""(value) => {
+            const elem = document.querySelector('input#loan');
+            elem.value = value;
+            elem.dispatchEvent(new Event('input', { bubbles: true }));
+            elem.dispatchEvent(new Event('change', { bubbles: true }));
+        }""", str(total_amount_persent))
+
+        minpaySel = page.locator('((//div[@class="range-caption"])[2]/span)[1]')
+        minpayStr = int((await minpaySel.inner_text()).replace(".", "").replace("€", "").strip())
         addLogFile('minpayStr', minpayStr)
 
-
-        maxpaySel = await page.find('((//div[@class="range-caption"])[2]/span)[2]')
-        maxpayStr = int(maxpaySel.text.replace(".",""))
-
+        maxpaySel = page.locator('((//div[@class="range-caption"])[2]/span)[2]')
+        maxpayStr = int((await maxpaySel.inner_text()).replace(".", "").replace("€", "").strip())
         addLogFile('maxpayStr', maxpayStr)
-        
+
         self.minPayNr = minpayStr
         self.maxPayNr = maxpayStr
 
-        # monthly_repayment_int = int(self.inputDicOri['monthly_repayment'])
-        monthly_repayment_int =  self.nowPayNr
-        nowPaySel = await page.find('(//div[@class="range-tooltip"])[2]')
-        nowPayStr = int(nowPaySel.text_all.replace('€','').replace('.','').strip())
+        monthly_repayment_int = self.nowPayNr
+        nowPaySel = page.locator('(//div[@class="range-tooltip"])[2]')
+        nowPayStr = int((await nowPaySel.inner_text()).replace('€', '').replace('.', '').strip())
         addLogFile('nowPayStr', nowPayStr)
 
         if maxpayStr == minpayStr:
             repay_persent = 0
         else:
-            # repay_persent = (monthly_repayment_int - minpayStr)*100/(maxpayStr - minpayStr)
             step = 1
             n = int(100/step)
             for i in range(200):
                 nowPersent = i*100 / n
-                monthly_repayment_sel = await self.page.find('#installment')
-                await monthly_repayment_sel.apply("""
-                    (elem) => {
-                        elem.value = '%s';
-                        elem.dispatchEvent(new Event('input', { bubbles: true }));
-                        elem.dispatchEvent(new Event('change', { bubbles: true }));
-                    }
-                """ % nowPersent)
-                nowPaySel = await page.find('(//div[@class="range-tooltip"])[2]')
-                nowPayStr = int(nowPaySel.text_all.replace('€','').replace('.','').strip())
+                await page.evaluate("""(value) => {
+                    const elem = document.querySelector('#installment');
+                    elem.value = value;
+                    elem.dispatchEvent(new Event('input', { bubbles: true }));
+                    elem.dispatchEvent(new Event('change', { bubbles: true }));
+                }""", str(nowPersent))
+
+                nowPaySel = page.locator('(//div[@class="range-tooltip"])[2]')
+                nowPayStr = int((await nowPaySel.inner_text()).replace('€', '').replace('.', '').strip())
                 addLogFile('nowPayStr', f"{i}: {nowPayStr} -- {monthly_repayment_int}")
-                
+
                 if nowPayStr >= monthly_repayment_int:
                     self.nowPayNr = nowPayStr
                     break
-        addLogFile("info",f"find pay {nowPayStr} -- {monthly_repayment_int}")
 
+        addLogFile("info", f"find pay {nowPayStr} -- {monthly_repayment_int}")
 
-           
-
-
-
-        # return 
-        # await asyncio.sleep(3000)
-
-        '''
-        monthly_repayment_sel = all_ranges[1]
-        await monthly_repayment_sel.apply("""
-            (elem) => {
-                elem.value = '%s';
-                elem.dispatchEvent(new Event('input', { bubbles: true }));
-                elem.dispatchEvent(new Event('change', { bubbles: true }));
-            }
-        """ % repay_persent)
-        '''
-        purpose_sel = await page.find('button#loan-purpose')
-        await purpose_sel.mouse_click()
+        purpose_sel = page.locator('button#loan-purpose')
+        await purpose_sel.click()
 
         await asyncio.sleep(1)
         purpose_str = self.inputDicOri['PURPOSE']
-        # purpose_str = "Acquisto beni per la casa"
-        purpose_li = await page.find(f'//li/span[contains(text(),"{purpose_str}")]')
+        purpose_li = page.locator(f'//li/span[contains(text(),"{purpose_str}")]')
+
         try:
-            await purpose_li.click()
+            await purpose_li.click(timeout=5000)
         except:
-            closebtn = await page.find('//button[@aria-label="Close modal"]')
+            closebtn = page.locator('//button[@aria-label="Close modal"]')
             await closebtn.click()
-
-            await asyncio.sleep(1)
-            purpose_sel = await page.find('button#loan-purpose')
-            await purpose_sel.mouse_click()
-
             await asyncio.sleep(1)
 
-            purpose_li = await page.find(f'//li/span[contains(text(),"{purpose_str}")]')
+            purpose_sel = page.locator('button#loan-purpose')
+            await purpose_sel.click()
+            await asyncio.sleep(1)
+
+            purpose_li = page.locator(f'//li/span[contains(text(),"{purpose_str}")]')
             await purpose_li.click()
-        submitBtn = await page.find('//button/p[text()="CONTINUA"]')
-        await submitBtn.mouse_click()
+
+        submitBtn = page.locator('//button/p[text()="CONTINUA"]')
+        await submitBtn.click()
 
         try:
-            testSel = await page.find('//p[contains(., "Importo totale credito")]', timeout=2)
-            a = testSel.text
+            testSel = page.locator('//p[contains(., "Importo totale credito")]')
+            await testSel.wait_for(state="visible", timeout=2000)
+            a = await testSel.inner_text()
         except:
-
             raise Exception("cannot go to deteal page")
 
 
@@ -229,7 +193,6 @@ class GetListScraper:
 
         outputDic = {}
         errStr = ""
-
         TS00 = self.inputDicOri['ENTITY']
         TS01 = None
         TS02 = None
@@ -240,7 +203,6 @@ class GetListScraper:
         TS07 = None
         TS08 = None
         TS09 = None
-       
         TS10 = None
         TS11 = None
         TS12 = None
@@ -251,8 +213,7 @@ class GetListScraper:
         TS17 = None
         TS18 = None
         TS19 = None
-        
-        TS20 = None 
+        TS20 = None
         TS21 = None
         TS22 = None
         TS23 = None
@@ -262,8 +223,7 @@ class GetListScraper:
         TS27 = None
         TS28 = None
         TS29 = None
-        
-        TS30 = None 
+        TS30 = None
         TS31 = None
         TS32 = None
         TS33 = None
@@ -271,70 +231,90 @@ class GetListScraper:
         TS35 = None
         TS36 = None
         TS37 = None
- 
 
-        TS01Sel = await page.find('//span[contains(text(),"Importo totale credito:")]/..', timeout=2)
-        TS01 = TS01Sel.text_all.split(":")[1].replace("€","").strip()
-         
-        TS3334Sel = await page.find('//span[contains(text(),"Importo totale dovuto:")]/..', timeout=2)
-        TS33 = TS3334Sel.text_all.split('da MIN')[1].split(' € a MAX')[0].strip()
-        TS34 = TS3334Sel.text_all.split(' € a MAX')[1].replace("€","").strip()
+        TS01Sel = page.locator('//span[contains(text(),"Importo totale credito:")]/..')
+        await TS01Sel.wait_for(state="visible", timeout=2000)
+        TS01 = (await TS01Sel.inner_text()).split(":")[1].replace("€", "").strip()
 
-        
-        TS0304Sel = await page.find(f'//span[contains(text(),"TAN:")]/..', timeout=2)
-        TS03 = TS0304Sel.text_all.split('da MIN')[1].split('a MAX')[0].replace("%","").strip()
-        TS04 = TS0304Sel.text_all.split('a MAX')[1].replace("%","").strip()
+        TS3334Sel = page.locator('//span[contains(text(),"Importo totale dovuto:")]/..')
+        await TS3334Sel.wait_for(state="visible", timeout=2000)
+        TS3334Text = await TS3334Sel.inner_text()
+        TS33 = TS3334Text.split('da MIN')[1].split(' € a MAX')[0].strip()
+        TS34 = TS3334Text.split(' € a MAX')[1].replace("€", "").strip()
 
-        TS0506Sel = await page.find(f'//span[contains(text(),"TAEG:")]/..', timeout=2)
-        TS05 = TS0506Sel.text_all.split('da MIN ')[1].split('a MAX')[0].replace("%","").strip()
-        TS06 = TS0506Sel.text_all.split('a MAX')[1].replace("%","").strip()
-
-         
-        TS1112Sel = await page.find(f'//span[contains(text(),"Importo rata:")]/..', timeout=2)
-        TS11 = TS1112Sel.text_all.split("nell'intervallo tra")[1].split('(per durata pari a ')[0].replace("€","").strip()
-        TS12 = TS1112Sel.text_all.split(' mesi) e')[1].split('(per durata pari a ')[0].replace("€","").strip()
-
-         
-        TS1819Sel = await page.find(f'//span[contains(text(),"Spese di istruttoria finanziate:")]/..', timeout=2)
-        addLogFile("TS1819Sel", TS1819Sel.text_all)
-        if 'da' in TS1819Sel.text_all:
-            TS18 = TS1819Sel.text_all.split("da")[1].split('€ a')[0].replace("€","").strip()
-            TS19 = TS1819Sel.text_all.split(' a')[1].replace("€","").strip()
+        TS0304Sel = page.locator('//span[contains(text(),"TAN:")]/..').first
+        await TS0304Sel.wait_for(state="visible", timeout=2000)
+        TS0304Text = await TS0304Sel.inner_text()
+        if 'da MIN' in TS0304Text:
+            TS03 = TS0304Text.split('da MIN')[1].split('a MAX')[0].replace("%", "").strip()
+            TS04 = TS0304Text.split('a MAX')[1].replace("%", "").strip()
         else:
-            TS18 = TS1819Sel.text_all.split(":")[1].replace("€","").strip()
-            TS19 = TS1819Sel.text_all.split(":")[1].replace("€","").strip()
-         
-        TS2425Sel = await page.find(f'//span[contains(text(),"Commissioni di incasso e gestione pratica")]/..', timeout=2)
-        if 'da' in TS2425Sel.text_all:
-            TS24 = TS2425Sel.text_all.split("da")[1].split(' a')[0].replace("€","").strip()
-            TS25 = TS2425Sel.text_all.split(' a')[1].replace("€","").replace("rata;","").strip()
+            TS03 = TS0304Text.split('da')[1].split('a')[0].replace("%", "").strip()
+            TS04 = TS0304Text.split('a')[1].replace("%", "").strip()
+
+
+
+        TS0506Sel = page.locator('//span[contains(text(),"TAEG:")]/..').first
+        await TS0506Sel.wait_for(state="visible", timeout=2000)
+        TS0506Text = await TS0506Sel.inner_text()
+        TS05 = TS0506Text.split('da MIN ')[1].split('a MAX')[0].replace("%", "").strip()
+        TS06 = TS0506Text.split('a MAX')[1].replace("%", "").strip()
+
+        TS1112Sel = page.locator('//span[contains(text(),"Importo rata:")]/..')
+        await TS1112Sel.wait_for(state="visible", timeout=2000)
+        TS1112Text = await TS1112Sel.inner_text()
+        TS11 = TS1112Text.split("nell'intervallo tra")[1].split('(per durata pari a ')[0].replace("€", "").strip()
+        TS12 = TS1112Text.split(' mesi) e')[1].split('(per durata pari a ')[0].replace("€", "").strip()
+
+        TS1819Sel = page.locator('//span[contains(text(),"Spese di istruttoria finanziate:")]/..')
+        await TS1819Sel.wait_for(state="visible", timeout=2000)
+        TS1819Text = await TS1819Sel.inner_text()
+        addLogFile("TS1819Sel", TS1819Text)
+
+        if 'da' in TS1819Text:
+            TS18 = TS1819Text.split("da")[1].split('€ a')[0].replace("€", "").strip()
+            TS19 = TS1819Text.split(' a')[1].replace("€", "").strip()
         else:
-            TS24 = TS2425Sel.text_all.split(":")[1].replace("€","").replace("rata;","").strip()
-            TS25 = TS2425Sel.text_all.split(":")[1].replace("€","").replace("rata;","").strip()
+            TS18 = TS1819Text.split(":")[1].replace("€", "").strip()
+            TS19 = TS1819Text.split(":")[1].replace("€", "").strip()
 
-        TS15165Sel = await page.find(f'//span[contains(text(),"Durata totale del finanziamento:")]/..', timeout=2)
-        if 'da' in TS15165Sel.text_all:
-            TS15 = TS15165Sel.text_all.split("da MIN")[1].split('a MAX')[0].split('mese')[0].replace("mesi","").strip()
-            TS16 = TS15165Sel.text_all.split('a MAX')[1].split('mese')[0].replace("mesi","").strip()
+        TS2425Sel = page.locator('//span[contains(text(),"Commissioni di incasso e gestione pratica")]/..')
+        await TS2425Sel.wait_for(state="visible", timeout=2000)
+        TS2425Text = await TS2425Sel.inner_text()
+
+        if 'da' in TS2425Text:
+            TS24 = TS2425Text.split("da")[1].split(' a')[0].replace("€", "").strip()
+            TS25 = TS2425Text.split(' a')[1].replace("€", "").replace("rata;", "").strip()
         else:
-            TS15 = TS15165Sel.text_all.split(":")[1].replace("mese","").replace("mesi","").replace(";","").strip()
-            TS16 = TS15165Sel.text_all.split(":")[1].replace("mese","").replace("mesi","").replace(";","").strip()
+            TS24 = TS2425Text.split(":")[1].replace("€", "").replace("rata;", "").strip()
+            TS25 = TS2425Text.split(":")[1].replace("€", "").replace("rata;", "").strip()
 
-        TS2728Sel = await page.find(f'(//span[contains(text(),"TAN: ")]/..)[1]', timeout=2)
-        TS27 = TS2728Sel.text_all.split("da")[1].split("a")[0].replace("%","").strip()
-        TS28 = TS2728Sel.text_all.split(" a")[1].replace("%","").strip()
- 
-        
+        TS15165Sel = page.locator('//span[contains(text(),"Durata totale del finanziamento:")]/..')
+        await TS15165Sel.wait_for(state="visible", timeout=2000)
+        TS15165Text = await TS15165Sel.inner_text()
 
-        TS2930Sel = await page.find(f'(//span[contains(text(),"TAEG: ")]/..)[1]', timeout=2)
-        TS29 = TS2930Sel.text_all.split("MIN ")[1].split("a MAX")[0].replace("%","").strip()
-        TS30 = TS2930Sel.text_all.split("a MAX")[1].replace("%","").strip()
+        if 'da' in TS15165Text:
+            TS15 = TS15165Text.split("da MIN")[1].split('a MAX')[0].split('mese')[0].replace("mesi", "").strip()
+            TS16 = TS15165Text.split('a MAX')[1].split('mese')[0].replace("mesi", "").strip()
+        else:
+            TS15 = TS15165Text.split(":")[1].replace("mese", "").replace("mesi", "").replace(";", "").strip()
+            TS16 = TS15165Text.split(":")[1].replace("mese", "").replace("mesi", "").replace(";", "").strip()
 
+        TS2728Sel = page.locator('(//span[contains(text(),"TAN: ")]/..)[1]')
+        await TS2728Sel.wait_for(state="visible", timeout=2000)
+        TS2728Text = await TS2728Sel.inner_text()
+        TS27 = TS2728Text.split("da")[1].split("a")[0].replace("%", "").strip()
+        TS28 = TS2728Text.split(" a")[1].replace("%", "").strip()
+
+        TS2930Sel = page.locator('(//span[contains(text(),"TAEG: ")]/..)[1]')
+        await TS2930Sel.wait_for(state="visible", timeout=2000)
+        TS2930Text = await TS2930Sel.inner_text()
+        TS29 = TS2930Text.split("MIN ")[1].split("a MAX")[0].replace("%", "").strip()
+        TS30 = TS2930Text.split("a MAX")[1].replace("%", "").strip()
 
         outputDic["fetching_date"] = datetime.now().strftime("%Y-%m-%d")
         outputDic["id_input"] = self.inputDicOri['id']
         outputDic["rata_mensile"] = self.nowPayNr
-        
         outputDic["TS00"] = TS00
         outputDic["TS01"] = TS01
         outputDic["TS02"] = TS02
@@ -345,7 +325,6 @@ class GetListScraper:
         outputDic["TS07"] = TS07
         outputDic["TS08"] = TS08
         outputDic["TS09"] = TS09
-
         outputDic["TS10"] = TS10
         outputDic["TS11"] = TS11
         outputDic["TS12"] = TS12
@@ -356,7 +335,6 @@ class GetListScraper:
         outputDic["TS17"] = TS17
         outputDic["TS18"] = TS18
         outputDic["TS19"] = TS19
-
         outputDic["TS20"] = TS20
         outputDic["TS21"] = TS21
         outputDic["TS22"] = TS22
@@ -367,7 +345,6 @@ class GetListScraper:
         outputDic["TS27"] = TS27
         outputDic["TS28"] = TS28
         outputDic["TS29"] = TS29
-
         outputDic["TS30"] = TS30
         outputDic["TS31"] = TS31
         outputDic["TS32"] = TS32
@@ -379,9 +356,7 @@ class GetListScraper:
 
         # addLogFile('outputDic', outputDic)
         self.outputDic = outputDic
-        get_csv(outputDic,self.csvFileName) 
-
-
+        get_csv(outputDic, self.csvFileName)
 
 
 
@@ -389,104 +364,78 @@ class GetListScraper:
 
 
     async def brInit(self, port):
-        user_agent = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36"
-        PROXY = f"{globals_and_constants.ENDPOINT}:{port}"
-        browser = await uc.start(
-            browser_args=[
-                # f'--user-agent={user_agent}',
-                f"--proxy-server={PROXY}",
-                f"--accept-lang={globals_and_constants.get_value('accept-la')}",
-                
-            ],
+
+
+        pass
+
+        target_url = f"https://www.compass.it/simulatore-prestito-online/"
+            
+        # 【时空统一伪装】：在上下文中直接下发意大利环境与罗马时区，使浏览器指纹与你的意大利住宅 IP 完美重合
+        context = await self.br.new_context(
+            locale="it-IT",
+            timezone_id="Europe/Rome"  # 强制锁定罗马时区，斩断时区差引发的 Bot 标记
         )
-        self.main_tab = await browser.get("draft:,")
-        self.main_tab.add_handler(uc.cdp.fetch.RequestPaused, self.req_paused)
-        self.main_tab.add_handler(
-            uc.cdp.fetch.AuthRequired, self.auth_challenge_handler
-        )
-        await self.main_tab.send(uc.cdp.fetch.enable(handle_auth_requests=True))
-        await self.main_tab.maximize()
-        # page = await browser.get("https://api.ipify.org?format=json")
-        # await asyncio.sleep(3)
+        page = await context.new_page()
+        addLogFile("info",f"====== 2. 正在通过域名代理跨越 DataDome 边界: {target_url} ======")
         
-        self.br = browser
-        urla = f"https://www.compass.it/simulatore-prestito-online/"
-        page = await asyncio.wait_for(self.br.get(urla), timeout=30)
- 
-        '''
-        urla = f"https://duckduckgo.com/?q=https%3A%2F%2F{urlab}%2F&t=h_&ia=web"
+        await page.goto('https://api.ipify.org?format=json')
 
-        self.br = browser
-        page = await asyncio.wait_for(self.br.get(urla), timeout=30)
-
-        await asyncio.sleep(5)
-        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-        # await page.save_screenshot(f"debug_screenshot_{timestamp}.png")
-        # print(f"截图已保存: debug_screenshot_{timestamp}.png")
-
-        homebtn = await page.find(f'//a[@href="{urlab}/"]')
-        await homebtn.click()
-        '''
-        """
-        for i in range(5):
-
-            await asyncio.sleep(5)
-            frame_data = await self.main_tab.send(uc.cdp.page.get_frame_tree())
-            current_url = frame_data.frame.url
-            addLogFile("current_url", current_url)
-            current_html = await page.get_content()
-            if not "'t':'fe'" in current_html:
-                addLogFile("info", "no fe")
-                break
-            page = await asyncio.wait_for(self.br.get(urla), timeout=30)
-
-        requests_style_cookies = await browser.cookies.get_all(
-            requests_cookie_format=True
-        )
-        """
-       
-        await asyncio.sleep(3)
-
-        self.br = browser
-
-        fillFormState = False
-        errString = ""
-
+        await asyncio.sleep(4)
+        # 发起请求。由于经过海外住宅网络域名路由，我们将超时时间放宽至 35 秒以应对国际链路抖动
+        await page.goto(target_url, wait_until="domcontentloaded", timeout=35000)
+        
+        # 成功进站后，给予探针 JavaScript 4 秒的数据比对与信任刷新时间
+        await asyncio.sleep(4)
+        
+        title = await page.title()
+        current_url = page.url
+        content = await page.content()
+        addLogFile("info","====== 3. 正在执行 2026 DataDome 拦截状态安全复检 ======")
+        if "Access Denied" in title or "dd=" in current_url or "captcha" in content.lower():
+            addLogFile("info","❌ [拦截报警]：当前环境由于无历史 Cookie 支撑，在前台弹出了滑块！")
+            addLogFile("info","💡 解决方案：因为目前是有头模式，请直接在弹出的 Firefox 窗口中【手动拉一次滑块】！")
+            addLogFile("info","   只要手动滑过去这一次，内核拿到高分 Cookie，后文永久免滑块！")
+            
+            # 阻塞检测直到手动滑块完成
+            while "captcha" in (await page.content()).lower():
+                await asyncio.sleep(2)
+            addLogFile("info","🎉 [手动辅助成功]：滑块已解开，信任 Cookie 已成功捕获！")
+        else:
+            addLogFile("info","🎉 [突破成功]：太不可思议了！域名住宅代理 + Camoufox 定制指纹完美融合，直接免滑块无感穿透！")
+            addLogFile("info",f"👉 成功加载的页面标题(Title): {title}")
+            addLogFile("info",f"👉 当前页面真实 URL: {current_url}")
+        self.context = context
         self.page = page
 
+        await asyncio.sleep(4)
+        await page.wait_for_load_state("load")
+
+
+
     async def run(self, port):
-        await asyncio.wait_for(self.brInit(port), timeout=20)
-        await asyncio.wait_for(self.fillForm(), timeout=150)
-        fillFormState = True
-        await asyncio.sleep(2)
-        await self.getDetails()
-        await self.page.close()
-        # await self.br.quit()
-        self.br.stop()
+        
+        proxy_config = {
+            "server": f"http://{globals_and_constants.ENDPOINT}:{port}",
+            "username": globals_and_constants.USERNAME,
+            "password": globals_and_constants.PASSWORD
+        }
+        addLogFile("info", "====== 1. [完美域名合体] 正在初始化 Camoufox 内核并绑定住宅代理 ======")
 
-    async def auth_challenge_handler(self, event: uc.cdp.fetch.AuthRequired):
-        # Split the credentials
-        # Respond to the authentication challenge
-        asyncio.create_task(
-            self.main_tab.send(
-                uc.cdp.fetch.continue_with_auth(
-                    request_id=event.request_id,
-                    auth_challenge_response=uc.cdp.fetch.AuthChallengeResponse(
-                        response="ProvideCredentials",
-                        username=self.USERNAME,
-                        password=self.PASSWORD,
-                    ),
-                )
-            )
-        )
-
-    async def req_paused(self, event: uc.cdp.fetch.RequestPaused):
-        asyncio.create_task(
-            self.main_tab.send(
-                uc.cdp.fetch.continue_request(request_id=event.request_id)
-            )
-        )
-
+        async with AsyncCamoufox(
+            headless=False,             # Windows Server 上可直接开启高效后台无头模式
+            proxy=proxy_config,         # 绑定您提供的有密住宅代理
+            os="windows",               # 模拟的用户操作系统指纹，与您的宿主机完美共鸣
+            geoip=True,                 # 根据代理 IP 自动下发同步意大利当地时区、语言环境
+            humanize=True,
+            block_images=False,         # 必须保持图片加载，用以通过 DataDome 隐式的画布图形校验
+        ) as browser:
+            self.br = browser 
+            await asyncio.wait_for(self.brInit(port), timeout=100)
+            await asyncio.wait_for(self.fillForm(), timeout=200)
+            fillFormState = True
+            await asyncio.sleep(2)
+            await self.getDetails()
+            await asyncio.sleep(2)
 
 
 
